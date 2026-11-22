@@ -1,0 +1,555 @@
+{
+  "slug": "how-rainbows-form",
+  "title": "How Rainbows Form",
+  "description": "Find out why rainbows appear, starting from zero. You will learn how light bends, how white light splits into colors, and how millions of raindrops work together to paint an arc in the sky. By the end, you can predict where to look for a rainbow and explain why it has its shape and color order.",
+  "level": "beginner",
+  "language": "en",
+  "prerequisites": [],
+  "units": [
+    {
+      "id": "light-and-color",
+      "title": "Light and Color",
+      "summary": "Learn the two ideas behind every rainbow: light changes direction when it enters water, and white light is a mix of colors that bend by different amounts.",
+      "lessons": [
+        {
+          "id": "light-bends-in-water",
+          "title": "Light Bends When It Enters Water",
+          "objective": "Predict which way a light ray bends when it passes from air into water and back out, and explain that this happens because light slows down in water (refraction).",
+          "estMinutes": 5,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Put a pencil into a glass of water, leaning at a slant. Look from the side. The pencil seems to **break** right at the water's surface. What is really happening?",
+              "choices": [
+                "The water pushes on the pencil and bends it.",
+                "The light coming from the pencil changes direction at the water's surface.",
+                "The water makes the pencil look bigger, and that is all.",
+                "Our eyes cannot see clearly through any liquid."
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "Take the pencil out and it is perfectly straight. Water did not change the pencil's shape.",
+                "Yes! The pencil is fine. The light from it changes direction at the surface, so the picture we see is shifted.",
+                "Water can make things look a little bigger, but that does not explain the sharp 'break' at the surface.",
+                "We can see through clear water quite well. The odd look comes from something that happens at the surface."
+              ],
+              "explanation": "The pencil stays straight. Light from the part under water changes direction when it leaves the water, so that part looks moved. That is why the pencil looks broken."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Light usually travels in **straight lines**. But when light goes from one clear material into another, like from air into water, it can **change direction** at the border between them. This bending of light is called **refraction**. The broken-looking pencil is refraction in action."
+            },
+            {
+              "kind": "fill",
+              "prompt": "What is the name for light bending when it passes from one material (like air) into another (like water)?",
+              "acceptedAnswers": [
+                "refraction",
+                "refractions",
+                "light refraction"
+              ],
+              "explanation": "Refraction is the bending of light when it crosses the border between two materials, such as air and water."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Why does light bend? Because light **slows down** in water. In air it moves at about $300{,}000$ km per second. In water it moves at only about $225{,}000$ km per second.\n\nPicture a shopping cart rolling at a slant from smooth floor onto a carpet. One front wheel touches the carpet first and slows down, while the other wheel is still fast. So the cart **turns**. Light turns at the water's surface in the same way."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Light travels about $300{,}000$ km/s in air and about $225{,}000$ km/s in water. How many km per second **slower** is light in water?",
+              "answer": 75000,
+              "tolerance": 0,
+              "unit": "km/s",
+              "explanation": "$300{,}000 - 225{,}000 = 75{,}000$ km/s. Light is a lot slower in water, and this change in speed is what makes it bend."
+            },
+            {
+              "kind": "explain",
+              "markdown": "To describe the bend, imagine a line standing straight up from the water's surface, at a right angle to it. Call it the **normal line**.\n\n- Light going **into** water (it slows down) bends **toward** the normal line. It points more straight down.\n- Light going **out of** water into air (it speeds up) bends **away from** the normal line. It tilts more toward the surface."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A flashlight beam goes through the air and hits a calm pool at a slant. As it enters the water, which way does the beam bend?",
+              "choices": [
+                "Toward the normal line, so it points more straight down",
+                "Away from the normal line, so it tilts more toward the surface",
+                "It does not bend, it keeps going straight",
+                "It bounces back into the air every time"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! The light slows down in water, so it bends toward the normal line.",
+                "That is what happens when light leaves water and speeds up. Here the light is entering water and slowing down.",
+                "At a slant, one side of the beam slows first, like the cart wheel on carpet, so it does turn.",
+                "Some light can reflect, but most of the beam goes into the water and bends."
+              ],
+              "explanation": "Going from air into water, light slows down, so it bends toward the normal line and points more steeply downward."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Now the flashlight points **straight down**, exactly along the normal line, into the water. What happens to the beam's direction?",
+              "choices": [
+                "It bends toward the left",
+                "It bends a lot, because water always bends light",
+                "It keeps going straight down, but it moves slower",
+                "It speeds up and goes straight"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "There is no reason for it to pick the left side. Think of the cart rolling straight onto the carpet.",
+                "Water bends light only when the light hits at a slant.",
+                "Right! Both 'wheels' reach the water at the same moment, so there is no turn. The light still slows down.",
+                "Light slows down in water, it does not speed up."
+              ],
+              "explanation": "When light hits straight on, the whole beam slows down at the same moment, so nothing makes it turn. It goes on straight, just slower."
+            },
+            {
+              "kind": "order",
+              "prompt": "A light beam shines at a slant into one side of a glass fish tank full of water and comes out the other side. Put the steps of its trip in order (ignore the thin glass).",
+              "items": [
+                "The beam travels straight and fast through the air.",
+                "The beam hits the water at a slant.",
+                "The beam slows down and bends toward the normal line.",
+                "The beam travels straight through the water at the slower speed.",
+                "The beam reaches the far side, speeds up, and bends away from the normal line."
+              ],
+              "explanation": "Light goes straight in each material. It bends only at the borders: toward the normal line when it enters water and slows, and away from the normal line when it leaves and speeds up again."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Your eyes and brain always assume light reached you in a **straight line**. So when light bends on its way to you, you see the object in the wrong place: where the straight line points back to, not where the object really is. That is why the bottom of the pencil looked moved."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "You stand at the edge of a clear pond and see a fish under the water. Light from the fish bends **away from the normal line** as it leaves the water toward your eyes. Where is the fish really?",
+              "choices": [
+                "Exactly where it looks",
+                "Deeper than where it looks",
+                "Higher, closer to the surface, than where it looks",
+                "Much farther away, on the other side of the pond"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "That would only be true if the light did not bend. Here it bends at the surface.",
+                "Yes! The light bends as it leaves the water, and your brain traces it back in a straight line. So the fish looks higher than it is. It is really deeper.",
+                "It is the other way around. The fish only looks close to the surface. It is really deeper.",
+                "Refraction moves where the fish seems to be by a small amount. It does not send it across the pond."
+              ],
+              "explanation": "Light from the fish bends away from the normal line as it speeds up in air. Your brain follows the light back in a straight line to a point that is too high. So the fish looks shallower than it really is, and the real fish is deeper. People who catch fish by hand learn to reach below where the fish seems to be."
+            }
+          ]
+        },
+        {
+          "id": "white-light-is-many-colors",
+          "title": "White Light Is a Mix of Colors",
+          "objective": "Explain that white light contains all the rainbow colors and that each color bends a slightly different amount, so a prism or drop spreads them apart (dispersion).",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "A beam of plain white sunlight passes through a triangle-shaped piece of clear glass (a **prism**). On the wall behind it, you see a band of colors: red, orange, yellow, green, blue, violet. Where do these colors most likely come from?",
+              "choices": [
+                "The colors were already inside the white light, and the glass separated them",
+                "The glass adds color to the light, like a dye",
+                "The colors are reflections of colored objects in the room",
+                "The light gets hot inside the glass and changes color"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! The white light was a mix of colors all along. The prism only spreads them apart.",
+                "Clear glass has no color to add. If it did, it would look colored itself. The colors come from the light.",
+                "The same colors appear in an empty, plain room, so they do not come from nearby objects.",
+                "The glass does not heat the light or change it. It only changes the direction each color travels."
+              ],
+              "explanation": "White light is a mix of many colors. A prism does not create colors. It sorts colors that were already there."
+            },
+            {
+              "kind": "explain",
+              "markdown": "**White light is a mix of all the rainbow colors.** When they all travel together, our eyes see the mix as white. A prism separates them so we can see each color on its own. Here is a famous test: put a second, upside-down prism in the path of the colored band. The colors join together again, and white light comes out!"
+            },
+            {
+              "kind": "fill",
+              "prompt": "Red, orange, yellow, green, blue, and violet light are all mixed together in one beam. What color does the beam look to our eyes?",
+              "acceptedAnswers": [
+                "white",
+                "white light"
+              ],
+              "explanation": "When all the rainbow colors are mixed together, we see white. This is why sunlight looks white even though it holds every color."
+            },
+            {
+              "kind": "explain",
+              "markdown": "In the last lesson, light bent because it **slows down** in water or glass. Here is the new part: each color slows down by a slightly different amount. **Violet slows down the most, so it bends the most. Red slows down the least, so it bends the least.** The other colors fall in between. When colors spread apart because they bend by different amounts, this is called **dispersion**."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "White light enters a glass prism. Which color bends the **most**?",
+              "choices": [
+                "Red",
+                "Green",
+                "Violet",
+                "All colors bend the same amount"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "Red is the opposite: it slows down the least, so it bends the least.",
+                "Green is in the middle. It bends more than red but less than violet.",
+                "Correct! Violet slows down the most in glass, so it bends the most.",
+                "If all colors bent the same amount, they would stay together and the light would still look white. The colors spread apart because each one bends differently."
+              ],
+              "explanation": "Violet slows down the most in glass or water, so it changes direction the most. That is why violet always ends up on the far edge of the color band."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these colors in order from the one that bends the **least** to the one that bends the **most** when it enters glass.",
+              "items": [
+                "Red",
+                "Orange",
+                "Yellow",
+                "Green",
+                "Blue",
+                "Violet"
+              ],
+              "explanation": "Red bends the least and violet bends the most. The other colors fall in between, in rainbow order. This is why the colors from a prism always appear in the same order."
+            },
+            {
+              "kind": "explain",
+              "markdown": "The differences in bending are small, often just a degree or two. But after the colors leave the prism, they keep traveling in slightly different directions. So the farther they travel, the wider the gap between them grows. That is why a color band on a far wall is wider than one on a nearby wall."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "In one glass prism, red light turns by $38^\\circ$ and violet light turns by $40^\\circ$. How many degrees apart are the paths of red and violet light when they leave the prism?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "degrees",
+              "explanation": "$40^\\circ - 38^\\circ = 2^\\circ$. It is a small difference, but over a long distance it spreads the colors into a clear band."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Your friend says: \"The prism makes the colors itself. White light has no colors in it.\" Which observation **best** shows your friend is wrong?",
+              "choices": [
+                "A second, upside-down prism joins the colors back into white light",
+                "The prism feels cool to the touch",
+                "The color band is brighter on a sunny day",
+                "The prism looks clear when no light shines through it"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Exactly! If the colors can be joined back into white, then white light must be made of those colors.",
+                "How warm or cool the glass feels tells us nothing about where the colors come from.",
+                "Brighter light gives a brighter band, but this does not show whether the colors were inside the white light.",
+                "This shows the glass has no color, which helps. But it does not show that white light is made of colors. The second prism shows this directly."
+              ],
+              "explanation": "Separating white light into colors, and then joining the colors back into white, shows that white light is a mix of colors."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Water does the same thing as glass. Each color slows down a different amount in water, so water also spreads white light into colors. A round raindrop works like a tiny prism. In the next lesson, you will follow sunlight on its path through a single raindrop."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Sunlight shines through a glass of water and makes a small band of colors on a table. If the light had **not bent at all**, it would have gone straight to a spot called X. Which color in the band lands **closest** to spot X?",
+              "choices": [
+                "Red",
+                "Violet",
+                "Green",
+                "All colors land on spot X"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Right! Red bends the least, so it moves the shortest distance away from the straight path.",
+                "Violet bends the most, so it lands the farthest from spot X.",
+                "Green is in the middle. It bends more than red, so red lands closer to X.",
+                "Water does bend light, and it bends each color by a different amount. So the colors spread out instead of all landing on X."
+              ],
+              "explanation": "The less a color bends, the closer it stays to the straight path. Red bends the least, so it lands closest to X, and violet lands farthest away. This is dispersion."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raindrops-make-rainbows",
+      "title": "Raindrops Make Rainbows",
+      "summary": "Follow sunlight through a single raindrop, then see how many drops together form the arc, its color order, and its position in the sky.",
+      "lessons": [
+        {
+          "id": "journey-through-a-raindrop",
+          "title": "A Light Ray's Journey Through a Raindrop",
+          "objective": "Trace sunlight as it bends into a drop, reflects off the back, and bends out again, leaving at about 42 degrees with colors separated.",
+          "estMinutes": 7,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "You stand with the sun **behind** you and a rain shower **in front** of you. You see a rainbow, so sunlight from the raindrops in front of you reaches your eyes. Sunlight is moving *away* from you, toward the rain. What must happen to some of that light inside the drops?",
+              "choices": [
+                "It turns around inside the drop and comes back out toward you",
+                "It goes straight through the drop and keeps moving away from you",
+                "The drop makes its own light, like a tiny lamp",
+                "It gets stuck inside the drop forever"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! To reach you, the light has to turn back. Something inside the drop sends it back toward the sun side, where you are.",
+                "Light that goes straight through keeps moving away from you, so it could never reach your eyes.",
+                "Raindrops do not make light. All the light comes from the sun.",
+                "If light stayed inside the drop, nobody could see it. Some light must come back out."
+              ],
+              "explanation": "The sun is behind you and the drops are in front of you, so the light has to turn back toward you. In this lesson we follow how a drop does that."
+            },
+            {
+              "kind": "explain",
+              "markdown": "A raindrop is a tiny ball of water. On the path that makes a rainbow, sunlight does **three things**:\n\n1. **Bends in**: it slows down and bends as it enters the drop (refraction).\n2. **Bounces**: it reflects off the back inside wall of the drop.\n3. **Bends out**: it speeds up and bends again as it leaves through the front.\n\nThe bounce is what turns the light back toward you."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put a sunlight ray's journey through a raindrop in the correct order.",
+              "items": [
+                "Sunlight travels through the air toward the drop",
+                "The light enters the drop, slows down, and bends",
+                "The light crosses the drop to the back wall",
+                "The light reflects off the back wall",
+                "The light leaves through the front of the drop and bends again",
+                "The light travels back toward the person watching"
+              ],
+              "explanation": "Bend in, cross the drop, bounce off the back, then bend out again. The light ends up going back toward the side the sun came from."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "At the place where the light enters, picture a straight line from the drop's surface to the drop's **center**. As light goes from air into water, which way does it bend?",
+              "choices": [
+                "Toward that line, because light slows down in water",
+                "Away from that line, because light speeds up in water",
+                "It does not bend at all, because a drop is round",
+                "Toward that line, because light speeds up in water"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! In Lesson 1 we saw that light slows down when it enters water, so it bends toward this line.",
+                "Light slows down in water. It does not speed up. Bending away happens when light leaves water.",
+                "A round surface still bends light. Every point on the drop's surface acts like a small flat piece of water.",
+                "The direction is right, but the reason is wrong. Light slows down in water."
+              ],
+              "explanation": "Air to water means light slows down, so it bends toward the line that points straight into the surface. On a ball, that line points to the center. When the light leaves, it speeds up and bends away from that line."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Remember that white sunlight is a mix of colors, and each color bends a slightly different amount. **Violet bends the most and red bends the least.** So when sunlight bends into the drop, the colors start to spread apart. After the bounce, they bend again on the way out, and they spread apart even more. The drop works like a tiny round prism with a mirror at the back."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Why does the light leaving a raindrop come out as separate colors instead of white?",
+              "choices": [
+                "Each color bends a different amount when it enters and when it leaves the drop",
+                "The water in the drop adds color to the sunlight",
+                "The back of the drop reflects each color in a different direction, like a colored mirror",
+                "Only red light can get inside a raindrop"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Right! The colors were already in white light. The two bends spread them apart.",
+                "Water does not add color. All the colors were already in white sunlight.",
+                "The bounce sends all colors back in the same way. The spreading comes from the bending.",
+                "All colors enter the drop. That is why we see the whole rainbow."
+              ],
+              "explanation": "The colors separate because of dispersion. Each color bends by a different amount at the entry and again at the exit."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "On the basic rainbow path (in, bounce, out), how many times does the light **bend** (refract) at the drop's surface?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "times",
+              "explanation": "It bends twice: once going in (air to water) and once coming out (water to air). The bounce at the back is a reflection, not a bend."
+            },
+            {
+              "kind": "explain",
+              "markdown": "After the bend in, the bounce, and the bend out, the light does not leave in just any direction. Most of the light comes out at an angle of **about 42°** from the direction the sunlight came from. The exact angle changes a little with color: **red leaves at about 42°** and **violet at about 40°**. This small difference is why the colors arrive at your eyes from slightly different directions."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Red light leaves the drop at about 42°, and violet light leaves at about 40°. What is the difference between these two angles, in degrees?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "degrees",
+              "explanation": "42° − 40° = 2°. All the rainbow's colors fit inside this small spread, from violet up to red."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Bending is called refraction. What is the bounce off the back inside wall of the drop called?",
+              "acceptedAnswers": [
+                "reflection",
+                "reflecting",
+                "a reflection",
+                "internal reflection",
+                "reflect",
+                "reflected"
+              ],
+              "explanation": "It is called reflection. The light bounces off the back wall of the drop, like light bouncing off a mirror, and this sends it back toward the side the sun is on."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A friend shines a bright white flashlight beam at a round glass ball full of water in a dark room. Following the raindrop path (bend in, bounce, bend out), where should you stand to see colored light coming from the ball?",
+              "choices": [
+                "On the same side as the flashlight, about 42° away from the beam",
+                "Directly behind the ball, in line with the beam",
+                "On the same side as the flashlight, exactly in the beam's path",
+                "Off to the side of the ball, at 90° from the beam"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! The bounce sends light back toward the flashlight side, and it comes out at about 42° with the colors spread apart.",
+                "Light that goes straight through the ball has not bounced, so it does not leave at the rainbow angle. This is like expecting to see a rainbow while facing the sun.",
+                "Light comes back toward the flashlight side, but at about 42° from the beam, not straight back along it.",
+                "The rainbow light leaves at about 42°, not 90°."
+              ],
+              "explanation": "The water ball works just like a big raindrop. Light bends in, reflects off the back, and bends out, so it leaves toward the flashlight side at about 42° from the beam. Red comes out at about 42° and violet at about 40°."
+            }
+          ]
+        },
+        {
+          "id": "where-to-see-a-rainbow",
+          "title": "Where and Why You See the Arc",
+          "objective": "Use the sun-behind-you rule and the 42-degree angle to explain the rainbow's circular shape, why red is on the outside, and where to look for one.",
+          "estMinutes": 8,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "It is late afternoon. The sun is low in the **west**, and a rain shower has just moved away. You want to see a rainbow. Which way should you look?",
+              "choices": [
+                "West, toward the sun",
+                "East, away from the sun",
+                "Straight up",
+                "North or south, it does not matter"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "It feels natural to look toward the light, but the drops that send rainbow light to you are in front of you when the sun is behind you.",
+                "Yes! A rainbow always appears on the side of the sky opposite the sun.",
+                "Straight up is rarely where a rainbow is. Its position depends on where the sun is.",
+                "Direction matters a lot. The rainbow is always opposite the sun."
+              ],
+              "explanation": "In the last lesson, light went into a drop, reflected off the back, and came back out toward the side the sun came from. So to catch that light, the sun must be behind you and the rain in front of you."
+            },
+            {
+              "kind": "explain",
+              "markdown": "**The sun-behind-you rule:** you only see a rainbow when the sun is behind you and raindrops are in front of you.\n\nImagine a line from the sun, through the back of your head, and on into the sky in front of you. That line ends at the **shadow of your head**. This point, straight opposite the sun, is the center of every rainbow you see."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "It is early morning. The sun has just risen in the **east**. Where in the sky could a rainbow appear?",
+              "choices": [
+                "In the east, near the sunrise",
+                "In the west",
+                "Only directly overhead",
+                "Rainbows cannot happen in the morning"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "Looking toward the sun means the sun is in front of you, not behind you. No rainbow there.",
+                "Correct. With the morning sun in the east behind you, the rainbow is in the west.",
+                "The rainbow's center is opposite the sun. With the sun low in the east, that point is low in the west.",
+                "Rainbows happen any time the sun is low enough and rain is opposite it, including mornings."
+              ],
+              "explanation": "The rainbow is centered on the point directly opposite the sun. Morning sun in the east means the rainbow is in the west."
+            },
+            {
+              "kind": "explain",
+              "markdown": "From the last lesson: light leaves a raindrop at about $42^\\circ$ from the direction it came in. So the drops that send color to your eye are the ones that sit $42^\\circ$ away from the shadow of your head.\n\nNow think: which drops are exactly $42^\\circ$ from that center? Drops above it, to the left, to the right, below it, in **every** direction. Together they make a **circle** around the shadow of your head."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Why is a rainbow shaped like a circle (or part of one)?",
+              "choices": [
+                "Raindrops are round, so the rainbow is round too",
+                "All the drops that send rainbow light to you are the same angle, about $42^\\circ$, from the point opposite the sun",
+                "Wind pushes the drops into a curved line",
+                "The Earth is round, so the rainbow bends with it"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "Round drops matter for how light bends inside them, but a single drop does not make the arc shape. The arc comes from the angle.",
+                "Right! All points at the same angle from one center make a circle, just like all points at the same distance from a center.",
+                "The drops do not need to line up. Rain fills the sky; you only see color from the drops at the right angle.",
+                "The Earth's curve is far too big to matter here. The shape comes from the $42^\\circ$ angle around the point opposite the sun."
+              ],
+              "explanation": "Every drop at $42^\\circ$ from the center (the shadow of your head) sends colored light to your eye. All these drops form a circle around that center."
+            },
+            {
+              "kind": "fill",
+              "prompt": "The center of the rainbow circle is always at the shadow of your ____.",
+              "acceptedAnswers": [
+                "head",
+                "own head",
+                "heads"
+              ],
+              "explanation": "The center is the point straight opposite the sun, which is exactly where the shadow of your head falls. This also means two people standing in different places each see their own rainbow, centered on their own shadow."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Each color leaves the drop at a slightly different angle (dispersion). **Red** leaves at about $42^\\circ$, and **violet** at about $40^\\circ$.\n\nYour eye gets only one color from each drop. Drops $42^\\circ$ from the center send you red. Drops a little closer, at $40^\\circ$, send you violet. The other colors come from the drops in between."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Using these angles, which color is on the **outside** (top) of the rainbow arc?",
+              "choices": [
+                "Violet, because it bends the most",
+                "Red, because it comes from drops at the bigger angle, $42^\\circ$",
+                "Green, because it is in the middle",
+                "It changes each time you see a rainbow"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "Violet does bend most inside the drop, but that makes it leave at the smaller angle ($40^\\circ$). So it is on the inside.",
+                "Correct! A bigger angle from the center means a bigger circle, so red forms the outer edge.",
+                "Green is in the middle of the bands, not on the outside.",
+                "The angles for each color are always the same, so the order of colors never changes in a normal rainbow."
+              ],
+              "explanation": "Red comes from drops $42^\\circ$ from the center, and violet from drops $40^\\circ$ from the center. The bigger angle makes the bigger circle, so red is on the outside and violet is on the inside."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put the rainbow colors in order from the **outside** of the arc to the **inside**.",
+              "items": [
+                "Red",
+                "Orange",
+                "Yellow",
+                "Green",
+                "Blue",
+                "Violet"
+              ],
+              "explanation": "Colors that leave the drop at bigger angles form bigger circles. Red has the biggest angle ($42^\\circ$) and violet the smallest ($40^\\circ$), with the other colors in between."
+            },
+            {
+              "kind": "explain",
+              "markdown": "How high does the rainbow reach? When the sun is above the horizon, the shadow of your head (the center) is **below** the horizon by the same angle. For example, if the sun is $10^\\circ$ up, the center is $10^\\circ$ down.\n\nThe top of the rainbow is $42^\\circ$ above the center. So the top is $42^\\circ$ minus the sun's height above the horizon. The lower part of the circle is hidden below the ground, which is why we usually see an arc."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "The sun is $30^\\circ$ above the horizon. How many degrees above the horizon is the top of the rainbow?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "degrees",
+              "explanation": "The center is $30^\\circ$ below the horizon. The top of the rainbow is $42^\\circ$ above the center: $42^\\circ - 30^\\circ = 12^\\circ$ above the horizon. That makes a low, flat arc."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "It is noon on a summer day. The sun is $60^\\circ$ above the horizon and rain is falling nearby. You are standing on flat ground. What will you see?",
+              "choices": [
+                "A very tall rainbow, reaching $60^\\circ$ high",
+                "A low rainbow, $18^\\circ$ high",
+                "No rainbow, because the whole circle is below the horizon",
+                "A rainbow toward the sun"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "A higher sun pushes the rainbow down, not up. The center goes lower as the sun goes higher.",
+                "Check the subtraction: $42^\\circ - 60^\\circ$ is negative, so the top is below the horizon.",
+                "Correct! The top would be at $42^\\circ - 60^\\circ = -18^\\circ$, below the horizon. This is why rainbows are seen in the morning or late afternoon.",
+                "The rainbow is always opposite the sun, never toward it."
+              ],
+              "explanation": "With the sun $60^\\circ$ high, the center is $60^\\circ$ below the horizon. Even the top of the circle, $42^\\circ$ above the center, stays $18^\\circ$ below the horizon. When the sun is higher than about $42^\\circ$, you cannot see a rainbow from the ground. That is why the best time to look is when the sun is low, with the sun behind you and rain in front of you."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

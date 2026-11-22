@@ -1,0 +1,254 @@
+{
+  "slug": "fractions-basics",
+  "title": "Fractions Basics",
+  "description": "Learn what fractions are by sharing things fairly. You will see a fraction as equal parts of a whole, and read and write fractions with confidence.",
+  "level": "beginner",
+  "language": "en",
+  "prerequisites": [
+    "Counting whole numbers",
+    "Basic idea of sharing or dividing things"
+  ],
+  "units": [
+    {
+      "id": "what-is-a-fraction",
+      "title": "What Is a Fraction?",
+      "summary": "Start from fair sharing: split a whole into equal parts, then learn how the top and bottom numbers of a fraction describe those parts.",
+      "lessons": [
+        {
+          "id": "equal-parts-of-a-whole",
+          "title": "Equal Parts of a Whole",
+          "objective": "Tell whether a shape or object has been split into equal parts, and count how many equal parts make the whole.",
+          "estMinutes": 5,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Four friends share one pizza. Lee cuts it into 4 pieces: one very **big** piece and three **tiny** pieces. Is this a fair way to share?",
+              "choices": [
+                "No, because the pieces are not the same size",
+                "Yes, because there are 4 pieces for 4 friends",
+                "Yes, because the whole pizza is used"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Right! Having 4 pieces is not enough. For a fair share, each piece must be the same size.",
+                "Counting pieces is a good start, but the friend with a tiny piece gets much less. The number of pieces alone does not make it fair.",
+                "Using the whole pizza is good, but the pieces must also be the same size to be fair."
+              ],
+              "explanation": "A fair share means every piece is the same size. Four pieces of different sizes are not fair, even though there is one piece for each friend."
+            },
+            {
+              "kind": "explain",
+              "markdown": "When we cut a whole thing into pieces that are all **the same size**, we call them **equal parts**. The whole can be a pizza, a chocolate bar, a piece of paper, or a ribbon. Fractions are built from equal parts, so the first thing to check is always: *are all the parts the same size?*"
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which of these is split into **equal parts**?",
+              "choices": [
+                "A sandwich cut straight down the middle into 2 matching halves",
+                "A cake cut into 3 pieces, where one piece is twice as wide as the others",
+                "An orange broken into 5 pieces of different sizes",
+                "A paper torn into 2 pieces: one big, one small"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! The two halves match exactly, so they are equal parts.",
+                "Three pieces, but one is bigger. The parts must all be the same size.",
+                "Different sizes means the parts are not equal, even if there are many of them.",
+                "One big and one small piece are not the same size, so they are not equal parts."
+              ],
+              "explanation": "Only the sandwich cut down the middle gives pieces that are exactly the same size."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Once the parts are equal, we **count how many equal parts make the whole**. Think of a chocolate bar with 2 rows, and each row has 5 squares. All the squares are the same size, so the bar is made of $2 \\times 5 = 10$ equal parts."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A chocolate bar has 3 rows. Each row has 4 squares of the same size. How many equal parts make the whole bar?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "parts",
+              "explanation": "There are 3 rows of 4 equal squares, so $3 \\times 4 = 12$ equal parts make the whole bar."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Complete the sentence with one word: Parts that are all the same size are called ______ parts.",
+              "acceptedAnswers": [
+                "equal",
+                "equal-sized",
+                "same-sized",
+                "equal sized",
+                "same sized"
+              ],
+              "explanation": "Parts that are all the same size are called **equal** parts."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Here is a surprising idea: when you cut the same whole into **more** equal parts, each part gets **smaller**. A cake cut into 2 equal parts gives big pieces. The same cake cut into 8 equal parts gives small pieces, because the cake is shared more ways."
+            },
+            {
+              "kind": "order",
+              "prompt": "The same cake is cut in three different ways. Put them in order from the **biggest** piece to the **smallest** piece.",
+              "items": [
+                "Cake cut into 2 equal parts",
+                "Cake cut into 4 equal parts",
+                "Cake cut into 8 equal parts"
+              ],
+              "explanation": "The more equal parts the whole is cut into, the smaller each part is. So 2 parts gives the biggest pieces, and 8 parts gives the smallest."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Sara takes a square sheet of paper. She folds it exactly in half. Then she folds it exactly in half again. When she opens it, how many equal parts does the sheet show?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "parts",
+              "explanation": "The first fold makes 2 equal parts. Folding in half again splits each of those into 2, so there are $2 \\times 2 = 4$ equal parts."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A round bread is cut into 3 pieces. One piece is half of the bread. The other two pieces are each a quarter of the bread. Is the bread split into **3 equal parts**?",
+              "choices": [
+                "No, because the pieces are not all the same size",
+                "Yes, because there are exactly 3 pieces",
+                "Yes, because all the pieces together make the whole bread"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! The half piece is bigger than the two quarter pieces, so the parts are not equal.",
+                "Having 3 pieces is not enough. Equal parts must all be the same size, and the half piece is bigger.",
+                "The pieces do make the whole, but they must also be the same size to be equal parts."
+              ],
+              "explanation": "Equal parts must all be the same size. One half is bigger than a quarter, so these 3 pieces are not equal parts."
+            }
+          ]
+        },
+        {
+          "id": "reading-and-writing-fractions",
+          "title": "Reading and Writing Fractions",
+          "objective": "Write a fraction such as $\\frac{3}{4}$ for a shaded picture, explaining that the bottom number counts the equal parts in the whole and the top number counts the parts taken.",
+          "estMinutes": 7,
+          "steps": [
+            {
+              "kind": "explain",
+              "markdown": "A pizza is cut into **4 equal slices**. You eat **3** of them. How can we write down \"how much pizza you ate\" with numbers? Mathematicians use a **fraction**: two numbers, one above the other, with a line between them."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "The pizza has 4 equal slices and you ate 3. Which two numbers do you think matter for describing how much you ate?",
+              "choices": [
+                "3 (slices eaten) and 4 (slices in the whole pizza)",
+                "3 and 1, because 1 slice is left",
+                "4 and 7, because $4 + 3 = 7$"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! We need to know how many parts we took and how many parts make the whole.",
+                "The leftover slice matters too, but the main idea is comparing what you ate to the whole pizza, which has 4 slices.",
+                "Adding the numbers does not describe the pizza. The pizza only has 4 slices in total."
+              ],
+              "explanation": "To describe a part of a whole, we need two counts: how many equal parts make the whole (4) and how many parts we took (3)."
+            },
+            {
+              "kind": "explain",
+              "markdown": "We write this as $\\frac{3}{4}$ and say **\"three fourths\"** (or \"three quarters\").\n\n- The **bottom number** (the *denominator*) counts the equal parts in the whole: **4**.\n- The **top number** (the *numerator*) counts the parts taken or shaded: **3**."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "In the fraction $\\frac{2}{5}$, what does the **5** tell you?",
+              "choices": [
+                "The whole is split into 5 equal parts",
+                "5 parts are shaded",
+                "There are 5 parts left over",
+                "It is 5 times bigger than 2"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! The bottom number counts the equal parts in the whole.",
+                "The shaded parts are counted by the top number, which is 2 here.",
+                "The parts left over would be $5 - 2 = 3$, not 5.",
+                "A fraction is not a \"times\" comparison. The bottom number just counts the equal parts in the whole."
+              ],
+              "explanation": "The bottom number (denominator) is always the number of equal parts the whole is split into."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A chocolate bar is split into 8 equal pieces. You eat 5 pieces. In the fraction for the part you ate, what is the **top** number?",
+              "answer": 5,
+              "tolerance": 0,
+              "explanation": "The top number counts the parts taken. You ate 5 pieces, so the fraction is $\\frac{5}{8}$."
+            },
+            {
+              "kind": "fill",
+              "prompt": "The bottom number of a fraction, which counts the equal parts in the whole, has a special name. What is it called?",
+              "acceptedAnswers": [
+                "denominator",
+                "the denominator",
+                "denominators"
+              ],
+              "explanation": "The bottom number is the **denominator**. The top number is the **numerator**."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Here is a simple method for any shaded picture:\n\n1. Check that the parts are **equal** (otherwise, it is not a fair fraction).\n2. Count **all** the equal parts. Write this number on the bottom.\n3. Count the **shaded** parts. Write this number on top."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put the steps for writing a fraction from a shaded picture in order. Start by checking the parts, and write the **bottom** number before the top one.",
+              "items": [
+                "Check that the whole is split into equal parts",
+                "Count all the equal parts",
+                "Write that number on the bottom",
+                "Count the shaded parts",
+                "Write that number on the top"
+              ],
+              "explanation": "First make sure the parts are equal, then count all the parts for the bottom, and count the shaded parts for the top."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A rectangle is split into 6 equal parts, and 1 part is shaded. Which fraction shows the shaded part?",
+              "choices": [
+                "$\\frac{1}{6}$",
+                "$\\frac{6}{1}$",
+                "$\\frac{1}{5}$",
+                "$\\frac{5}{6}$"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Right! 1 part shaded out of 6 equal parts.",
+                "The numbers are swapped. The total number of parts (6) goes on the bottom.",
+                "5 is the number of unshaded parts. The bottom number must count all the parts: 6.",
+                "$\\frac{5}{6}$ describes the unshaded part, not the shaded part."
+              ],
+              "explanation": "There are 6 equal parts in total (bottom) and 1 is shaded (top), so the fraction is $\\frac{1}{6}$."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A circle is cut into 10 equal parts, and 7 parts are shaded. The fraction for the shaded part is $\\frac{7}{?}$. What number goes on the bottom?",
+              "answer": 10,
+              "tolerance": 0,
+              "explanation": "The bottom number counts all the equal parts in the whole: 10. So the fraction is $\\frac{7}{10}$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A garden is split into 4 equal beds. Flowers are planted in 1 bed, and the other beds are empty. What fraction of the garden is **empty**?",
+              "choices": [
+                "$\\frac{3}{4}$",
+                "$\\frac{1}{4}$",
+                "$\\frac{3}{1}$",
+                "$\\frac{4}{3}$"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! 3 empty beds out of 4 equal beds.",
+                "$\\frac{1}{4}$ is the part with flowers. The question asks about the empty part.",
+                "The bottom number should count all the beds in the whole garden, which is 4.",
+                "The numbers are swapped. The whole (4 beds) goes on the bottom."
+              ],
+              "explanation": "The whole garden has 4 equal beds (bottom). The empty beds are $4 - 1 = 3$ (top). So $\\frac{3}{4}$ of the garden is empty."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "learn-anything",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1",
+    "prebuild": "npm run validate",
+    "build": "next build",
+    "build:static": "npm run validate && STATIC_EXPORT=1 next build",
+    "start": "next start -H 127.0.0.1",
+    "test": "vitest run",
+    "validate": "tsx scripts/validate.ts",
+    "gen": "tsx scripts/generate.ts"
+  },
+  "dependencies": {
+    "katex": "^0.19.1",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.33",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.1"
+  }
+}

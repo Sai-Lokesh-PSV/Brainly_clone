@@ -1,0 +1,81 @@
+{
+  "slug": "probability-basics",
+  "title": "Probability Basics",
+  "description": "Build a gut feeling for chance: outcomes, events, and how to calculate the odds of everyday things.",
+  "level": "beginner",
+  "language": "en",
+  "prerequisites": ["Fractions"],
+  "units": [
+    {
+      "id": "foundations",
+      "title": "What is probability?",
+      "summary": "Outcomes, events, and measuring chance as a number between 0 and 1.",
+      "lessons": [
+        {
+          "id": "outcomes-and-events",
+          "title": "Outcomes and events",
+          "objective": "List the possible outcomes of a simple experiment and pick out an event.",
+          "estMinutes": 4,
+          "steps": [
+            { "kind": "explain", "markdown": "You roll an ordinary six-sided die. Before it lands, you can't know the result, but you **can** list everything that might happen: 1, 2, 3, 4, 5 or 6." },
+            { "kind": "explain", "markdown": "Each possible result is called an **outcome**. The list of *all* outcomes is called the **sample space**." },
+            { "kind": "numeric", "prompt": "How many outcomes are in the sample space of one die roll?", "answer": 6, "tolerance": 0, "explanation": "The die can land on 1, 2, 3, 4, 5 or 6, which is 6 outcomes." },
+            { "kind": "explain", "markdown": "An **event** is a group of outcomes we care about. For example, \"roll an even number\" is the event $\\{2, 4, 6\\}$." },
+            { "kind": "mcq", "prompt": "Which outcomes make up the event \"roll a number greater than 4\"?", "choices": ["$\\{4, 5, 6\\}$", "$\\{5, 6\\}$", "$\\{1, 2, 3, 4\\}$", "$\\{6\\}$"], "correctIndex": 1, "feedback": ["4 is not *greater* than 4. It is equal to it.", "Yes: 5 and 6 are the only results above 4.", "Those are the numbers that are *not* greater than 4.", "5 is greater than 4 too."], "explanation": "\"Greater than 4\" means strictly above 4, so only 5 and 6 count." },
+            { "kind": "fill", "prompt": "The list of every possible outcome of an experiment is called the ______.", "acceptedAnswers": ["sample space", "samplespace", "outcome space"], "explanation": "The **sample space** contains every outcome that could happen." },
+            { "kind": "numeric", "prompt": "You flip a coin **twice**. The outcomes look like HH, HT, … How many outcomes are in the sample space?", "answer": 4, "tolerance": 0, "explanation": "HH, HT, TH and TT. Two choices for the first flip times two for the second gives $2 \\times 2 = 4$." }
+          ]
+        },
+        {
+          "id": "chance-as-a-number",
+          "title": "Chance as a number",
+          "objective": "Calculate the probability of an event when all outcomes are equally likely.",
+          "estMinutes": 5,
+          "steps": [
+            { "kind": "mcq", "prompt": "A bag has 3 red marbles and 1 blue marble. You grab one without looking. Which is more likely?", "choices": ["Red", "Blue", "They are equally likely"], "correctIndex": 0, "feedback": ["Right: there are more red marbles to grab.", "There is only one blue marble against three red ones.", "Each *marble* is equally likely, but there are more red ones."], "explanation": "Three of the four marbles are red, so red is more likely." },
+            { "kind": "explain", "markdown": "When every outcome is equally likely, the probability of an event is:\n\n$$P(\\text{event}) = \\frac{\\text{outcomes in the event}}{\\text{total outcomes}}$$" },
+            { "kind": "numeric", "prompt": "Using the bag above (3 red, 1 blue), what is $P(\\text{red})$? You can answer as a fraction or a decimal.", "answer": 0.75, "tolerance": 0.001, "explanation": "3 red outcomes out of 4 total: $\\frac{3}{4} = 0.75$." },
+            { "kind": "explain", "markdown": "A probability is always between **0** (impossible) and **1** (certain). Something with probability $0.5$ happens about half the time." },
+            { "kind": "order", "prompt": "Order these events from **least** likely to **most** likely when rolling one fair die.", "items": ["Roll a 7", "Roll a 6", "Roll an even number", "Roll a number from 1 to 6"], "explanation": "$P(7)=0$, $P(6)=\\frac16$, $P(\\text{even})=\\frac36$, $P(1\\text{–}6)=1$." },
+            { "kind": "numeric", "prompt": "What is the probability of rolling a number less than 3 on a fair die?", "answer": 0.3333333, "tolerance": 0.01, "explanation": "Less than 3 means $\\{1, 2\\}$: 2 outcomes out of 6, so $\\frac{2}{6} = \\frac{1}{3} \\approx 0.33$." },
+            { "kind": "mcq", "prompt": "A weather app says there is a 0% chance of snow tomorrow. What does that mean?", "choices": ["Snow is impossible, according to the app", "Snow is unlikely but possible", "Snow is certain"], "correctIndex": 0, "feedback": ["Yes: a probability of 0 means the event is impossible.", "That would be a small probability like 5%, not 0%.", "Certain would be 100%, which is a probability of 1."], "explanation": "A probability of 0 means impossible; 1 means certain." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "combining",
+      "title": "Combining events",
+      "summary": "The \"not\" rule and the \"and\" rule for independent events.",
+      "lessons": [
+        {
+          "id": "the-complement",
+          "title": "The \"not\" rule",
+          "objective": "Find the probability that an event does not happen.",
+          "estMinutes": 4,
+          "steps": [
+            { "kind": "explain", "markdown": "Every outcome either is in an event or is not. So the chances of \"it happens\" and \"it doesn't happen\" always add up to 1." },
+            { "kind": "explain", "markdown": "This gives the **complement rule**:\n\n$$P(\\text{not } A) = 1 - P(A)$$" },
+            { "kind": "numeric", "prompt": "The chance of rain today is $0.3$. What is the chance it does **not** rain?", "answer": 0.7, "tolerance": 0.001, "explanation": "$1 - 0.3 = 0.7$." },
+            { "kind": "numeric", "prompt": "What is the probability of **not** rolling a 6 on a fair die? (Fraction or decimal.)", "answer": 0.8333333, "tolerance": 0.01, "explanation": "$1 - \\frac{1}{6} = \\frac{5}{6} \\approx 0.83$." },
+            { "kind": "fill", "prompt": "The event \"A does not happen\" is called the ______ of A.", "acceptedAnswers": ["complement", "complement event"], "explanation": "\"Not A\" is the **complement** of A." }
+          ]
+        },
+        {
+          "id": "independent-events",
+          "title": "This AND that",
+          "objective": "Multiply probabilities of independent events.",
+          "estMinutes": 6,
+          "steps": [
+            { "kind": "explain", "markdown": "Two events are **independent** if one happening doesn't change the chance of the other. A coin flip doesn't care what a die just did." },
+            { "kind": "mcq", "prompt": "Which pair of events is independent?", "choices": ["Flipping heads, then rolling a 6", "Drawing two cards from a deck without putting the first back", "It's cloudy, and it rains"], "correctIndex": 0, "feedback": ["Yes: the coin can't affect the die.", "Removing the first card changes what's left, so the second draw depends on the first.", "Clouds make rain more likely, so these depend on each other."], "explanation": "The coin and the die don't affect each other, so they are independent." },
+            { "kind": "explain", "markdown": "For independent events, the chance that **both** happen is the product:\n\n$$P(A \\text{ and } B) = P(A) \\times P(B)$$" },
+            { "kind": "numeric", "prompt": "What is the probability of flipping heads **and** rolling a 6?", "answer": 0.0833333, "tolerance": 0.005, "explanation": "$\\frac12 \\times \\frac16 = \\frac{1}{12} \\approx 0.083$." },
+            { "kind": "numeric", "prompt": "You flip a fair coin 3 times. What is the probability of getting heads every time?", "answer": 0.125, "tolerance": 0.001, "explanation": "$\\frac12 \\times \\frac12 \\times \\frac12 = \\frac18 = 0.125$." },
+            { "kind": "mcq", "prompt": "A coin has landed heads 5 times in a row. What is the chance the next flip is heads?", "choices": ["Less than $\\frac12$: tails is \"due\"", "Exactly $\\frac12$", "More than $\\frac12$: heads is on a streak"], "correctIndex": 1, "feedback": ["This is the *gambler's fallacy*. The coin has no memory.", "Right: each flip is independent of the ones before.", "Streaks don't change a fair coin's chances."], "explanation": "Flips are independent, so past results don't change the next one: it's still $\\frac12$." }
+          ]
+        }
+      ]
+    }
+  ]
+}
