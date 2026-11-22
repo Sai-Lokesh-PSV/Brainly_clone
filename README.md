@@ -92,4 +92,7 @@ fixes flagged questions and spot-checks quality. It can also write a course's JS
 
 ## Deploy
 
-`npm run build:static` writes a static site to `out/`. Upload it to any static host: Vercel, Netlify, GitHub Pages or Cloudflare Pages.
+Every push to `main` publishes the static site to GitHub Pages
+(https://sai-lokesh-psv.github.io/Brainly_clone/) through `.github/workflows/pages.yml`, after the tests pass.
+
+`npm run build:static` writes a static site to `out/`. Set `PAGES_BASE_PATH` if the site is served under a subpath. Upload it to any static host: Vercel, Netlify, GitHub Pages or Cloudflare Pages.

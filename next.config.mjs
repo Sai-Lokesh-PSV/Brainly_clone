@@ -9,10 +9,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const isStatic = process.env.STATIC_EXPORT === "1";
+// GitHub Pages serves project sites under /<repo>/; the deploy workflow sets this.
+const basePath = isStatic ? process.env.PAGES_BASE_PATH || "" : "";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   ...(isStatic ? { output: "export" } : {}),
+  basePath,
   trailingSlash: true,
   outputFileTracingRoot: path.dirname(fileURLToPath(import.meta.url)),
   pageExtensions: isStatic ? ["tsx", "ts"] : ["tsx", "ts", "server.ts"],
