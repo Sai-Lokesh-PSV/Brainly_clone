@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getCompleted } from "@/lib/progress";
+import { ProgressBar } from "./ui/ProgressBar";
 
 export function useCompleted(courseSlug: string) {
   const [done, setDone] = useState<string[]>([]);
@@ -20,14 +21,12 @@ export function useCompleted(courseSlug: string) {
 
 export function CourseProgress({ courseSlug, total }: { courseSlug: string; total: number }) {
   const done = useCompleted(courseSlug).length;
-  const pct = total ? Math.round((done / total) * 100) : 0;
+  const pct = total ? (done / total) * 100 : 0;
   return (
-    <div className="mt-3">
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-line" aria-hidden>
-        <div className="h-full bg-accent transition-all" style={{ width: `${pct}%` }} />
-      </div>
-      <p className="mt-1 text-xs text-muted">
-        {done} of {total} lessons complete
+    <div className="flex flex-col gap-2">
+      <ProgressBar value={pct} size="sm" />
+      <p className="text-xs text-muted">
+        {done === 0 ? "Not started" : done >= total ? "Completed" : `${done} of ${total} complete`}
       </p>
     </div>
   );

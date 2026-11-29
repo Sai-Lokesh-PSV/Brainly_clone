@@ -26,6 +26,8 @@ export default async function LessonPage({ params }: Params) {
       courseTitle={course.title}
       lesson={found.lesson}
       nextLessonId={found.next?.id}
+      position={found.index + 1}
+      total={allLessons(course).length}
     />
   );
 }

@@ -1,57 +1,85 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens — mirrored from the Doop canvas "Learn Anything — UI redesign".
+ * Mood: field notebook. Ruled-paper ground, graphite ink, ballpoint-blue accent,
+ * highlighter yellow reserved for progress.
+ */
 :root {
-  --bg: #fbfaf7;
+  --ground: #f3f3ee;
   --surface: #ffffff;
-  --ink: #1d1b16;
-  --muted: #6b675e;
-  --line: #e7e3da;
-  --accent: #3b5bdb;
-  --accent-ink: #ffffff;
-  --good: #2f9e44;
-  --good-bg: #ebfbee;
-  --bad: #c92a2a;
-  --bad-bg: #fff5f5;
+  --ink: #15171a;
+  --on-ink: #ffffff;
+  --muted: #5d6169;
+  --line: #dedfd7;
+  --accent: #2343c4;
+  --accent-soft: #e8ecfb;
+  --highlight: #f2d43a;
+  --good: #1c7a4b;
+  --good-soft: #e5f3ea;
+  --bad: #b3261e;
+  --bad-soft: #fbeae8;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #15140f;
-    --surface: #1f1d17;
-    --ink: #f1eee6;
-    --muted: #a39e92;
-    --line: #34312a;
-    --accent: #748ffc;
-    --accent-ink: #0b0b0b;
-    --good: #69db7c;
-    --good-bg: #13261a;
-    --bad: #ff8787;
-    --bad-bg: #2b1515;
+    --ground: #111214;
+    --surface: #1a1c1f;
+    --ink: #ecebe6;
+    --on-ink: #111214;
+    --muted: #9b9fa7;
+    --line: #2b2e33;
+    --accent: #8ea4ff;
+    --accent-soft: #1d2442;
+    --highlight: #e3c62c;
+    --good: #5fd394;
+    --good-soft: #13281d;
+    --bad: #ff8a80;
+    --bad-soft: #2c1615;
   }
 }
 
 @theme inline {
-  --color-bg: var(--bg);
+  --color-ground: var(--ground);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-highlight: var(--highlight);
   --color-good: var(--good);
-  --color-good-bg: var(--good-bg);
+  --color-good-soft: var(--good-soft);
   --color-bad: var(--bad);
-  --color-bad-bg: var(--bad-bg);
+  --color-bad-soft: var(--bad-soft);
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 body {
-  background: var(--bg);
+  background: var(--ground);
   color: var(--ink);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-.prose-lite p { margin: 0.5rem 0; line-height: 1.65; }
+::selection { background: var(--highlight); color: #15171a; }
+
+/* Highlighter stroke behind a word. */
+.mark-hl {
+  background: linear-gradient(transparent 62%, var(--highlight) 62%, var(--highlight) 90%, transparent 90%);
+  padding: 0 0.1em;
+}
+
+.prose-lite p { margin: 0.5rem 0; line-height: 1.7; }
+.prose-lite > :first-child { margin-top: 0; }
+.prose-lite > :last-child { margin-bottom: 0; }
 .prose-lite ul { list-style: disc; padding-left: 1.25rem; margin: 0.5rem 0; }
 .prose-lite ol { list-style: decimal; padding-left: 1.25rem; margin: 0.5rem 0; }
+.prose-lite li { margin: 0.25rem 0; }
 .prose-lite strong { font-weight: 650; }
-.prose-lite code { background: var(--line); padding: 0 0.25rem; border-radius: 4px; font-size: 0.9em; }
+.prose-lite em { font-style: italic; }
+.prose-lite code { background: var(--line); padding: 0 0.3rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.88em; }
 .prose-lite .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }

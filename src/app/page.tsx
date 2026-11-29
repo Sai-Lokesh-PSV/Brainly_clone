@@ -1,55 +1,72 @@
-import Link from "next/link";
 import { connection } from "next/server";
 import { allLessons, loadCourses } from "@/lib/content";
-import { CourseProgress } from "@/components/ProgressBadge";
+import { CourseCard } from "@/components/CourseCard";
 import { RequestTopic } from "@/components/RequestTopic";
+import { SiteHeader } from "@/components/SiteHeader";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export default async function Home() {
   // Server mode: read the catalog on every request, so newly generated courses show up.
   // Static export: prerender once.
   if (process.env.STATIC_EXPORT !== "1") await connection();
   const courses = loadCourses();
+  const lessonTotal = courses.reduce((n, c) => n + allLessons(c).length, 0);
   return (
-    <div>
-      <section className="mb-10">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Learn anything, one step at a time.</h1>
-        <p className="mt-3 max-w-xl text-muted">
-          Short, hands-on lessons. Each idea comes with a question to try, so you learn by doing.
-          Every syllabus is planned by AI and checked before it goes live, and it&apos;s all free.
-        </p>
-      </section>
+    <>
+      <SiteHeader />
+      <main className="mx-auto max-w-5xl px-5 pt-14 pb-24 sm:px-8 sm:pt-[72px]">
+        <section className="max-w-3xl">
+          <Eyebrow>
+            Free · AI-planned<span className="hidden sm:inline"> · Checked before it goes live</span>
+          </Eyebrow>
+          <h1 className="mt-[18px] font-display text-[40px] leading-[1.05] font-normal tracking-[-0.025em] sm:text-[52px]">
+            Learn anything,
+            <br />
+            <em>one small step</em> <span className="mark-hl">at a time.</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+            Short, hands-on lessons. Every idea comes with a question to try, so you learn by doing, not by reading walls of
+            text.
+          </p>
+        </section>
 
-      <RequestTopic />
+        <RequestTopic />
 
-      <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted">Courses</h2>
-      {courses.length === 0 ? (
-        <p className="text-muted">
-          No courses yet. Request one above, or run <code>npm run gen -- &quot;Your topic&quot;</code>.
-        </p>
-      ) : (
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {courses.map((c) => {
-            const lessons = allLessons(c);
-            return (
-              <li key={c.slug}>
-                <Link
-                  href={`/courses/${c.slug}/`}
-                  className="block h-full rounded-2xl border border-line bg-surface p-5 transition hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
-                >
-                  <span className="text-xs font-medium uppercase tracking-wider text-accent">{c.level}</span>
-                  <h3 className="mt-1 text-lg font-semibold">{c.title}</h3>
-                  <p className="mt-1 text-sm text-muted">{c.description}</p>
-                  <p className="mt-3 text-xs text-muted">
-                    {c.units.length} units · {lessons.length} lessons ·{" "}
-                    {lessons.reduce((m, l) => m + l.estMinutes, 0)} min
-                  </p>
-                  <CourseProgress courseSlug={c.slug} total={lessons.length} />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
+        <section className="mt-[72px]" aria-labelledby="courses-title">
+          <div className="flex items-baseline justify-between border-b border-line pb-3.5">
+            <h2 id="courses-title" className="font-display text-[34px] font-normal tracking-[-0.02em]">
+              Courses
+            </h2>
+            <Eyebrow>
+              {courses.length} {courses.length === 1 ? "course" : "courses"} · {lessonTotal} lessons
+            </Eyebrow>
+          </div>
+          {courses.length === 0 ? (
+            <p className="mt-7 text-muted">
+              No courses yet. Request one above, or run <code className="font-mono">npm run gen -- &quot;Your topic&quot;</code>.
+            </p>
+          ) : (
+            <ul className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {courses.map((c) => {
+                const lessons = allLessons(c);
+                return (
+                  <li key={c.slug}>
+                    <CourseCard
+                      slug={c.slug}
+                      title={c.title}
+                      description={c.description}
+                      level={c.level}
+                      units={c.units.length}
+                      lessons={lessons.length}
+                      minutes={lessons.reduce((m, l) => m + l.estMinutes, 0)}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      </main>
+    </>
   );
 }

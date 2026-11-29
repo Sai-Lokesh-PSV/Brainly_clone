@@ -4,6 +4,8 @@ import { useState } from "react";
 import type { Step } from "@/lib/schema";
 import { checkFill, checkMcq, checkNumeric, checkOrder, seededShuffle } from "@/lib/grading";
 import { Markdown } from "../Markdown";
+import { Button } from "../ui/Button";
+import { ArrowDownIcon, ArrowUpIcon } from "../ui/icons";
 
 export type Status = "idle" | "correct" | "wrong" | "revealed";
 
@@ -16,56 +18,76 @@ type QuestionProps<S> = {
 };
 
 const inputCls =
-  "w-full rounded-xl border-2 border-line bg-surface px-4 py-3 text-lg outline-none focus:border-accent disabled:opacity-70";
+  "w-full rounded-[10px] border-[1.5px] border-line bg-surface px-4 py-3.5 text-lg outline-none placeholder:text-base placeholder:text-muted focus:border-accent disabled:opacity-70";
 
 function CheckButton({ disabled, onClick }: { disabled: boolean; onClick: () => void }) {
   return (
-    <button
-      type="submit"
-      disabled={disabled}
-      onClick={onClick}
-      className="mt-4 w-full rounded-xl bg-accent px-5 py-3 font-semibold text-accent-ink transition disabled:opacity-40 sm:w-auto"
-    >
+    <Button type="submit" disabled={disabled} onClick={onClick} className="mt-6 w-full sm:w-auto sm:min-w-32">
       Check
-    </button>
+    </Button>
   );
 }
+
+/** The question itself, set in the display face. */
+export function Prompt({ children }: { children: string }) {
+  return (
+    <div className="font-display text-2xl leading-snug font-normal tracking-[-0.01em] sm:text-[28px] [&_p]:leading-[1.3] [&_strong]:font-semibold">
+      <Markdown>{children}</Markdown>
+    </div>
+  );
+}
+
+type ChoiceState = "idle" | "selected" | "correct" | "wrong";
+const choiceCls: Record<ChoiceState, string> = {
+  idle: "border-line bg-surface hover:border-muted",
+  selected: "border-accent bg-accent-soft",
+  correct: "border-good bg-good-soft",
+  wrong: "border-bad bg-bad-soft",
+};
+const keyCls: Record<ChoiceState, string> = {
+  idle: "border-line text-muted",
+  selected: "border-accent bg-accent text-on-ink",
+  correct: "border-good bg-good text-on-ink",
+  wrong: "border-bad bg-bad text-on-ink",
+};
 
 export function McqStepView({ step, status, onCheck }: QuestionProps<Extract<Step, { kind: "mcq" }>>) {
   const [selected, setSelected] = useState<number | null>(null);
   const locked = status === "correct" || status === "revealed";
+  // Once checked, the question is frozen; "Try again" remounts it to answer afresh.
+  const answered = status !== "idle";
   return (
     <form onSubmit={(e) => e.preventDefault()}>
-      <Markdown>{step.prompt}</Markdown>
-      <div role="radiogroup" className="mt-4 space-y-2">
+      <Prompt>{step.prompt}</Prompt>
+      <div role="radiogroup" className="mt-7 flex flex-col gap-2.5">
         {step.choices.map((choice, i) => {
           const isSel = selected === i;
-          const showRight = locked && i === step.correctIndex;
-          const showWrong = status === "wrong" && isSel;
+          const state: ChoiceState =
+            locked && i === step.correctIndex ? "correct" : status === "wrong" && isSel ? "wrong" : isSel ? "selected" : "idle";
           return (
             <button
               key={i}
               type="button"
               role="radio"
               aria-checked={isSel}
-              disabled={locked}
+              disabled={answered}
               onClick={() => setSelected(i)}
-              className={`block w-full rounded-xl border-2 px-4 py-3 text-left transition ${
-                showRight
-                  ? "border-good bg-good-bg"
-                  : showWrong
-                    ? "border-bad bg-bad-bg"
-                    : isSel
-                      ? "border-accent"
-                      : "border-line bg-surface hover:border-muted"
-              }`}
+              className={`flex w-full items-center gap-3.5 rounded-[10px] border-[1.5px] px-4 py-3.5 text-left text-lg transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${choiceCls[state]}`}
             >
-              <Markdown>{choice}</Markdown>
+              <span
+                className={`flex h-7 w-7 flex-none items-center justify-center rounded-md border font-mono text-xs ${keyCls[state]}`}
+                aria-hidden
+              >
+                {String.fromCharCode(65 + i)}
+              </span>
+              <span className="min-w-0 flex-1">
+                <Markdown>{choice}</Markdown>
+              </span>
             </button>
           );
         })}
       </div>
-      {!locked && (
+      {!answered && (
         <CheckButton
           disabled={selected === null}
           onClick={() => selected !== null && onCheck(checkMcq(selected, step.correctIndex), step.feedback[selected])}
@@ -78,22 +100,24 @@ export function McqStepView({ step, status, onCheck }: QuestionProps<Extract<Ste
 export function NumericStepView({ step, status, onCheck }: QuestionProps<Extract<Step, { kind: "numeric" }>>) {
   const [value, setValue] = useState("");
   const locked = status === "correct" || status === "revealed";
+  // Once checked, the question is frozen; "Try again" remounts it to answer afresh.
+  const answered = status !== "idle";
   return (
     <form onSubmit={(e) => e.preventDefault()}>
-      <Markdown>{step.prompt}</Markdown>
-      <div className="mt-4 flex items-center gap-2">
+      <Prompt>{step.prompt}</Prompt>
+      <div className="mt-7 flex items-center gap-3">
         <input
           inputMode="decimal"
           aria-label="Your answer"
           className={inputCls}
           value={locked && status === "revealed" ? String(step.answer) : value}
-          disabled={locked}
+          disabled={answered}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Type a number (fractions like 1/4 work)"
         />
-        {step.unit && <span className="text-muted">{step.unit}</span>}
+        {step.unit && <span className="font-mono text-sm text-muted">{step.unit}</span>}
       </div>
-      {!locked && <CheckButton disabled={!value.trim()} onClick={() => onCheck(checkNumeric(value, step.answer, step.tolerance))} />}
+      {!answered && <CheckButton disabled={!value.trim()} onClick={() => onCheck(checkNumeric(value, step.answer, step.tolerance))} />}
     </form>
   );
 }
@@ -101,18 +125,20 @@ export function NumericStepView({ step, status, onCheck }: QuestionProps<Extract
 export function FillStepView({ step, status, onCheck }: QuestionProps<Extract<Step, { kind: "fill" }>>) {
   const [value, setValue] = useState("");
   const locked = status === "correct" || status === "revealed";
+  // Once checked, the question is frozen; "Try again" remounts it to answer afresh.
+  const answered = status !== "idle";
   return (
     <form onSubmit={(e) => e.preventDefault()}>
-      <Markdown>{step.prompt}</Markdown>
+      <Prompt>{step.prompt}</Prompt>
       <input
         aria-label="Your answer"
-        className={`${inputCls} mt-4`}
+        className={`${inputCls} mt-7`}
         value={status === "revealed" ? step.acceptedAnswers[0] : value}
-        disabled={locked}
+        disabled={answered}
         onChange={(e) => setValue(e.target.value)}
         placeholder="Type your answer"
       />
-      {!locked && <CheckButton disabled={!value.trim()} onClick={() => onCheck(checkFill(value, step.acceptedAnswers))} />}
+      {!answered && <CheckButton disabled={!value.trim()} onClick={() => onCheck(checkFill(value, step.acceptedAnswers))} />}
     </form>
   );
 }
@@ -120,6 +146,8 @@ export function FillStepView({ step, status, onCheck }: QuestionProps<Extract<St
 export function OrderStepView({ step, stepKey, status, onCheck }: QuestionProps<Extract<Step, { kind: "order" }>>) {
   const [order, setOrder] = useState(() => seededShuffle(step.items.length, stepKey));
   const locked = status === "correct" || status === "revealed";
+  // Once checked, the question is frozen; "Try again" remounts it to answer afresh.
+  const answered = status !== "idle";
   const shown = status === "revealed" ? step.items.map((_, i) => i) : order;
   const move = (pos: number, delta: number) => {
     const next = [...order];
@@ -130,24 +158,45 @@ export function OrderStepView({ step, stepKey, status, onCheck }: QuestionProps<
   };
   return (
     <form onSubmit={(e) => e.preventDefault()}>
-      <Markdown>{step.prompt}</Markdown>
-      <ol className="mt-4 space-y-2">
+      <Prompt>{step.prompt}</Prompt>
+      <ol className="mt-7 flex flex-col gap-2.5">
         {shown.map((itemIdx, pos) => (
-          <li key={itemIdx} className="flex items-center gap-2 rounded-xl border-2 border-line bg-surface px-3 py-2">
-            <span className="w-6 text-sm text-muted">{pos + 1}.</span>
-            <span className="flex-1">{step.items[itemIdx]}</span>
-            {!locked && (
+          <li
+            key={itemIdx}
+            className={`flex items-center gap-3.5 rounded-[10px] border-[1.5px] px-4 py-3 ${
+              locked ? "border-good bg-good-soft" : "border-line bg-surface"
+            }`}
+          >
+            <span className="flex h-7 w-7 flex-none items-center justify-center rounded-md border border-line font-mono text-xs text-muted">
+              {pos + 1}
+            </span>
+            <span className="flex-1 text-lg">{step.items[itemIdx]}</span>
+            {!answered && (
               <span className="flex gap-1">
-                <button type="button" aria-label="Move up" onClick={() => move(pos, -1)} disabled={pos === 0}
-                  className="rounded-lg border border-line px-2 py-1 disabled:opacity-30">↑</button>
-                <button type="button" aria-label="Move down" onClick={() => move(pos, 1)} disabled={pos === shown.length - 1}
-                  className="rounded-lg border border-line px-2 py-1 disabled:opacity-30">↓</button>
+                <button
+                  type="button"
+                  aria-label="Move up"
+                  onClick={() => move(pos, -1)}
+                  disabled={pos === 0}
+                  className="rounded-md border border-line p-2 text-muted transition hover:border-ink hover:text-ink disabled:opacity-30"
+                >
+                  <ArrowUpIcon />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Move down"
+                  onClick={() => move(pos, 1)}
+                  disabled={pos === shown.length - 1}
+                  className="rounded-md border border-line p-2 text-muted transition hover:border-ink hover:text-ink disabled:opacity-30"
+                >
+                  <ArrowDownIcon />
+                </button>
               </span>
             )}
           </li>
         ))}
       </ol>
-      {!locked && <CheckButton disabled={false} onClick={() => onCheck(checkOrder(order))} />}
+      {!answered && <CheckButton disabled={false} onClick={() => onCheck(checkOrder(order))} />}
     </form>
   );
 }

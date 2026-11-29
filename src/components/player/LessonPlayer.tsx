@@ -1,16 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Lesson } from "@/lib/schema";
 import { markCompleted } from "@/lib/progress";
 import { Markdown } from "../Markdown";
+import { Button, buttonClass } from "../ui/Button";
+import { Eyebrow } from "../ui/Eyebrow";
+import { ProgressBar } from "../ui/ProgressBar";
+import { CheckIcon, CloseIcon, StatusIcon } from "../ui/icons";
 import { FillStepView, McqStepView, NumericStepView, OrderStepView, type Status } from "./steps";
 
-type Props = { courseSlug: string; courseTitle: string; lesson: Lesson; nextLessonId?: string };
+type Props = {
+  courseSlug: string;
+  courseTitle: string;
+  lesson: Lesson;
+  nextLessonId?: string;
+  /** 1-based position of this lesson in the course, and the course's lesson count. */
+  position: number;
+  total: number;
+};
 
 /** Shows one step at a time: explain → question → feedback → continue. */
-export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId }: Props) {
+export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, position, total }: Props) {
   const [index, setIndex] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
   const [feedback, setFeedback] = useState<string | undefined>();
@@ -18,6 +30,11 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId }: 
   const [firstTryCorrect, setFirstTryCorrect] = useState(0);
   const [wrongThisStep, setWrongThisStep] = useState(false);
   const [finished, setFinished] = useState(false);
+  const startedAt = useRef(0);
+  const [minutes, setMinutes] = useState(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   const steps = lesson.steps;
   const step = steps[index];
@@ -39,6 +56,7 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId }: 
   const next = () => {
     if (index + 1 >= steps.length) {
       markCompleted(courseSlug, lesson.id);
+      setMinutes(Math.max(1, Math.round((Date.now() - startedAt.current) / 60000)));
       setFinished(true);
       return;
     }
@@ -58,79 +76,123 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId }: 
   const progressPct = Math.round(((finished ? steps.length : index) / steps.length) * 100);
   const stepKey = `${lesson.id}:${index}:${attempt}`;
 
+  const tone = status === "correct" ? "good" : status === "wrong" ? "bad" : "reveal";
+  const kindLabel = step.kind === "explain" ? "Read" : "Question";
+
   return (
-    <div className="flex min-h-[70vh] flex-col">
-      <div className="flex items-center gap-3">
-        <Link href={`/courses/${courseSlug}/`} aria-label={`Back to ${courseTitle}`} className="text-xl text-muted hover:text-ink">
-          ✕
-        </Link>
-        <div className="h-2 flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={progressPct} aria-valuemin={0} aria-valuemax={100}>
-          <div className="h-full bg-accent transition-all duration-300" style={{ width: `${progressPct}%` }} />
+    <div className="flex min-h-screen flex-col">
+      <header className="border-b border-line">
+        <div className="mx-auto flex max-w-[760px] items-center gap-5 px-5 py-[18px] sm:px-8">
+          <Link
+            href={`/courses/${courseSlug}/`}
+            aria-label={`Back to ${courseTitle}`}
+            className="flex h-[34px] w-[34px] flex-none items-center justify-center rounded-full border border-line text-muted transition hover:border-ink hover:text-ink"
+          >
+            <CloseIcon />
+          </Link>
+          <div className="flex-1">
+            <ProgressBar value={progressPct} label="Lesson progress" />
+          </div>
+          <Eyebrow className="flex-none">{finished ? "Done" : `Step ${index + 1} of ${steps.length}`}</Eyebrow>
         </div>
-      </div>
+      </header>
 
       {finished ? (
-        <div className="mt-16 text-center">
-          <p className="text-5xl" aria-hidden>🎉</p>
-          <h1 className="mt-4 text-2xl font-bold">Lesson complete!</h1>
-          <p className="mt-2 text-muted">
-            {lesson.title} · {firstTryCorrect}/{questionCount} right on the first try
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <main className="mx-auto w-full max-w-[620px] px-5 py-16 text-center sm:px-8 sm:py-[88px]">
+          <div className="mx-auto flex h-[72px] w-[72px] items-center justify-center rounded-full border-[1.5px] border-good bg-good-soft text-good">
+            <CheckIcon size={32} />
+          </div>
+          <div className="mt-7">
+            <Eyebrow>
+              Lesson {position} of {total} · {courseTitle}
+            </Eyebrow>
+          </div>
+          <h1 className="mt-3.5 font-display text-[44px] leading-[1.05] font-normal tracking-[-0.025em] sm:text-[52px]">
+            Lesson <em className="mark-hl">complete.</em>
+          </h1>
+          <p className="mt-4 text-lg text-muted">{lesson.title}</p>
+          <dl className="mx-auto mt-9 grid max-w-[480px] grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-surface">
+            {[
+              [`${firstTryCorrect}/${questionCount}`, "First try"],
+              [String(steps.length), "Steps"],
+              [`${minutes}m`, "Time"],
+            ].map(([value, label]) => (
+              <div key={label} className="flex flex-col-reverse p-[18px]">
+                <dt>
+                  <Eyebrow>{label}</Eyebrow>
+                </dt>
+                <dd className="font-display text-[34px] leading-tight">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             {nextLessonId && (
-              <Link href={`/courses/${courseSlug}/${nextLessonId}/`} className="rounded-xl bg-accent px-6 py-3 font-semibold text-accent-ink">
+              <Link href={`/courses/${courseSlug}/${nextLessonId}/`} className={buttonClass()}>
                 Next lesson →
               </Link>
             )}
-            <Link href={`/courses/${courseSlug}/`} className="rounded-xl border-2 border-line px-6 py-3 font-semibold">
+            <Link href={`/courses/${courseSlug}/`} className={buttonClass(nextLessonId ? "secondary" : "primary")}>
               Back to course
             </Link>
           </div>
-        </div>
+        </main>
       ) : (
-        <>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-muted">
-            {lesson.title} · Step {index + 1} of {steps.length}
-          </p>
-          <div className="mt-3 flex-1 text-lg" key={stepKey}>
-            {step.kind === "explain" && <Markdown>{step.markdown}</Markdown>}
+        <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col px-5 pt-12 pb-16 sm:px-8 sm:pt-14">
+          <Eyebrow tone="accent">
+            {lesson.title} · {kindLabel}
+          </Eyebrow>
+          <div className="mt-3.5 flex-1" key={stepKey}>
+            {step.kind === "explain" && (
+              <div className="text-lg leading-relaxed sm:text-xl">
+                <Markdown>{step.markdown}</Markdown>
+              </div>
+            )}
             {step.kind === "mcq" && <McqStepView step={step} stepKey={stepKey} status={status} onCheck={onCheck} />}
             {step.kind === "numeric" && <NumericStepView step={step} stepKey={stepKey} status={status} onCheck={onCheck} />}
             {step.kind === "fill" && <FillStepView step={step} stepKey={stepKey} status={status} onCheck={onCheck} />}
             {step.kind === "order" && <OrderStepView step={step} stepKey={stepKey} status={status} onCheck={onCheck} />}
+
+            {isQuestion && status !== "idle" && (
+              <div
+                role="status"
+                className={`mt-6 rounded-[10px] border-[1.5px] px-5 py-[18px] ${
+                  tone === "good" ? "border-good bg-good-soft" : tone === "bad" ? "border-bad bg-bad-soft" : "border-line bg-surface"
+                }`}
+              >
+                <p
+                  className={`flex items-center gap-2 font-bold ${
+                    tone === "good" ? "text-good" : tone === "bad" ? "text-bad" : "text-ink"
+                  }`}
+                >
+                  <StatusIcon tone={tone} />
+                  {status === "correct" ? "Correct!" : status === "wrong" ? "Not quite." : "Here's the answer"}
+                </p>
+                <div className="mt-1.5 leading-relaxed">
+                  {feedback && <Markdown>{feedback}</Markdown>}
+                  {status !== "wrong" && <Markdown>{step.explanation}</Markdown>}
+                </div>
+                {status === "wrong" && (
+                  <div className="mt-3 flex gap-2.5">
+                    <Button size="sm" onClick={retry}>
+                      Try again
+                    </Button>
+                    <Button size="sm" variant="secondary" onClick={() => setStatus("revealed")}>
+                      Show answer
+                    </Button>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
-          {isQuestion && status !== "idle" && (
-            <div
-              role="status"
-              className={`mt-6 rounded-xl border-2 p-4 ${status === "wrong" ? "border-bad bg-bad-bg" : "border-good bg-good-bg"}`}
-            >
-              <p className={`font-semibold ${status === "wrong" ? "text-bad" : "text-good"}`}>
-                {status === "correct" ? "Correct!" : status === "wrong" ? "Not quite." : "Here's the answer"}
-              </p>
-              {feedback && <Markdown>{feedback}</Markdown>}
-              {status !== "wrong" && <Markdown>{step.explanation}</Markdown>}
-              {status === "wrong" && (
-                <div className="mt-3 flex gap-3">
-                  <button onClick={retry} className="rounded-lg bg-accent px-4 py-2 font-semibold text-accent-ink">Try again</button>
-                  <button onClick={() => setStatus("revealed")} className="rounded-lg border-2 border-line bg-surface px-4 py-2 font-semibold">
-                    Show answer
-                  </button>
-                </div>
-              )}
+          {canContinue && (
+            <div className="mt-8 flex justify-end border-t border-line pt-6">
+              <Button onClick={next} autoFocus className="w-full sm:w-auto sm:min-w-40">
+                {index + 1 >= steps.length ? "Finish" : "Continue"}
+              </Button>
             </div>
           )}
-
-          {canContinue && (
-            <button
-              onClick={next}
-              autoFocus
-              className="mt-6 w-full rounded-xl bg-accent px-5 py-3 font-semibold text-accent-ink sm:ml-auto sm:w-auto"
-            >
-              {index + 1 >= steps.length ? "Finish" : "Continue"}
-            </button>
-          )}
-        </>
+        </main>
       )}
     </div>
   );

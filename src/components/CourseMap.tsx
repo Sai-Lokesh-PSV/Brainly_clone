@@ -3,77 +3,148 @@
 import Link from "next/link";
 import { useCompleted } from "./ProgressBadge";
 import { resetCourse } from "@/lib/progress";
+import { Button, buttonClass } from "./ui/Button";
+import { Eyebrow } from "./ui/Eyebrow";
+import { ProgressBar } from "./ui/ProgressBar";
+import { CheckIcon, LockIcon } from "./ui/icons";
 
 type LessonInfo = { id: string; title: string; objective: string; estMinutes: number };
 type UnitInfo = { id: string; title: string; summary: string; lessons: LessonInfo[] };
+type LessonState = "done" | "current" | "open" | "locked";
+
+/** Where the learner is in a course: completed ids, lesson order, the first unfinished lesson. */
+function usePath(courseSlug: string, units: UnitInfo[]) {
+  const done = new Set(useCompleted(courseSlug));
+  const order = units.flatMap((u) => u.lessons);
+  const firstOpenIdx = order.findIndex((l) => !done.has(l.id));
+  const stateOf = (id: string): LessonState => {
+    const idx = order.findIndex((l) => l.id === id);
+    if (done.has(id)) return "done";
+    if (idx === firstOpenIdx) return "current";
+    if (idx === 0 || done.has(order[idx - 1].id)) return "open";
+    return "locked";
+  };
+  return { done, order, firstOpenIdx, stateOf };
+}
+
+/** Sidebar card: how far along, and a button to the next lesson. */
+export function CourseProgressCard({ courseSlug, units }: { courseSlug: string; units: UnitInfo[] }) {
+  const { done, order, firstOpenIdx } = usePath(courseSlug, units);
+  const total = order.length;
+  const count = order.filter((l) => done.has(l.id)).length;
+  const pct = total ? (count / total) * 100 : 0;
+  const next = firstOpenIdx >= 0 ? order[firstOpenIdx] : undefined;
+
+  return (
+    <div className="mt-7 rounded-2xl border border-line bg-surface p-5">
+      <div className="flex items-baseline justify-between">
+        <p className="font-display text-2xl">
+          {count} <span className="text-base text-muted">of {total} done</span>
+        </p>
+        <Eyebrow>{Math.round(pct)}%</Eyebrow>
+      </div>
+      <div className="mt-3">
+        <ProgressBar value={pct} label="Course progress" />
+      </div>
+      <div className="mt-[18px] flex flex-col gap-1.5">
+        {next ? (
+          <Link href={`/courses/${courseSlug}/${next.id}/`} className={buttonClass()}>
+            {count === 0 ? "Start course →" : `Continue lesson ${firstOpenIdx + 1} →`}
+          </Link>
+        ) : (
+          <p className="py-2 text-center text-sm font-medium text-good">Course complete. Nice work!</p>
+        )}
+        {count > 0 && (
+          <Button variant="ghost" size="sm" onClick={() => resetCourse(courseSlug)}>
+            Reset progress
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const rowState: Record<LessonState, string> = {
+  done: "border-line bg-surface hover:border-ink",
+  current: "border-accent bg-surface shadow-[0_0_0_3px_var(--accent-soft)] hover:border-accent",
+  open: "border-line bg-surface hover:border-ink",
+  locked: "border-line bg-transparent opacity-55",
+};
+
+const dotState: Record<LessonState, string> = {
+  done: "border-good bg-good text-on-ink",
+  current: "border-accent bg-accent text-on-ink",
+  open: "border-line bg-ground text-muted",
+  locked: "border-line bg-ground text-muted",
+};
+
+function LessonRow({ href, number, lesson, state }: { href: string; number: number; lesson: LessonInfo; state: LessonState }) {
+  const body = (
+    <>
+      <span
+        className={`flex h-[30px] w-[30px] flex-none items-center justify-center rounded-full border font-mono text-xs font-semibold ${dotState[state]}`}
+        aria-hidden
+      >
+        {state === "done" ? <CheckIcon /> : state === "locked" ? <LockIcon /> : number}
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
+        <span className="font-semibold">{lesson.title}</span>
+        <span className="text-sm leading-snug text-muted">{lesson.objective}</span>
+      </span>
+      {state === "current" ? (
+        <span className="hidden flex-none rounded-full bg-ink px-3.5 py-[7px] text-sm font-semibold text-on-ink sm:inline">
+          {number === 1 ? "Start" : "Continue"}
+        </span>
+      ) : (
+        <span className="flex-none font-mono text-xs text-muted">{lesson.estMinutes} min</span>
+      )}
+    </>
+  );
+  const cls = `flex items-center gap-4 rounded-[10px] border px-4 py-3.5 text-ink transition ${rowState[state]}`;
+  if (state === "locked") {
+    return (
+      <div className={cls} aria-disabled aria-label={`${lesson.title} (locked)`}>
+        {body}
+      </div>
+    );
+  }
+  return (
+    <Link
+      href={href}
+      className={`${cls} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
+      aria-label={`${lesson.title}${state === "done" ? " (completed)" : ""}`}
+    >
+      {body}
+    </Link>
+  );
+}
 
 /** Units → lessons as a path. A lesson unlocks when the previous one is complete. */
 export function CourseMap({ courseSlug, units }: { courseSlug: string; units: UnitInfo[] }) {
-  const done = new Set(useCompleted(courseSlug));
-  const order = units.flatMap((u) => u.lessons.map((l) => l.id));
-  const firstOpen = order.find((id) => !done.has(id));
-
+  const { order, stateOf } = usePath(courseSlug, units);
   return (
-    <div className="mt-8 space-y-8">
+    <div className="space-y-12">
       {units.map((unit, ui) => (
         <section key={unit.id} aria-labelledby={`u-${unit.id}`}>
-          <h2 id={`u-${unit.id}`} className="text-lg font-semibold">
-            <span className="text-muted">Unit {ui + 1} · </span>
+          <Eyebrow>Unit {String(ui + 1).padStart(2, "0")}</Eyebrow>
+          <h2 id={`u-${unit.id}`} className="mt-1.5 font-display text-2xl font-medium tracking-[-0.015em]">
             {unit.title}
           </h2>
-          <p className="text-sm text-muted">{unit.summary}</p>
-          <ol className="mt-4 space-y-2 border-l-2 border-line pl-4">
-            {unit.lessons.map((l) => {
-              const idx = order.indexOf(l.id);
-              const complete = done.has(l.id);
-              const unlocked = complete || idx === 0 || done.has(order[idx - 1]);
-              const current = l.id === firstOpen;
-              const body = (
-                <div className="flex items-start gap-3">
-                  <span
-                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                      complete ? "bg-good text-white" : current ? "bg-accent text-accent-ink" : "bg-line text-muted"
-                    }`}
-                    aria-hidden
-                  >
-                    {complete ? "✓" : unlocked ? idx + 1 : "🔒"}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-medium">{l.title}</p>
-                    <p className="text-sm text-muted">
-                      {l.objective} · {l.estMinutes} min
-                    </p>
-                  </div>
-                </div>
-              );
-              return (
-                <li key={l.id}>
-                  {unlocked ? (
-                    <Link
-                      href={`/courses/${courseSlug}/${l.id}/`}
-                      className={`block rounded-xl border bg-surface p-3 transition hover:border-accent ${
-                        current ? "border-accent" : "border-line"
-                      }`}
-                      aria-label={`${l.title}${complete ? " (completed)" : ""}`}
-                    >
-                      {body}
-                    </Link>
-                  ) : (
-                    <div className="rounded-xl border border-line p-3 opacity-60" aria-disabled>
-                      {body}
-                    </div>
-                  )}
-                </li>
-              );
-            })}
+          <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">{unit.summary}</p>
+          <ol className="mt-[18px] flex flex-col gap-2.5">
+            {unit.lessons.map((l) => (
+              <li key={l.id}>
+                <LessonRow
+                  href={`/courses/${courseSlug}/${l.id}/`}
+                  number={order.findIndex((o) => o.id === l.id) + 1}
+                  lesson={l}
+                  state={stateOf(l.id)}
+                />
+              </li>
+            ))}
           </ol>
         </section>
       ))}
-      {done.size > 0 && (
-        <button onClick={() => resetCourse(courseSlug)} className="text-sm text-muted underline hover:text-ink">
-          Reset progress
-        </button>
-      )}
     </div>
   );
 }
