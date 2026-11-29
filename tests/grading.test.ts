@@ -13,6 +13,14 @@ describe("checkFill", () => {
     expect(checkFill("Sample Space", ["sample space", "outcome space"])).toBe(true);
     expect(checkFill("outcome space.", ["sample space", "outcome space"])).toBe(true);
   });
+  it("accepts symbol and code answers", () => {
+    expect(checkFill(":", ["colon", ":"])).toBe(true);
+    expect(checkFill(" : ", ["colon", ":"])).toBe(true);
+    expect(checkFill("x=5", ["x = 5"])).toBe(true);
+    expect(checkFill("==", ["=="])).toBe(true);
+    expect(checkFill(";", [":"])).toBe(false);
+  });
+
   it("rejects empty and wrong answers", () => {
     expect(checkFill("", ["x"])).toBe(false);
     expect(checkFill("event", ["sample space"])).toBe(false);

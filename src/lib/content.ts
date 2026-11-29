@@ -4,7 +4,8 @@ import { Course, type Lesson } from "./schema";
 
 /** Build-time content loader. Reads content/courses/<slug>/course.json. */
 
-export const CONTENT_DIR = path.join(process.cwd(), "content", "courses");
+/** Where courses live. COURSES_DIR overrides it (used by the end-to-end tests). */
+export const CONTENT_DIR = process.env.COURSES_DIR || path.join(process.cwd(), "content", "courses");
 
 export function loadCourses(): Course[] {
   if (!fs.existsSync(CONTENT_DIR)) return [];

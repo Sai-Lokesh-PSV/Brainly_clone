@@ -76,7 +76,8 @@ fixes flagged questions and spot-checks quality. It can also write a course's JS
 | `npm run dev` | Development server |
 | `npm run gen -- "<topic>"` | Generate a course with Claude |
 | `npm run validate` | Check every course against the schema |
-| `npm test` | Unit tests for answer grading |
+| `npm test` | Unit, content and generator tests (fast, no browser) |
+| `npm run test:e2e` | Builds both modes, then runs the browser tests |
 | `npm run build` / `npm start` | Server build with in-app generation |
 | `npm run build:static` | Validate, then export a static site to `out/` |
 
@@ -89,6 +90,25 @@ fixes flagged questions and spot-checks quality. It can also write a course's JS
 - `scripts/lib/providers.ts`: Claude CLI and Claude API providers
 - `src/lib/jobs.ts` and `src/app/api/`: background generation jobs for in-app requests
 - `content/courses/`: course JSON files
+
+## Tests
+
+Every push runs the full suite in GitHub Actions (`.github/workflows/test.yml`). Nothing in it calls Claude:
+generation is tested against a fake Claude CLI (`e2e/fixtures/fake-claude.mjs`) that returns canned answers.
+
+- **Grading** (`tests/grading.test.ts`): answer checking for numbers, fractions, text, symbols and ordering.
+- **Markdown** (`tests/markdown.test.ts`): prices like "$500" stay text and never turn into math.
+- **Content** (`tests/content.test.ts`): every course must have answers its own grader accepts, formulas KaTeX
+  can render, no prices parsed as math, and URL-safe ids. A broken course fails the deploy.
+- **Generator** (`tests/generator.test.ts`): the real generator end to end against the fake CLI, including that
+  the CLI is called with its tools turned off, that a hostile topic can't run shell commands, and clear errors
+  when the CLI is missing or signed out.
+- **Browser** (`e2e/`): plays every lesson of every course to the end; wrong answers, retry and reveal; the
+  keyboard; progress, unlocking and reset; storage blocked; no sideways scrolling at 320px; axe accessibility
+  checks in light and dark; every internal link; 404s; and, in server mode, the topic-request API (bad input,
+  reuse, duplicate jobs, injection) and the request-to-course flow in the UI.
+
+Locally, `PW_CHROMIUM=/path/to/chromium npm run test:e2e` uses a Chromium you already have.
 
 ## Deploy
 

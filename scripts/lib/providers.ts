@@ -108,7 +108,7 @@ export function cliProvider(model = "opus"): Provider {
           out = JSON.parse(stdout.trim().split("\n").pop() ?? "");
         } catch {
           lastError = `Claude CLI exited with code ${code} and no JSON result.${stderr ? `\n${stderr.trim().slice(0, 500)}` : ""}`;
-          if (/log ?in|auth|credential/i.test(stderr)) lastError += "\nRun `claude` once to sign in.";
+          if (/log(ged)? ?in|sign(ed)? ?in|auth|credential/i.test(stderr)) lastError += "\nRun `claude` once to sign in.";
           continue;
         }
         if (typeof out.total_cost_usd === "number") totalCost += out.total_cost_usd;

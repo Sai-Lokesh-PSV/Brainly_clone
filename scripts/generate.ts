@@ -43,7 +43,14 @@ if (!topic) {
   process.exit(1);
 }
 
-const provider = pickProvider(values.provider!, values.model);
+const provider = (() => {
+  try {
+    return pickProvider(values.provider!, values.model);
+  } catch (err) {
+    console.error(`✗ ${err instanceof Error ? err.message : err}`);
+    process.exit(1);
+  }
+})();
 
 const SYSTEM = `You are an expert curriculum designer who builds interactive, learn-by-doing courses (in the spirit of Brilliant.org) that anyone, anywhere can follow.
 
@@ -136,7 +143,7 @@ Requirements:
   const flagged = await verify(course);
 
   const problems = lintCourse(course);
-  const outDir = path.join(process.cwd(), "content", "courses", slug);
+  const outDir = path.join(process.env.COURSES_DIR || path.join(process.cwd(), "content", "courses"), slug);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, "course.json"), JSON.stringify(course, null, 2) + "\n");
   const reviewFile = path.join(outDir, "review.json");
@@ -146,10 +153,10 @@ Requirements:
     fs.rmSync(reviewFile);
   }
 
-  console.log(`\n✅ Wrote content/courses/${slug}/course.json`);
+  console.log(`\n✅ Wrote ${path.relative(process.cwd(), outDir) || outDir}/course.json`);
   if (problems.length) console.log(`⚠️  ${problems.length} lint problem(s):\n   ${problems.join("\n   ")}`);
   if (flagged.length) {
-    console.log(`⚠️  ${flagged.length} question(s) need review (see content/courses/${slug}/review.json):`);
+    console.log(`⚠️  ${flagged.length} question(s) need review (see ${path.relative(process.cwd(), reviewFile) || reviewFile}):`);
     flagged.forEach((f) => console.log(`   - ${f.lessonId} step ${f.step}: ${f.reason}`));
   }
   if (!problems.length && !flagged.length) console.log("   All answers verified. Run `npm run dev` to try it.");

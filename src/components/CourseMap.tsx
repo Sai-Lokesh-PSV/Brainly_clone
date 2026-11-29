@@ -68,7 +68,8 @@ const rowState: Record<LessonState, string> = {
   done: "border-line bg-surface hover:border-ink",
   current: "border-accent bg-surface shadow-[0_0_0_3px_var(--accent-soft)] hover:border-accent",
   open: "border-line bg-surface hover:border-ink",
-  locked: "border-line bg-transparent opacity-55",
+  // Dashed and muted rather than faded: locked lessons stay readable (WCAG contrast).
+  locked: "border-dashed border-line bg-transparent text-muted",
 };
 
 const dotState: Record<LessonState, string> = {
@@ -88,7 +89,11 @@ function LessonRow({ href, number, lesson, state }: { href: string; number: numb
         {state === "done" ? <CheckIcon /> : state === "locked" ? <LockIcon /> : number}
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-        <span className="font-semibold">{lesson.title}</span>
+        <span className="font-semibold">
+          {lesson.title}
+          {state === "done" && <span className="sr-only"> (completed)</span>}
+          {state === "locked" && <span className="sr-only"> (locked: finish the lesson before it first)</span>}
+        </span>
         <span className="text-sm leading-snug text-muted">{lesson.objective}</span>
       </span>
       {state === "current" ? (
@@ -100,10 +105,10 @@ function LessonRow({ href, number, lesson, state }: { href: string; number: numb
       )}
     </>
   );
-  const cls = `flex items-center gap-4 rounded-[10px] border px-4 py-3.5 text-ink transition ${rowState[state]}`;
+  const cls = `flex items-center gap-4 rounded-[10px] border px-4 py-3.5 transition ${state === "locked" ? "" : "text-ink"} ${rowState[state]}`;
   if (state === "locked") {
     return (
-      <div className={cls} aria-disabled aria-label={`${lesson.title} (locked)`}>
+      <div className={cls}>
         {body}
       </div>
     );
@@ -112,7 +117,6 @@ function LessonRow({ href, number, lesson, state }: { href: string; number: numb
     <Link
       href={href}
       className={`${cls} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
-      aria-label={`${lesson.title}${state === "done" ? " (completed)" : ""}`}
     >
       {body}
     </Link>

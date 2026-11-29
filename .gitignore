@@ -4,3 +4,6 @@ out
 next-env.d.ts
 *.tsbuildinfo
 .env*
+out-e2e
+test-results
+playwright-report

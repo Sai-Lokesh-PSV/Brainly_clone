@@ -12,10 +12,16 @@ export function normalizeText(s: string): string {
     .replace(/^(the|a|an) /, "");
 }
 
+/** Lower-case with all whitespace removed: for answers that are symbols or code (":", "x=5"). */
+function compact(s: string): string {
+  return s.normalize("NFKC").toLowerCase().replace(/\s+/g, "").replace(/\.$/, "");
+}
+
 export function checkFill(input: string, accepted: string[]): boolean {
   const n = normalizeText(input);
-  if (!n) return false;
-  return accepted.some((a) => normalizeText(a) === n);
+  const c = compact(input);
+  if (!c) return false;
+  return accepted.some((a) => (n !== "" && normalizeText(a) === n) || compact(a) === c);
 }
 
 /** Parses "3.5", "1,000", "1/4", "25%" (→ 25). Returns null if not a number. */

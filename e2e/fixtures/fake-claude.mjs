@@ -1,0 +1,64 @@
+#!/usr/bin/env node
+/**
+ * Stand-in for the Claude Code CLI in tests: answers `claude -p --output-format json --json-schema …`
+ * with canned structured output chosen from the schema's shape. Costs nothing, needs no sign-in.
+ * FAKE_CLAUDE_MODE=fail simulates a CLI that isn't signed in.
+ */
+import fs from "node:fs";
+
+const args = process.argv.slice(2);
+if (args[0] === "--version") {
+  console.log("9.9.9 (Claude Code, fake)");
+  process.exit(0);
+}
+if (process.env.FAKE_CLAUDE_LOG) fs.appendFileSync(process.env.FAKE_CLAUDE_LOG, JSON.stringify(args.filter((a) => !a.startsWith("{"))) + "\n");
+if (process.env.FAKE_CLAUDE_MODE === "fail") {
+  console.error("Error: not logged in. Run `claude` to sign in.");
+  process.exit(1);
+}
+
+const schema = JSON.parse(args[args.indexOf("--json-schema") + 1] ?? "{}");
+const prompt = fs.readFileSync(0, "utf8");
+const props = Object.keys(schema.properties ?? {});
+
+let output;
+if (props.includes("units")) {
+  const slug = prompt.match(/Set slug to "([^"]+)"/)?.[1] ?? "fake-course";
+  const topic = prompt.match(/course on: "([^"]+)"/)?.[1] ?? "Fake topic";
+  output = {
+    slug,
+    title: `Fake: ${topic}`,
+    description: "A course made by the fake Claude CLI for tests.",
+    level: "beginner",
+    language: "en",
+    prerequisites: [],
+    units: [
+      {
+        id: "unit-one",
+        title: "Unit one",
+        summary: "The first unit.",
+        lessons: [
+          { id: "lesson-one", title: "Lesson one", objective: "Do the first thing.", estMinutes: 3 },
+          { id: "lesson-two", title: "Lesson two", objective: "Do the second thing.", estMinutes: 4 },
+        ],
+      },
+    ],
+  };
+} else if (props.includes("steps")) {
+  output = {
+    steps: [
+      { kind: "explain", markdown: "Two plus two makes $2 + 2 = 4$. A snack costs $3 and a drink $2." },
+      { kind: "mcq", prompt: "What is $2 + 2$?", choices: ["3", "4", "5"], correctIndex: 1, feedback: ["Too low.", "Yes.", "Too high."], explanation: "Count it out." },
+      { kind: "numeric", prompt: "What is half of 10?", answer: 5, tolerance: 0, explanation: "10 / 2 = 5." },
+      { kind: "fill", prompt: "Which symbol ends a Python `if` line?", acceptedAnswers: ["colon", ":"], explanation: "A colon." },
+      { kind: "order", prompt: "Order from smallest to largest.", items: ["1", "2", "3"], explanation: "Count up." },
+    ],
+  };
+} else if (props.includes("verdicts")) {
+  const refs = [...prompt.matchAll(/### ref: (\S+)/g)].map((m) => m[1]);
+  output = { verdicts: refs.map((ref, i) => ({ ref, agrees: i !== 0, reason: i === 0 ? "Fake flag for testing." : "" })) };
+} else {
+  output = {};
+}
+
+console.log(JSON.stringify({ type: "result", subtype: "success", is_error: false, result: JSON.stringify(output), structured_output: output, total_cost_usd: 0 }));
