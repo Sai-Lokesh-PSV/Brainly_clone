@@ -116,7 +116,8 @@ Requirements:
 - mcq: 3-4 choices, feedback has exactly one entry per choice, correctIndex is 0-based.
 - numeric: set tolerance appropriately (0 for integers; e.g. 0.01 for decimals).
 - fill: list every reasonable spelling or synonym in acceptedAnswers.
-- order: give items in the CORRECT order (the app shuffles them).`,
+- order: give items in the CORRECT order (the app shuffles them). Exactly ONE order must be valid: each item must need the
+  result of the item before it (a chain), so no two items could swap. Skip order questions for steps that could run in parallel.`,
     );
     console.log(`     ✓ ${lesson.title} (${steps.length} steps) [${++done}/${flat.length}]`);
     return steps;

@@ -1,0 +1,509 @@
+{
+  "slug": "budgeting-basics",
+  "title": "Budgeting Basics",
+  "description": "Learn how to see where your money goes and give every unit of money a job. Through short, hands-on exercises you will track income and spending, sort needs from wants, and build a simple monthly budget that you can keep using.",
+  "level": "beginner",
+  "language": "en",
+  "prerequisites": [
+    "Basic arithmetic: adding, subtracting, and simple percentages"
+  ],
+  "units": [
+    {
+      "id": "unit-know-your-money",
+      "title": "Know Your Money",
+      "summary": "Before making a plan, learn to see clearly what comes in and what goes out, and why the difference matters.",
+      "lessons": [
+        {
+          "id": "income-minus-spending",
+          "title": "Money In, Money Out",
+          "objective": "Calculate whether a month ends with extra money or a shortfall by subtracting total spending from total income.",
+          "estMinutes": 5,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Sam gets **1,500** in money this month. During the same month, he spends **1,700**. (Use any currency you like. The numbers work the same way.)\n\nWhat happens at the end of Sam's month?",
+              "choices": [
+                "He has money left over",
+                "He is short of money",
+                "He has exactly zero left",
+                "We can't tell without more information"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "Look again: he spent more than he got. When more goes out than comes in, nothing is left over.",
+                "Right! He spent 200 more than he got, so he is short.",
+                "Zero would only happen if he spent exactly 1,500. He spent more than that.",
+                "We have what we need: how much came in and how much went out. That's enough to answer."
+              ],
+              "explanation": "Sam spent 1,700 but only got 1,500. More money went out than came in, so he is 200 short."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Every month, money **comes in** and money **goes out**. Money that comes in is called **income**, for example pay from a job. Money that goes out is called **spending**, for example rent, food, and bus fares.\n\nTo find out how your month went, use one simple rule:\n\n$$\\text{Income} - \\text{Spending} = \\text{What's left}$$"
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Lena's income this month is **2,000**. She spends:\n\n- Rent: 900\n- Food: 400\n- Transport: 150\n- Phone: 50\n\nWhat is her **total spending**?",
+              "answer": 1500,
+              "tolerance": 0,
+              "explanation": "Add up all the spending: $900 + 400 + 150 + 50 = 1{,}500$."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Lena's income is **2,000** and her total spending is **1,500**. How much does she have left at the end of the month?",
+              "answer": 500,
+              "tolerance": 0,
+              "explanation": "Income minus spending: $2{,}000 - 1{,}500 = 500$. Lena ends the month with 500 extra."
+            },
+            {
+              "kind": "explain",
+              "markdown": "The answer to $\\text{Income} - \\text{Spending}$ tells you how your month went:\n\n- **Positive** (more than 0): you have **extra money**, also called a **surplus**.\n- **Zero**: you **break even**. You spent exactly what you got.\n- **Negative** (less than 0): you have a **shortfall**, also called a **deficit**. You spent more than you got."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Spending is bigger than income, so Income − Spending gives a negative number. One word for this result is a ______. (Hint: the opposite of a surplus.)",
+              "acceptedAnswers": [
+                "shortfall",
+                "deficit",
+                "a shortfall",
+                "a deficit",
+                "short fall"
+              ],
+              "explanation": "A negative result means you spent more than you earned. This is called a shortfall, or a deficit."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Amir's income is **1,200** and his spending is **1,350**. What is $\\text{Income} - \\text{Spending}$?",
+              "choices": [
+                "150, so he has 150 extra",
+                "−150, so he has a shortfall of 150",
+                "2,550",
+                "0, so he breaks even"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "This subtracts in the wrong order (1,350 − 1,200). Always start with income: 1,200 − 1,350 gives a negative number.",
+                "Correct! 1,200 − 1,350 = −150. He spent 150 more than he got.",
+                "This adds the numbers together. To see what is left, we subtract spending from income.",
+                "He would only break even if he spent exactly 1,200. He spent more than that."
+              ],
+              "explanation": "$1{,}200 - 1{,}350 = -150$. The result is negative, so Amir has a shortfall of 150."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these steps for checking your month in the correct order. Each step needs the result of the step before it.",
+              "items": [
+                "Add up all your income to get total income",
+                "Subtract total spending from total income",
+                "Check if the result is positive, zero, or negative",
+                "Decide what to do with the extra money or the shortfall"
+              ],
+              "explanation": "You need total income before you can subtract spending from it. You need that result before you can check its sign. And you need to know the sign before you can decide whether to save the extra or cut back."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Two common mistakes: **forgetting some income** and **forgetting small spending**. Income can come from more than one place, like a job plus money from selling things. Small costs, like a snack every week, are easy to forget, but they add up. A snack of 30 each week for 4 weeks costs $30 \\times 4 = 120$ in a month."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Ravi has two kinds of income this month: **1,600** from his job and **250** from selling crafts.\n\nHis spending:\n\n- Rent: 800\n- Food: 450\n- Transport: 120\n- Snacks: 30 each week, for 4 weeks\n- A gift for a friend: 200\n\nHow much does Ravi have left at the end of the month?",
+              "answer": 160,
+              "tolerance": 0,
+              "explanation": "Total income: $1{,}600 + 250 = 1{,}850$. Snacks: $30 \\times 4 = 120$. Total spending: $800 + 450 + 120 + 120 + 200 = 1{,}690$. What's left: $1{,}850 - 1{,}690 = 160$ extra."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Kofi's income is **1,000**. He spends 600 on rent, 300 on food, 80 on transport, and 40 on internet.\n\nWhich sentence describes Kofi's month?",
+              "choices": [
+                "He has 20 extra",
+                "He has a shortfall of 20",
+                "He breaks even",
+                "He has a shortfall of 1,020"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "The difference is 20, but check the direction. His spending (1,020) is more than his income (1,000), so the result is negative.",
+                "Correct! Total spending is 1,020, and 1,000 − 1,020 = −20.",
+                "He's close, but his spending adds up to 1,020, not exactly 1,000.",
+                "1,020 is his total spending, not what's left. Subtract it from his income: 1,000 − 1,020."
+              ],
+              "explanation": "Total spending: $600 + 300 + 80 + 40 = 1{,}020$. Then $1{,}000 - 1{,}020 = -20$. The result is negative, so Kofi has a shortfall of 20."
+            }
+          ]
+        },
+        {
+          "id": "fixed-vs-variable-costs",
+          "title": "Fixed and Variable Costs",
+          "objective": "Sort expenses into fixed costs that stay the same each month and variable costs that change, and explain which ones are easier to adjust.",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "explain",
+              "markdown": "Meet Sam. Sam looks at the last three months of spending to see where the money goes.\n\n| Expense | Month 1 | Month 2 | Month 3 |\n|---|---|---|---|\n| Rent | $500 | $500 | $500 |\n| Food | $180 | $220 | $150 |\n\nLook closely: one of these rows behaves differently from the other."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which of Sam's expenses **changed** from month to month?",
+              "choices": [
+                "Rent",
+                "Food",
+                "Both rent and food",
+                "Neither"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "Look again: rent was $500 every month. It did not change.",
+                "Yes! Food was $180, then $220, then $150. The amount moved up and down.",
+                "Rent stayed at $500 all three months, so only one expense changed.",
+                "Check the food row: $180, $220, and $150 are different numbers."
+              ],
+              "explanation": "Rent was the same each month ($500). Food went from $180 to $220 to $150, so food is the expense that changed."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Expenses come in two types.\n\n- A **fixed cost** is the same amount every month, like rent or a phone plan with a set monthly price.\n- A **variable cost** changes from month to month, like food, fuel, or going out with friends.\n\nTo sort an expense, ask: *\"Will I pay the exact same amount next month?\"* If yes, it is fixed. If it depends on what you use or buy, it is variable."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which of these is most likely a **fixed** cost?",
+              "choices": [
+                "Groceries",
+                "A phone plan that costs $30 every month",
+                "Taxi rides",
+                "Snacks at work"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "Groceries depend on what and how much you buy, so the total changes. That makes them variable.",
+                "Correct! The price is set at $30 and it is the same every month, so it is fixed.",
+                "The cost of taxis depends on how often and how far you ride. That changes each month, so it is variable.",
+                "Snacks depend on how many you buy. Some months you buy more and some months less, so they are variable."
+              ],
+              "explanation": "A phone plan with a set monthly price costs the same amount each month, so it is a fixed cost. The others depend on how much you buy or use."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Electricity bills go up in months when you use more power and down when you use less. A cost that changes like this is called a ______ cost.",
+              "acceptedAnswers": [
+                "variable",
+                "a variable",
+                "variable cost",
+                "changing",
+                "flexible"
+              ],
+              "explanation": "Electricity depends on how much you use, so the amount changes each month. That makes it a variable cost."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Here is why the two types matter: **variable costs are usually easier to adjust.** You can decide today to cook at home instead of eating out, or to walk instead of taking a taxi.\n\nFixed costs are harder to change. To lower your rent, you may need to move to a new home. To lower a plan's price, you may need to wait for a contract to end."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Sam wants to spend $40 less **this month**. Which change can Sam make most quickly?",
+              "choices": [
+                "Move to a cheaper apartment",
+                "Eat out less and cook at home more",
+                "Ask for a lower rent next year",
+                "Cancel a 12-month gym contract that has 8 months left"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "Moving takes a lot of time and planning. It is a fixed cost, so it is slow to change.",
+                "Right! Food is a variable cost. Sam can change it starting today.",
+                "That might help someday, but it will not save money this month.",
+                "Contracts often lock the price in place. Cancelling early can be hard or can cost extra fees."
+              ],
+              "explanation": "Eating out is a variable cost, and Sam controls it every day. Fixed costs like rent and contracts take longer to change."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Sam's monthly costs are: rent $500, phone plan $30, monthly bus pass $40, food $200, and fun $60. The rent, phone plan, and bus pass are fixed. What is the **total of Sam's fixed costs**?",
+              "answer": 570,
+              "tolerance": 0,
+              "unit": "$",
+              "explanation": "Add only the fixed costs: $500 + $30 + $40 = $570. Food and fun are variable, so leave them out."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Fixed costs set the **minimum** you must pay each month, no matter what. Whatever income is left after the fixed costs is the money you have for variable costs.\n\nIn the last lesson you subtracted spending from income. You can do the same thing here: **income − fixed costs = money left for variable costs.**"
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Sam earns $900 a month. Sam's fixed costs are $570. How much money is left each month for variable costs like food and fun?",
+              "answer": 330,
+              "tolerance": 0,
+              "unit": "$",
+              "explanation": "$900 − $570 = $330. Sam must fit all variable spending into this $330 to avoid a shortfall."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these expenses in order from **easiest to reduce quickly** to **hardest to reduce quickly**.",
+              "items": [
+                "Buying coffee at a café (you can stop today)",
+                "Monthly phone plan (you can switch when the current month ends)",
+                "Home rent (you must find a new home and move)"
+              ],
+              "explanation": "Coffee is a variable cost, so you control it every day. The phone plan is fixed, but you can change it after a short wait. Rent is the hardest to change because you would have to move."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Lina earns $930 a month. Her costs are: rent $600 (fixed), internet $40 (fixed), food $250 (variable), and entertainment $90 (variable). This adds up to $980, so she is $50 short. What is the **most sensible first step** to fix this next month?",
+              "choices": [
+                "Spend $50 less on entertainment and food",
+                "Stop paying for internet right away",
+                "Move to a new apartment next month",
+                "Do nothing, because fixed costs are the problem"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Great choice! Entertainment and food are variable costs. Lina can cut $50 from them quickly and close the gap.",
+                "Internet is a fixed cost and may be under contract. Also, she may need it, so this is not the best first step.",
+                "Moving takes time and money. It is a big change for a $50 gap that variable costs can cover.",
+                "Fixed costs are hard to change, but variable costs can still be cut. Doing nothing leaves her short every month."
+              ],
+              "explanation": "Variable costs are the easiest to adjust. When Lina cuts $50 from entertainment and food, her spending drops from $980 to $930. That matches her income without big changes like moving."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-build-your-budget",
+      "title": "Build Your Budget",
+      "summary": "Turn what you know about your money into a simple plan, then learn to check and adjust it as life changes.",
+      "lessons": [
+        {
+          "id": "needs-wants-savings",
+          "title": "Needs, Wants, and Savings",
+          "objective": "Split an income into needs, wants, and savings using a simple rule like 50/30/20 and judge whether a spending item is a need or a want.",
+          "estMinutes": 7,
+          "steps": [
+            {
+              "kind": "explain",
+              "markdown": "Leo takes home **2,000** each month after tax. Last month his money ran out early, and he doesn't know where it went. A simple fix is to split income into three \"buckets\" before spending: **needs**, **wants**, and **savings**. Let's start by learning to tell needs and wants apart."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which of these is a **need** for Leo?",
+              "choices": [
+                "Rent for his apartment",
+                "A monthly video streaming subscription",
+                "A new phone, even though his old one works fine",
+                "Dinner at restaurants every weekend"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! Leo must have a place to live, so rent is a need.",
+                "Streaming is fun, but Leo can live and work without it. That makes it a want.",
+                "His old phone still works, so a new one is nice to have, not necessary. That is a want.",
+                "Leo needs food, but restaurant meals cost more than cooking at home. The extra is a want."
+              ],
+              "explanation": "A need is something you must pay for to live safely and keep working. Housing is a basic need; the other items are things Leo would enjoy but could live without."
+            },
+            {
+              "kind": "explain",
+              "markdown": "**Needs** are costs you must pay to live and work: housing, basic groceries, electricity and water, transport to work, and minimum loan payments. **Wants** are things that make life nicer but are not required: hobbies, eating out, new clothes you don't need, trips. Be careful: the same area can include both. Basic groceries are a need, but expensive snacks or restaurant meals are wants."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Leo needs to get to work. A monthly bus pass costs **40**, but Leo takes taxis instead and spends **150** a month. How much of his taxi spending is really a **want**?",
+              "answer": 110,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "The need is getting to work, which costs 40 by bus. Everything above that is for comfort: 150 − 40 = 110 is a want."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Now, how much should go in each bucket? A popular guide is the **50/30/20 rule**. Of your income after tax:\n- **50%** for needs\n- **30%** for wants\n- **20%** for savings (or paying extra on debt)\n\nTo find each amount, multiply income by the percentage. For example, 50% of 1,000 is $1{,}000 \\times 0.50 = 500$."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Leo's income after tax is **2,000**. Using the 50/30/20 rule, how much should he plan to spend on **needs**?",
+              "answer": 1000,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Needs get 50%: $2{,}000 \\times 0.50 = 1{,}000$."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Using the same rule, how much of Leo's 2,000 should go to **savings**?",
+              "answer": 400,
+              "tolerance": 0,
+              "unit": "",
+              "explanation": "Savings get 20%: $2{,}000 \\times 0.20 = 400$. That leaves 30%, or 600, for wants. Check: 1,000 + 600 + 400 = 2,000."
+            },
+            {
+              "kind": "fill",
+              "prompt": "In the 50/30/20 rule, the bucket that gets **30%** of your income is called ______.",
+              "acceptedAnswers": [
+                "wants",
+                "want",
+                "the wants",
+                "wants bucket"
+              ],
+              "explanation": "The 30% bucket is for wants: things you enjoy but don't strictly need."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put the three 50/30/20 buckets in order, from the **largest** share of income to the **smallest**.",
+              "items": [
+                "Needs (50%)",
+                "Wants (30%)",
+                "Savings (20%)"
+              ],
+              "explanation": "Needs get the most (50%), then wants (30%), then savings (20%)."
+            },
+            {
+              "kind": "explain",
+              "markdown": "The 50/30/20 rule is a **guide**, not a strict law. In some cities rent is high, so needs may take more than 50%. When one bucket goes over, the money has to come from another bucket. Usually it is easiest to cut wants, because needs are hard to change quickly and savings protect your future."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Sara takes home **3,000** a month. Her needs (rent, groceries, bills, bus) cost **1,800**. What is the most sensible way to describe her situation and plan?",
+              "choices": [
+                "Her needs are 300 more than the 50% guide (1,500), so she could reduce wants from 900 to 600 and keep saving 600.",
+                "Her needs are 300 less than the 50% guide, so she has extra money to spend on wants.",
+                "Her needs are too high, so she should stop saving completely.",
+                "The rule doesn't work for her, so she should not plan at all."
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! 50% of 3,000 is 1,500, so needs are 300 over. Taking 300 from wants (30% = 900) leaves 600 for wants, and savings stay at 600.",
+                "Check the math: 50% of 3,000 is 1,500, and 1,800 is more than that, not less.",
+                "Savings protect her future. Cutting wants first is usually better than dropping savings to zero.",
+                "The rule is a flexible guide. She can adjust the buckets instead of giving up on planning."
+              ],
+              "explanation": "The 50% guide for needs is $3{,}000 \\times 0.50 = 1{,}500$, so Sara is 300 over. Moving 300 from wants (900 → 600) keeps her savings at 20% (600), and the total still adds up to 3,000."
+            }
+          ]
+        },
+        {
+          "id": "track-and-adjust-budget",
+          "title": "Track and Adjust Your Plan",
+          "objective": "Compare planned spending with actual spending, find where a budget went over, and choose a sensible change for next month.",
+          "estMinutes": 7,
+          "steps": [
+            {
+              "kind": "explain",
+              "markdown": "Lena made a budget for March. At the end of the month, she checked her bank app to see what she **really** spent.\n\n| Category | Planned | Actual |\n|---|---|---|\n| Rent | \\$800 | \\$800 |\n| Food | \\$300 | \\$360 |\n| Transport | \\$100 | \\$90 |\n| Fun | \\$150 | \\$220 |\n\nA budget is a plan. Life does not always follow the plan, so we check and compare."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Look at Lena's table. Which category went over its plan by the **most** money?",
+              "choices": [
+                "Food",
+                "Fun",
+                "Rent",
+                "Transport"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "Food went over by \\$60 ($360 - 300$). That is a lot, but another category went over by more.",
+                "Yes! Fun went over by \\$70 ($220 - 150$), the biggest gap.",
+                "Rent was \\$800 planned and \\$800 actual, so it matched the plan exactly. A fixed cost like rent rarely goes over.",
+                "Transport was \\$90, which is **less** than the \\$100 plan. It went under, not over."
+              ],
+              "explanation": "Subtract planned from actual for each category: Rent $0$, Food $+60$, Transport $-10$, Fun $+70$. Fun has the largest positive gap."
+            },
+            {
+              "kind": "explain",
+              "markdown": "To compare, find the **difference** for each category:\n\n$$\\text{Difference} = \\text{Actual} - \\text{Planned}$$\n\nA **positive** number means you went **over** budget. A **negative** number means you spent **less** than planned. Zero means you matched the plan."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Lena planned \\$300 for Food and actually spent \\$360. What is the difference (Actual − Planned) in dollars?",
+              "answer": 60,
+              "tolerance": 0,
+              "unit": "$",
+              "explanation": "$360 - 300 = 60$. The number is positive, so Lena went \\$60 over her Food budget."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Now look at Lena's **whole** month. Planned total: $800 + 300 + 100 + 150$. Actual total: $800 + 360 + 90 + 220$. How many dollars over her total plan did she go?",
+              "answer": 120,
+              "tolerance": 0,
+              "unit": "$",
+              "explanation": "Planned total is \\$1350. Actual total is \\$1470. $1470 - 1350 = 120$, so she went \\$120 over. You can also add the differences: $0 + 60 - 10 + 70 = 120$."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Lena's Transport difference was $-10$. When you spend less than you planned, you are ______ budget. (one word)",
+              "acceptedAnswers": [
+                "under",
+                "below",
+                "within",
+                "under budget",
+                "below budget"
+              ],
+              "explanation": "A negative difference means you spent less than planned, so you are **under** budget. That \\$10 can go to savings or help cover a category that went over."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Finding the problem is only half the job. The next step is to **adjust** the plan for next month. Good changes are realistic. Remember: **variable costs** (like food and fun) are easier to change than **fixed costs** (like rent). If a category goes over every month, maybe the plan was too small. Then you can raise it, and lower another category so the total stays inside your income."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put the steps of tracking and adjusting a budget in the correct order.",
+              "items": [
+                "Make a plan for each category",
+                "Record your spending during the month",
+                "Compare actual spending with the plan",
+                "Find the categories that went over",
+                "Choose a change for next month"
+              ],
+              "explanation": "First you plan, then you track what you spend, then you compare. Comparing shows where you went over, and that tells you what to change. Then the cycle starts again next month."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Lena's Food spending has been about \\$340–\\$360 for three months in a row, but she always plans \\$300. Which change is most sensible?",
+              "choices": [
+                "Cut the Food plan to \\$200 to make up for overspending",
+                "Raise Food to \\$340 and lower Fun from \\$150 to \\$110, so the total stays the same",
+                "Pay less rent next month to cover the extra food",
+                "Stop writing down food purchases, because it is stressful"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "A smaller plan makes the gap even bigger. If \\$300 was too little, \\$200 will fail too.",
+                "Correct! The plan now matches real life, and the extra money comes from a want (Fun), so the total does not grow.",
+                "Rent is a fixed cost. You usually cannot just pay less, and skipping it can cause serious problems.",
+                "If you stop tracking, you cannot see the problem. That does not make the spending go away."
+              ],
+              "explanation": "A good adjustment is realistic. It sets the plan near what you truly need, and it takes the money from a flexible category like Fun so the total budget still fits."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Going over budget is not a failure. It is **information**. Your first budget is just a guess, and each month of tracking makes the guess better. Many people also check halfway through the month, so they can slow down before a category goes too far over."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Omar's month:\n\n| Category | Planned | Actual |\n|---|---|---|\n| Phone | \\$40 | \\$40 |\n| Transport | \\$80 | \\$80 |\n| Groceries | \\$200 | \\$190 |\n| Eating out | \\$100 | \\$160 |\n\nHow many dollars over his total plan did Omar go?",
+              "answer": 50,
+              "tolerance": 0,
+              "unit": "$",
+              "explanation": "Differences: Phone $0$, Transport $0$, Groceries $-10$, Eating out $+60$. Total: $0 + 0 - 10 + 60 = 50$. Check: planned \\$420, actual \\$470, $470 - 420 = 50$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Omar wants to stay on plan next month. Using his table above, which change is the most sensible?",
+              "choices": [
+                "Cancel his phone plan, since Phone costs \\$40",
+                "Cut his Groceries budget, because Groceries went over",
+                "Focus on Eating out: set a limit of about \\$25 per week and check it each week",
+                "Change nothing and hope next month is better"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "Phone matched its plan exactly, so it did not cause the problem. It is also a fixed cost that is hard to change.",
+                "Look again: Groceries was \\$190, which is **under** the \\$200 plan. It did not go over.",
+                "Yes! Eating out caused all the overspending (+\\$60). A weekly limit and weekly checks fix the real problem.",
+                "Without a change, the same thing will likely happen again. Tracking only helps if you act on what you find."
+              ],
+              "explanation": "Compare each category: only Eating out went over (+\\$60). A sensible change targets that category. It is a variable cost and a want, so a weekly limit with regular checks is realistic and easy to adjust."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+{
+  "slug": "intro-to-python",
+  "title": "Intro to Python",
+  "description": "Start from zero and learn to write small Python programs by doing. You will learn how Python follows instructions, how it stores information in variables, and how it makes decisions and repeats work. Every lesson is short, hands-on, and builds on the one before.",
+  "level": "beginner",
+  "language": "en",
+  "prerequisites": [],
+  "units": [
+    {
+      "id": "unit-first-steps",
+      "title": "First Steps: Instructions and Values",
+      "summary": "See how Python runs instructions one line at a time, and learn to store and change values using variables.",
+      "lessons": [
+        {
+          "id": "print-and-run-order",
+          "title": "Talking to Python with print()",
+          "objective": "Predict what a short program will show on screen by reading its print() lines from top to bottom.",
+          "estMinutes": 5,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Here is a whole Python program. It has only one line:\n\n```python\nprint(\"Good morning!\")\n```\n\nTake a guess: what do you think appears on the screen when you run it?",
+              "choices": [
+                "Good morning!",
+                "\"Good morning!\"",
+                "print(\"Good morning!\")",
+                "Nothing appears"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Good guess! Python shows the text inside the quotes, without the quotes.",
+                "Close! The quotes tell Python where the text starts and ends, but Python doesn't show them.",
+                "Python doesn't show the code itself. It follows the instruction and shows the result.",
+                "Something does appear. Showing text on the screen is exactly what print() does."
+              ],
+              "explanation": "`print()` is an instruction that means \"show this on the screen.\" Python shows the text between the quotes: Good morning!"
+            },
+            {
+              "kind": "explain",
+              "markdown": "A **program** is a list of instructions for the computer. `print(...)` is one of those instructions. It shows whatever is inside the brackets.\n\nWhen you want to show words, put them inside quotes: `print(\"Hello\")`. The quotes mark where the text starts and ends. They don't appear on the screen."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "You want the screen to show exactly this:\n\n`Hi there`\n\nWhich line of code does that?",
+              "choices": [
+                "`print(\"Hi there\")`",
+                "`print(Hi there)`",
+                "`\"Hi there\"`",
+                "`print \"Hi there\"`"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! It has print, round brackets, and quotes around the text.",
+                "Without quotes, Python doesn't see Hi there as text. It tries to read it as code and gives an error.",
+                "This is a piece of text, but nothing tells Python to show it. You need print().",
+                "In Python 3, print needs round brackets around what it shows."
+              ],
+              "explanation": "To show text, write `print`, then round brackets, then the text inside quotes: `print(\"Hi there\")`."
+            },
+            {
+              "kind": "explain",
+              "markdown": "A program usually has many lines. Python runs them **one at a time, from top to bottom**, like reading a recipe step by step.\n\n```python\nprint(\"Step 1\")\nprint(\"Step 2\")\n```\n\nThis program shows `Step 1` first, then `Step 2` on the next line. Each `print()` starts a new line on the screen."
+            },
+            {
+              "kind": "order",
+              "prompt": "You want a program that shows a morning routine in this order:\n\n```\nWake up\nBrush teeth\nEat breakfast\n```\n\nPut the lines of code in the right order, from top to bottom.",
+              "items": [
+                "print(\"Wake up\")",
+                "print(\"Brush teeth\")",
+                "print(\"Eat breakfast\")"
+              ],
+              "explanation": "Python runs lines from top to bottom, so the first print() line gives the first line on the screen. To show the routine in order, write the print() lines in that same order."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "How many lines will this program show on the screen?\n\n```python\nprint(\"Ready\")\nprint(\"Set\")\nprint(\"Set\")\nprint(\"Go!\")\n```",
+              "answer": 4,
+              "tolerance": 0,
+              "explanation": "Every print() runs once and shows one line, even when two lines show the same text. There are 4 print() lines, so the screen shows 4 lines: Ready, Set, Set, Go!"
+            },
+            {
+              "kind": "explain",
+              "markdown": "`print()` can show numbers too. **Without quotes**, Python does the math first and then shows the answer:\n\n`print(2 + 3)` shows `5`\n\n**With quotes**, it's just text, so Python shows it exactly as written:\n\n`print(\"2 + 3\")` shows `2 + 3`"
+            },
+            {
+              "kind": "mcq",
+              "prompt": "What does this line show?\n\n```python\nprint(\"7 + 1\")\n```",
+              "choices": [
+                "7 + 1",
+                "8",
+                "\"7 + 1\"",
+                "An error"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Right! Inside quotes it's only text, so Python shows it exactly as written.",
+                "Python only does the math when there are no quotes. Here the quotes make it text.",
+                "Python never shows the quotes themselves.",
+                "This is a correct line of code. Text can contain numbers and symbols."
+              ],
+              "explanation": "Because `7 + 1` is inside quotes, Python treats it as text and doesn't calculate anything. It shows: 7 + 1"
+            },
+            {
+              "kind": "numeric",
+              "prompt": "What number does this line show?\n\n```python\nprint(10 - 4)\n```",
+              "answer": 6,
+              "tolerance": 0,
+              "explanation": "There are no quotes, so Python calculates 10 − 4 = 6 first. Then it shows the answer: 6."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Read this program from top to bottom:\n\n```python\nprint(\"Start\")\nprint(3 * 2)\nprint(\"3 * 2\")\nprint(\"End\")\n```\n\n(In Python, `*` means multiply.) Which choice shows the full output?",
+              "choices": [
+                "Start / 6 / 3 * 2 / End",
+                "Start / 6 / 6 / End",
+                "Start / 3 * 2 / 3 * 2 / End",
+                "End / 3 * 2 / 6 / Start"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Excellent! You read top to bottom and saw the difference between the math and the text.",
+                "The third line has quotes, so it's text. Python shows 3 * 2 without calculating it.",
+                "The second line has no quotes, so Python calculates 3 * 2 and shows 6.",
+                "Python runs from top to bottom, so Start comes first and End comes last."
+              ],
+              "explanation": "Line by line: `Start` (text), then `6` (no quotes, so Python calculates 3 × 2), then `3 * 2` (quotes, so it's shown as written), then `End`. Each print() makes its own line, in top-to-bottom order."
+            }
+          ]
+        },
+        {
+          "id": "variables-and-types",
+          "title": "Variables: Labels for Values",
+          "objective": "Create variables that hold numbers or text and predict their values after they are updated.",
+          "estMinutes": 7,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Guess before you learn! What does this program show on screen?\n\n```python\nscore = 10\nprint(score)\n```",
+              "choices": [
+                "10",
+                "score",
+                "score = 10",
+                "Nothing, it gives an error"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! `score` is a name for the value 10, so Python prints 10.",
+                "Close guess, but there are no quotes around `score`. Without quotes, Python looks up the value stored under that name.",
+                "`print()` shows the value inside the brackets, not the line that created it.",
+                "No error here. The first line gives the name `score` to 10, so Python knows what `score` means."
+              ],
+              "explanation": "The first line stores 10 under the name `score`. When we write `print(score)`, Python looks up the name and shows its value: 10."
+            },
+            {
+              "kind": "explain",
+              "markdown": "A **variable** is a name (a label) that points to a value. You create one with `=`, like `apples = 5`. The name goes on the **left**, the value goes on the **right**.\n\nIn Python, `=` does not mean \"is equal to\" like in math. It means **\"store this value under this name\"**. Later, every time you use the name, Python uses the value."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Lines run from top to bottom. What does this program print?\n\n```python\napples = 5\napples = 8\nprint(apples)\n```",
+              "answer": 8,
+              "tolerance": 0,
+              "explanation": "First `apples` holds 5. Then the second line puts the label on a new value, 8. The old value 5 is forgotten. When `print` runs, `apples` is 8."
+            },
+            {
+              "kind": "explain",
+              "markdown": "You can update a variable using its own current value:\n\n```python\nsteps = 100\nsteps = steps + 50\n```\n\nPython always works out the **right side first**: `steps + 50` is `100 + 50`, which is `150`. Then it stores 150 back under the name `steps`. So the line means \"take the old value, add 50, and keep the result\"."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "What does this program print?\n\n```python\ncoins = 3\ncoins = coins + 4\nprint(coins)\n```",
+              "answer": 7,
+              "tolerance": 0,
+              "explanation": "Right side first: `coins + 4` is `3 + 4 = 7`. Then 7 is stored in `coins`, so the program prints 7."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Variables can hold text too. Text goes inside quotes, like `city = \"Lima\"`. A text value is called a **string**. Whole numbers like `5` are called **integers**, and they have no quotes.\n\nQuotes matter a lot: `print(city)` shows the value `Lima`, but `print(\"city\")` shows the word `city` exactly as written."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "What does this program show?\n\n```python\nname = \"Mia\"\nprint(\"name\")\n```",
+              "choices": [
+                "Mia",
+                "name",
+                "\"Mia\"",
+                "An error"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "It's easy to miss, but `name` has quotes around it in `print(\"name\")`. That makes it text, not the variable.",
+                "Correct! With quotes, `\"name\"` is just text, so Python prints the word `name`.",
+                "Python doesn't show the quotes when it prints a string. And here the variable isn't used at all.",
+                "No error. Printing a piece of text in quotes is always allowed."
+              ],
+              "explanation": "`\"name\"` in quotes is a string, so Python prints it exactly as written. To print Mia, you would write `print(name)` with no quotes."
+            },
+            {
+              "kind": "fill",
+              "prompt": "In `pet = \"cat\"`, the value `\"cat\"` is text inside quotes. What is a text value like this called in Python? (one word)",
+              "acceptedAnswers": [
+                "string",
+                "strings",
+                "str",
+                "a string"
+              ],
+              "explanation": "Text inside quotes is called a string (Python's short name for it is `str`). Numbers without quotes, like 5, are integers."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these lines in order so the program prints **15**.",
+              "items": [
+                "total = 10",
+                "total = total + 5",
+                "print(total)"
+              ],
+              "explanation": "The variable has to exist before you can use it, so `total = 10` comes first. Then the update makes it 10 + 5 = 15. Finally `print(total)` shows 15. If you printed before the update, you would see 10."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Read carefully. What does this program print?\n\n```python\na = 2\nb = a\na = 9\nprint(b)\n```",
+              "answer": 2,
+              "tolerance": 0,
+              "explanation": "`b = a` stores the value `a` has **at that moment**, which is 2. Changing `a` to 9 later does not change `b`. So `b` is still 2."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A shop program works out a bill:\n\n```python\nprice = 4\ncount = 3\ntotal = price + count\ncount = count + 1\nprint(total)\n```\n\nWhat does it print?",
+              "choices": [
+                "7",
+                "8",
+                "4",
+                "An error"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Right! `total` became 4 + 3 = 7 when that line ran. Changing `count` later does not change `total`.",
+                "This would be true only if `total` updated itself when `count` changed. It doesn't: `total` keeps the value it got when its line ran.",
+                "4 is the value of `price`, but `total` adds `price` and `count` together.",
+                "No error. Every variable is created before it is used."
+              ],
+              "explanation": "Lines run from top to bottom. When `total = price + count` runs, it stores 4 + 3 = 7. The next line changes `count` to 4, but `total` was already stored, so it is still 7."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-decisions-and-repetition",
+      "title": "Decisions and Repetition",
+      "summary": "Make programs that choose what to do with if statements and repeat work with for loops.",
+      "lessons": [
+        {
+          "id": "if-else-decisions",
+          "title": "Making Choices with if and else",
+          "objective": "Write an if/else statement that runs different code depending on whether a comparison is True or False.",
+          "estMinutes": 7,
+          "steps": [
+            {
+              "kind": "explain",
+              "markdown": "Every morning you make a small decision: **if** it is raining, you take an umbrella. **Otherwise** (else), you leave it at home. Programs need to make choices like this too. In this lesson you will teach Python to pick one of two paths with `if` and `else`."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Before Python can choose, it asks a yes/no question called a **comparison**. The answer is always `True` or `False`.\n\n```python\ntemperature = 30\nprint(temperature > 25)\n```\n\nWhat does this show on screen?",
+              "choices": [
+                "True",
+                "False",
+                "30",
+                "temperature > 25"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! 30 is greater than 25, so the comparison is True.",
+                "Look again: is 30 bigger than 25? Yes, so the answer is not False.",
+                "Python does not print the variable here. It prints the answer to the question 'is 30 > 25?'.",
+                "There are no quotes, so Python does not print the text. It works out the comparison first."
+              ],
+              "explanation": "`>` means 'greater than'. Python checks whether 30 > 25. It is, so the result is `True`. Other comparisons are `<` (less than), `>=` (greater than or equal) and `<=` (less than or equal)."
+            },
+            {
+              "kind": "explain",
+              "markdown": "An `if/else` statement uses a comparison to choose what to run:\n\n```python\nif temperature > 25:\n    print(\"Wear a T-shirt\")\nelse:\n    print(\"Wear a jacket\")\n```\n\nIf the comparison is `True`, Python runs the indented lines under `if`. If it is `False`, it runs the indented lines under `else`. Only **one** of the two paths runs. Note the colon `:` at the end of the `if` and `else` lines, and the 4 spaces at the start of the lines inside them."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "What does this program show?\n\n```python\nage = 15\nif age >= 18:\n    print(\"You can vote\")\nelse:\n    print(\"Not yet\")\n```",
+              "choices": [
+                "You can vote",
+                "Not yet",
+                "You can vote, then Not yet",
+                "Nothing"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "15 >= 18 is False, so Python skips the `if` part.",
+                "Correct! 15 is not 18 or more, so the comparison is False and the `else` part runs.",
+                "Only one path runs, never both. That is the whole point of if/else.",
+                "Something always prints: if the `if` part does not run, the `else` part does."
+              ],
+              "explanation": "`age >= 18` becomes `15 >= 18`, which is `False`. So Python skips the `if` part and runs the `else` part: `Not yet`."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Every `if` line and every `else` line must end with one special symbol. What is the name of this symbol? (Look at `if age >= 18:`)",
+              "acceptedAnswers": [
+                "colon",
+                ":",
+                "a colon",
+                "the colon"
+              ],
+              "explanation": "The colon `:` tells Python 'the lines that belong to this part start below'. If you forget it, Python shows an error."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Be careful with the equals sign. One `=` **stores** a value in a variable: `score = 100`. Two `==` **asks a question**: `score == 100` means 'is score equal to 100?' and gives `True` or `False`. In an `if` line you want a question, so use `==` to check if two things are equal."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "You want to print `\"Perfect!\"` only when `score` is exactly 100. Which first line is correct?",
+              "choices": [
+                "if score = 100:",
+                "if score == 100:",
+                "if score == 100",
+                "if score > 100:"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "A single `=` stores a value. It does not ask a question, so Python shows an error here.",
+                "Correct! `==` checks for equality, and the line ends with a colon.",
+                "The comparison is right, but the colon at the end is missing.",
+                "`>` means 'greater than'. A score of exactly 100 would give False."
+              ],
+              "explanation": "To check if two values are equal, use `==`, and end the `if` line with `:`. So the line is `if score == 100:`."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "What number does this program print?\n\n```python\nx = 10\nif x > 5:\n    x = x * 2\nelse:\n    x = x + 1\nprint(x)\n```",
+              "answer": 20,
+              "tolerance": 0,
+              "explanation": "10 > 5 is True, so the `if` part runs: x becomes 10 * 2 = 20. The `else` part is skipped. The last line is not indented, so it always runs and prints 20."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Indentation (the spaces at the start of a line) shows which lines belong to which part. A line with no spaces after the if/else is **not** part of it, so it always runs, whatever the comparison says. The `if` part or the `else` part can also hold more than one line, as long as each line has the same indentation."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "How many lines of text does this program show on screen?\n\n```python\ncoins = 3\nif coins > 5:\n    print(\"Buy a toy\")\n    print(\"Say thanks\")\nelse:\n    print(\"Save more\")\nprint(\"Go home\")\n```",
+              "answer": 2,
+              "tolerance": 0,
+              "explanation": "3 > 5 is False, so both indented lines under `if` are skipped. The `else` part prints `Save more`. Then `print(\"Go home\")` has no indentation, so it always runs. That makes 2 lines."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these lines in order to make a program that prints `Pass` when the mark is 50 or more, and `Try again` when it is not.",
+              "items": [
+                "mark = 72",
+                "if mark >= 50:",
+                "    print(\"Pass\")",
+                "else:",
+                "    print(\"Try again\")"
+              ],
+              "explanation": "First the variable must exist, so `mark = 72` comes first. Then the `if` line with its indented action, then `else:` with its indented action. `else` always comes after the `if` part."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A phone should show `Charge me` when the battery is below 20, and `OK` when it is not. Which program does this correctly?",
+              "choices": [
+                "battery = 15\nif battery < 20:\n    print(\"Charge me\")\nelse:\n    print(\"OK\")",
+                "battery = 15\nif battery > 20:\n    print(\"Charge me\")\nelse:\n    print(\"OK\")",
+                "battery = 15\nif battery < 20\n    print(\"Charge me\")\nelse\n    print(\"OK\")",
+                "battery = 15\nif battery = 20:\n    print(\"Charge me\")\nelse:\n    print(\"OK\")"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! `<` checks 'below 20', the colons are there, and each action is indented.",
+                "The comparison is backwards: `>` means 'above 20', so a low battery would show OK.",
+                "The idea is right, but the colons after the `if` and `else` lines are missing, so Python shows an error.",
+                "A single `=` stores a value and is not allowed in an `if` line. Also, 'below 20' needs `<`, not 'equal to'."
+              ],
+              "explanation": "'Below 20' is `battery < 20`. With battery = 15 this is True, so `Charge me` prints. The program also needs colons and indentation to be valid Python."
+            }
+          ]
+        },
+        {
+          "id": "for-loops-repeat",
+          "title": "Repeating Work with for Loops",
+          "objective": "Use a for loop with range() to repeat an action and predict how many times it runs and what it prints.",
+          "estMinutes": 8,
+          "steps": [
+            {
+              "kind": "explain",
+              "markdown": "Imagine you want Python to print `Jump!` 100 times. You could write 100 `print()` lines, but that is slow and boring. A **for loop** repeats code for you:\n\n```python\nfor i in range(3):\n    print(\"Jump!\")\n```\n\nThis prints `Jump!` three times. The number inside `range()` controls how many times the loop runs."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "How many times does this program print `Jump!`?\n\n```python\nfor i in range(5):\n    print(\"Jump!\")\n```",
+              "answer": 5,
+              "tolerance": 0,
+              "explanation": "`range(5)` makes the loop run 5 times, so `Jump!` is printed 5 times."
+            },
+            {
+              "kind": "explain",
+              "markdown": "`range(n)` gives the numbers $0, 1, 2, \\dots, n-1$. It **starts at 0** and **stops just before** $n$. Each time the loop runs, the variable `i` holds the next number. So `range(3)` gives `i` the values 0, then 1, then 2. That is 3 numbers, so the loop runs 3 times."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "What does this program show?\n\n```python\nfor i in range(4):\n    print(i)\n```",
+              "choices": [
+                "0 1 2 3 (each on its own line)",
+                "1 2 3 4 (each on its own line)",
+                "0 1 2 3 4 (each on its own line)",
+                "4"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! range(4) starts at 0 and stops before 4.",
+                "Close, but range() starts counting at 0, not 1.",
+                "range() stops just before the number you give it, so 4 is not included.",
+                "The loop prints i every time it runs, not only the number inside range()."
+              ],
+              "explanation": "range(4) gives 0, 1, 2, 3. The loop prints each value of i on its own line."
+            },
+            {
+              "kind": "explain",
+              "markdown": "How does Python know which lines to repeat? It uses **indentation** (spaces at the start of a line), just like with `if`. The indented lines under `for` are the loop **body** and repeat every time. The first line that is *not* indented runs only once, after the loop has finished."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "How many lines in total does this program show on screen?\n\n```python\nfor i in range(3):\n    print(\"Hi\")\nprint(\"Done\")\n```",
+              "answer": 4,
+              "tolerance": 0,
+              "explanation": "`print(\"Hi\")` is indented, so it repeats 3 times. `print(\"Done\")` is not indented, so it runs once after the loop. 3 + 1 = 4 lines."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put the output of this program in the order it appears on screen:\n\n```python\nprint(\"Start\")\nfor i in range(2):\n    print(i)\nprint(\"End\")\n```",
+              "items": [
+                "Start",
+                "0",
+                "1",
+                "End"
+              ],
+              "explanation": "Python reads from top to bottom. It prints Start first, then the loop prints 0 and 1, and finally End is printed once after the loop."
+            },
+            {
+              "kind": "explain",
+              "markdown": "You can also give `range()` two numbers: `range(start, stop)`. It starts at `start` and stops just before `stop`. For example, `range(2, 5)` gives 2, 3, 4. To count the repeats, subtract: $\\text{stop} - \\text{start}$, so $5 - 2 = 3$ times."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "How many times does a loop with `for i in range(3, 10):` run?",
+              "answer": 7,
+              "tolerance": 0,
+              "explanation": "range(3, 10) gives 3, 4, 5, 6, 7, 8, 9. That is 10 − 3 = 7 numbers."
+            },
+            {
+              "kind": "fill",
+              "prompt": "You want to print the numbers 1, 2, 3, 4, 5. What number goes in the blank?\n\n```python\nfor i in range(1, ___):\n    print(i)\n```",
+              "acceptedAnswers": [
+                "6",
+                "six"
+              ],
+              "explanation": "range() stops just before the stop number. To include 5, the stop number must be 6: range(1, 6) gives 1, 2, 3, 4, 5."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Loops become powerful when you combine them with variables. You can update a variable inside the loop body, and the change carries over to the next repeat. For example, `count = count + 1` inside a loop adds 1 to `count` every time the loop runs."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "What does this program print?\n\n```python\ntotal = 0\nfor i in range(1, 4):\n    total = total + i\nprint(total)\n```",
+              "choices": [
+                "6",
+                "10",
+                "3",
+                "1, then 3, then 6 (three lines)"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! total becomes 0+1=1, then 1+2=3, then 3+3=6.",
+                "This would happen if 4 were included, but range(1, 4) stops before 4.",
+                "3 is the last value of i, but each value of i is added to total, so the total is bigger.",
+                "print(total) is not indented, so it runs only once, after the loop ends."
+              ],
+              "explanation": "range(1, 4) gives 1, 2, 3. Each one is added to total: 0+1=1, 1+2=3, 3+3=6. The print is outside the loop, so 6 is printed once."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

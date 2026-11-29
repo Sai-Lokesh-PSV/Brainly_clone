@@ -1,0 +1,522 @@
+{
+  "slug": "how-vaccines-work",
+  "title": "How Vaccines Work",
+  "description": "Find out how your body fights germs, how it remembers them, and how vaccines use that memory to protect you without making you sick first. You learn by answering short questions built on everyday examples.",
+  "level": "beginner",
+  "language": "en",
+  "prerequisites": [],
+  "units": [
+    {
+      "id": "unit-body-defenses",
+      "title": "Your Body's Defense System",
+      "summary": "Learn how the immune system spots germs and fights them, and why it fights back faster the second time it meets the same germ.",
+      "lessons": [
+        {
+          "id": "germs-and-antigens",
+          "title": "Spotting an Invader",
+          "objective": "Explain how the immune system tells germs apart from your own cells by recognizing their antigens, which act like a name tag on the outside of the germ.",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "You cut your finger, and some bacteria get into the wound. Right next to them are millions of your own healthy cells. Your immune cells need to attack the bacteria but leave your own cells alone. How do you think they tell the two apart?",
+              "choices": [
+                "They check special molecules on the outside of each cell",
+                "They attack anything smaller than a certain size",
+                "They attack everything near the cut, both germs and your own cells",
+                "They follow the color of each cell"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Good guess! Immune cells \"read\" molecules on the surface, a bit like reading a name tag.",
+                "Size doesn't work well. Some germs are about as big as some of your cells, and size alone can't say who belongs.",
+                "Your immune system is much more careful than that. If it attacked everything, every small cut would destroy lots of healthy tissue.",
+                "Cells don't really have colors that the immune system uses. It works by touch: it feels the shapes of molecules."
+              ],
+              "explanation": "Immune cells touch other cells and check the molecules on their outer surface. Those molecules tell them whether a cell belongs to you or is an invader."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Every germ has molecules on its outside surface. These are often proteins. When the immune system recognizes one of these molecules, we call it an **antigen**. You can think of an antigen as a **name tag** on the outside of the germ. Each kind of germ wears its own name tags with its own shapes, so a flu virus has different name tags than a cold virus."
+            },
+            {
+              "kind": "fill",
+              "prompt": "A molecule on the outside of a germ that the immune system can recognize, like a name tag, is called an ______.",
+              "acceptedAnswers": [
+                "antigen",
+                "antigens",
+                "an antigen"
+              ],
+              "explanation": "An antigen is a molecule, often a protein, that the immune system recognizes. Germs carry antigens on their surface, like name tags."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Your own cells wear name tags too. Their markers say \"**self**\", which means \"I belong to this body.\" Early in life, your immune system learns which markers are \"self\" and learns to leave them alone. Immune cells have **receptors** on their surface, and each receptor's shape fits only certain antigens, like a key fits only certain locks. When an immune cell finds a \"not self\" antigen that fits its receptor, it raises the alarm."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "An immune cell bumps into one of your own healthy skin cells. Why doesn't it attack?",
+              "choices": [
+                "The skin cell has no molecules on its surface at all",
+                "The skin cell's markers are recognized as \"self\"",
+                "Immune cells only work in the blood, never near skin",
+                "The skin cell is too big to attack"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "Your own cells do have molecules on their surface. They carry \"self\" markers that the immune system has learned to accept.",
+                "Correct! The immune system has learned that these markers belong to you, so it leaves the cell alone.",
+                "Immune cells travel all over the body, including the skin. That's why they can fight germs in a cut.",
+                "Size isn't the reason. The immune system decides based on surface markers, not size."
+              ],
+              "explanation": "Your cells carry \"self\" markers. The immune system learned to accept these markers, so it doesn't attack healthy cells of your own body."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "An immune cell checks 40 cells in a small area. 36 of them show \"self\" markers. The rest show antigens from a germ. How many cells should the immune system treat as invaders?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "cells",
+              "explanation": "The cells with \"self\" markers are left alone. Only the cells showing \"not self\" antigens are treated as invaders: $40 - 36 = 4$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Recognition is very **specific**. One immune cell's receptor fits the shape of one particular antigen, not every antigen. Your body makes a huge variety of immune cells with different receptor shapes. So for almost any germ, some immune cell somewhere has a receptor that fits it."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "An immune cell has a receptor that fits a measles virus antigen. It meets a chickenpox virus, which has differently shaped antigens. What most likely happens?",
+              "choices": [
+                "It recognizes the chickenpox virus right away, because all virus antigens look the same",
+                "Its receptor does not fit, so this cell does not recognize the chickenpox virus",
+                "It changes its receptor into the chickenpox shape on the spot",
+                "It attacks nearby healthy cells instead"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "Different viruses have antigens with different shapes. That's exactly how the immune system tells them apart.",
+                "Right! Each receptor fits a specific antigen shape. Other immune cells, with receptors that fit chickenpox antigens, have to do that job.",
+                "A single immune cell can't simply reshape its receptor to match any germ it meets. Instead, the body depends on many different cells, each with its own receptor shape.",
+                "A receptor that doesn't fit doesn't make the cell turn on healthy cells. It just doesn't react to that germ."
+              ],
+              "explanation": "Receptors are specific, like keys and locks. A receptor shaped for measles antigens doesn't fit chickenpox antigens, so a different immune cell must recognize chickenpox."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these events in order, from a germ entering the body to the immune system responding.",
+              "items": [
+                "A germ enters the body through a cut",
+                "An immune cell bumps into the germ",
+                "The immune cell's receptor checks the antigens on the germ's surface",
+                "The receptor fits a \"not self\" antigen",
+                "The immune cell raises the alarm and the attack begins"
+              ],
+              "explanation": "First the germ gets in. Then an immune cell meets it and checks its surface antigens. When its receptor fits a \"not self\" antigen, the immune cell sounds the alarm and the attack begins."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A person gets a new kidney from a donor. Doctors give them medicine to calm their immune system, or it may attack the new kidney. Why would the immune system attack a healthy kidney?",
+              "choices": [
+                "The donor kidney's cells have different markers, so they look \"not self\"",
+                "The kidney is covered in bacteria from the donor",
+                "The immune system attacks any organ that is moved during surgery",
+                "The new kidney has no surface molecules, so it can't be recognized"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Exactly! The donor's cells carry the donor's \"self\" markers. To the patient's immune system, those markers are foreign, just like a germ's antigens.",
+                "Donor organs are carefully checked and kept clean. The problem is the kidney's own cells, not germs on it.",
+                "Moving an organ is not the problem. The immune system reacts to unfamiliar surface markers, not to surgery.",
+                "The kidney cells do have surface molecules. The problem is that those molecules belong to someone else."
+              ],
+              "explanation": "The immune system attacks whatever looks \"not self.\" The donor's markers are different from the patient's, so the immune system sees the kidney as an invader, even though it is healthy. Medicine is needed to calm this response."
+            }
+          ]
+        },
+        {
+          "id": "immune-memory",
+          "title": "The Body Remembers",
+          "objective": "Describe how memory cells make the second response to a germ faster and stronger than the first, and use this to explain why some illnesses rarely happen twice.",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Amara had chickenpox when she was 6. Now she is 12, and her little brother has chickenpox. Amara spends every day at home with him. What will **most likely** happen to Amara?",
+              "choices": [
+                "She will stay healthy, or get only a very mild illness",
+                "She will get chickenpox just as badly as the first time",
+                "She will get chickenpox even worse, because her body is tired from last time",
+                "She will catch it only if she touches her brother"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Right! Her body seems to 'remember' chickenpox. In this lesson you will find out how.",
+                "Many people expect this, but people very rarely get chickenpox badly a second time. Something changed in Amara's body after the first illness.",
+                "Getting sick does not wear out the immune system for later. In fact, the first illness leaves the body better prepared.",
+                "Chickenpox spreads easily through the air too. And the real question is what her body does when the germ gets in."
+              ],
+              "explanation": "Most people who had chickenpox once do not get it badly again. Their immune system keeps a 'memory' of the germ. Let's see how that memory works."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Remember from the last lesson: your immune system finds invaders by their **antigens**, the 'name tags' on the outside of a germ. The first time a new germ enters, your body has never seen that name tag before. It must search among its many defense cells to find the few that fit this exact antigen. Then those cells must multiply and build up their weapons, such as **antibodies**. This first response often takes **one to two weeks**."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "During a first infection, why do people often feel sick for several days before they get better?",
+              "choices": [
+                "The germ multiplies while the immune system slowly finds the right cells and builds up its defense",
+                "The immune system ignores new germs for the first few days on purpose",
+                "The immune system cannot see the germ's antigens at all the first time",
+                "Feeling sick is how the body creates new antigens"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! It is a race. At first the germ is winning while the defense is still getting ready.",
+                "The immune system does not wait on purpose. It starts working right away, but finding and building up the right cells takes time.",
+                "It can see the antigens. It just needs time to find the matching cells and make enough of them.",
+                "Antigens belong to the germ, not to your body. Your body reacts to them. It does not make them."
+              ],
+              "explanation": "In a first infection, the right defense cells are few at the start. While they multiply, the germ also multiplies, and that is when you feel sick."
+            },
+            {
+              "kind": "explain",
+              "markdown": "After the germ is beaten, most of the extra defense cells are no longer needed, and they die off. But some stay behind as **memory cells**. These cells keep 'knowing' that germ's antigen, often for many years and sometimes for life. Think of a guard who has seen a thief's face once. The next time the thief comes back, the guard knows him at once."
+            },
+            {
+              "kind": "fill",
+              "prompt": "The special cells that stay in your body after an infection and remember a germ's antigen are called ______ cells.",
+              "acceptedAnswers": [
+                "memory",
+                "memory cells",
+                "memory cell"
+              ],
+              "explanation": "Memory cells stay in the body after an infection. They recognize the same antigen quickly if that germ comes back."
+            },
+            {
+              "kind": "explain",
+              "markdown": "When the same germ comes back, memory cells spot its antigen almost right away. There is no long search, because the right cells are already waiting, and there are many of them. So the **second response** is **faster** (days, not weeks) and **stronger** (many more antibodies). Often the germ is removed before it can multiply enough to make you feel sick at all."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "In one example, antibodies against a germ reach their highest level on **day 14** of the first infection. When the same germ returns years later, antibodies reach their highest level on **day 4**. How many days sooner is the peak in the second response?",
+              "answer": 10,
+              "tolerance": 0,
+              "unit": "days",
+              "explanation": "14 − 4 = 10. The second response peaks 10 days sooner, because memory cells do not need to search for the right match again."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these events in the correct order, starting from the first time a germ enters the body.",
+              "items": [
+                "A new germ enters the body for the first time",
+                "Defense cells that match its antigen are slowly found and multiply",
+                "The germ is defeated and some cells stay as memory cells",
+                "Years later, the same germ enters again",
+                "Memory cells recognize the antigen and quickly make many antibodies"
+              ],
+              "explanation": "First infection → slow matching and building up → memory cells remain → same germ returns → fast, strong second response."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A doctor compares the first response and the second response to the same germ. Which description is correct for the **second** response?",
+              "choices": [
+                "It starts sooner and makes more antibodies",
+                "It starts sooner but makes fewer antibodies",
+                "It starts at the same time but makes more antibodies",
+                "It starts later because the body is already used to the germ"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! Faster and stronger: memory cells are ready, and there are many of them.",
+                "It is faster, but not weaker. Many memory cells working together make more antibodies, not fewer.",
+                "The amount is bigger, yes, but the timing is also better. Memory cells skip the slow search step.",
+                "Being 'used to' a germ does not make the body ignore it. Memory makes the body react more quickly."
+              ],
+              "explanation": "The second response is both faster (it starts and peaks sooner) and stronger (it makes more antibodies), because memory cells already know the antigen."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Memory cells recognize a germ by its **exact antigen**. Some germs, like the measles virus, keep almost the same antigens for many years, so one infection usually protects for life. Other germs, like the flu virus, change their antigens often, a bit like a thief putting on a new disguise. Old memory cells may not recognize the new version well, so you can get sick again."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Leo had the flu last winter. This winter he gets the flu again, even though his immune system is healthy. What is the **best** explanation?",
+              "choices": [
+                "The flu virus changed its antigens, so Leo's memory cells did not recognize the new version well",
+                "Leo's body did not make any memory cells last winter",
+                "Memory cells only last a few weeks for every illness",
+                "Getting the flu once makes the body weaker against it next time"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Exactly! Memory cells match an exact antigen. When the flu's 'name tag' changes, the old memory does not fit well.",
+                "His body very likely did make memory cells. The problem is that they match last year's antigens, not the new ones.",
+                "Memory cells can last for years, even for life. That is why measles and chickenpox rarely happen twice.",
+                "A past infection leaves the body better prepared, not weaker. The real issue is the changed antigen."
+              ],
+              "explanation": "Memory cells recognize specific antigens. The flu virus changes its antigens often, so last year's memory cells may not recognize this year's virus. Germs that keep the same antigens, like measles, rarely make you sick twice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-vaccines",
+      "title": "How Vaccines Train Your Body",
+      "summary": "See how vaccines build immune memory safely, look at the main types of vaccines, and find out how vaccinating many people protects a whole community.",
+      "lessons": [
+        {
+          "id": "vaccine-as-practice",
+          "title": "A Safe Practice Run",
+          "objective": "Explain how a vaccine shows the immune system a harmless version or part of a germ so the body builds memory cells without getting the disease.",
+          "estMinutes": 7,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Remember: the **first** time your body meets a new germ, its response is slow. You might be sick for days before you win. The **second** time, memory cells make the response fast and strong.\n\nWhat would be the best possible situation for your body?",
+              "choices": [
+                "Meet the real, dangerous germ once, get sick, and then be protected",
+                "Get memory cells for the germ without ever getting sick from it",
+                "Never come near any germ for your whole life",
+                "Have the first response be slow every time, so the body stays calm"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "This does build memory, but the first illness can be serious or even deadly. There is a safer way.",
+                "Yes! Getting the memory without the illness is the dream. This is exactly what vaccines try to do.",
+                "Avoiding every germ is impossible. Germs are in the air, on food, and on other people.",
+                "A slow response is the problem, not the goal. Slow responses give the germ time to make you sick."
+              ],
+              "explanation": "Memory cells are what protect you. The best plan is to build them without paying the price of being sick first."
+            },
+            {
+              "kind": "explain",
+              "markdown": "A **vaccine** is a safe practice run for your immune system. It shows your body a **harmless version or part of a germ**. This can be a weakened germ, a killed germ, or just a piece of it. The key point: it carries the **same antigens** (name tags) as the real germ, so your immune system can learn to recognize them."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Why is it important that a vaccine shows the **same antigens** as the real germ?",
+              "choices": [
+                "Because memory cells recognize a germ by its antigens, so they must learn the right name tags",
+                "Because antigens are what make a person sick",
+                "Because the vaccine needs to look different so the body is not confused",
+                "It is not important; any antigen will protect against any germ"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! Memory cells remember specific name tags. If the vaccine shows the same ones, the memory cells will spot the real germ later.",
+                "Antigens are just name tags on the outside. A name tag alone does not make you sick; the living, multiplying germ does.",
+                "If the name tags were different, the memory cells would learn the wrong ones and would not recognize the real germ.",
+                "Each memory cell matches specific antigens. Learning one germ's name tag does not teach the body another germ's name tag."
+              ],
+              "explanation": "The immune system learns by name tags. A vaccine is useful only if it teaches the name tags the real germ will wear."
+            },
+            {
+              "kind": "explain",
+              "markdown": "So why doesn't a vaccine make you sick? The germ in it is weakened, killed, or only a small piece, so it **cannot multiply** and spread in your body like the real germ. But your immune system still sees the name tags and reacts. It makes antibodies and, most importantly, **memory cells**. Sometimes you get a sore arm or feel tired for a day. That is your immune system working, not the disease."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Amara gets a vaccine. The next day her arm is sore and she feels a little tired. By the day after, she feels fine. What is the best explanation?",
+              "choices": [
+                "The vaccine gave her a full case of the disease",
+                "Her immune system is reacting to the vaccine's antigens and building protection",
+                "The vaccine did not work, because a working vaccine causes no feelings at all",
+                "She must now avoid the real germ, because the vaccine made her weaker"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "The germ in a vaccine is harmless and cannot multiply, so it cannot cause the full disease. Short, mild feelings are different from being ill.",
+                "Right! Mild, short effects are a sign the immune system is busy learning the name tags and making memory cells.",
+                "Some people feel nothing and some feel mild effects. Both are normal; feeling a little tired does not mean it failed.",
+                "The vaccine does not weaken her. It is helping her body become ready to fight the real germ."
+              ],
+              "explanation": "A short, mild reaction is the immune system practicing. The real disease comes from a germ that multiplies, which the vaccine cannot do."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these events in the correct order, from getting a vaccine to being protected.",
+              "items": [
+                "A vaccine with harmless germ parts enters the body",
+                "Immune cells spot the germ's antigens (name tags)",
+                "The body makes antibodies and memory cells",
+                "Months later, the real germ enters the body",
+                "Memory cells recognize the name tags and launch a fast, strong attack"
+              ],
+              "explanation": "The vaccine shows the name tags, the body learns and stores memory cells, and when the real germ comes, the memory cells react quickly before it can make you sick."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Building memory cells takes time, usually around **two weeks** after a vaccine. For some germs, one practice run is not enough. A second or third dose, often called a **booster**, is like practicing again. Each practice makes the memory stronger and longer-lasting."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Imagine a germ that takes about **10 days** for an unvaccinated person's body to fight at full strength. A vaccinated person's memory cells reach full strength in about **3 days**. How many days sooner does the vaccinated person's body reach full strength?",
+              "answer": 7,
+              "tolerance": 0,
+              "unit": "days",
+              "explanation": "10 − 3 = 7 days sooner. Those extra days matter: the germ has much less time to multiply, so the person often does not get sick at all, or only mildly."
+            },
+            {
+              "kind": "fill",
+              "prompt": "A vaccine's main goal is to help your body build special cells that remember a germ's name tags for later. These are called ______ cells.",
+              "acceptedAnswers": [
+                "memory",
+                "memory cells",
+                "memory cell",
+                "memory B",
+                "memory T",
+                "memory b and t"
+              ],
+              "explanation": "Memory cells are the real prize of a vaccine. They stay in the body and make the response fast and strong when the real germ shows up."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Scientists make a new vaccine that contains **only one protein from the outside** of a virus, not the whole virus. What will most likely happen when someone gets it?",
+              "choices": [
+                "The person catches the virus, because the protein came from the virus",
+                "The body learns nothing, because it needs the whole virus to make memory cells",
+                "The person does not get the disease, but the body learns the protein's shape and builds memory cells",
+                "It only works if the person was already sick with the virus before"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "A single protein cannot multiply or spread. Without the whole working virus, there is no infection.",
+                "The immune system recognizes germs by their antigens, the name tags on the outside. A name tag alone is enough to learn from.",
+                "Exactly! The outside protein is a name tag. The body learns it safely, so it can recognize the real virus later.",
+                "The vaccine itself provides the first meeting. That is the whole point: you get memory without getting sick first."
+              ],
+              "explanation": "A piece of the germ's outside, like a name tag, is harmless on its own but still teaches the immune system. This is a safe practice run: memory cells without the disease."
+            }
+          ]
+        },
+        {
+          "id": "vaccine-types-and-herd-protection",
+          "title": "Vaccine Types and Protecting Others",
+          "objective": "Compare the main kinds of vaccines (weakened, inactivated, protein piece, and mRNA) and explain how high vaccination rates help protect people who cannot be vaccinated.",
+          "estMinutes": 8,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "There are several different kinds of vaccines, and each one is made in its own way. Based on what you learned earlier, what is the **one thing they all have to do**?",
+              "choices": [
+                "Show the immune system the germ's antigens (its name tag) so it can build memory cells",
+                "Kill all the germs that are already in your body",
+                "Give you a mild case of the disease",
+                "Replace your white blood cells with new ones"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! Every vaccine is a safe practice run. Each type just shows the antigen in a different way.",
+                "Vaccines do not work like medicine that kills germs already inside you. They train your body before a germ arrives.",
+                "The aim is to build memory *without* getting the disease. A good vaccine should not make you truly sick.",
+                "Vaccines do not replace any cells. They teach your own immune cells to recognize a germ."
+              ],
+              "explanation": "All vaccines share one goal: show the immune system a germ's antigens safely, so it makes memory cells and can react fast later."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Here are the four main kinds of vaccines:\n\n- **Weakened (live):** a living germ that has been made so weak it cannot cause disease in healthy people.\n- **Inactivated:** a whole germ that has been killed, so it cannot grow at all.\n- **Protein piece:** only the antigen part of the germ, with no whole germ.\n- **mRNA:** a set of instructions. Your own cells read them and briefly make the germ's antigen protein."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which vaccine type gives your body **no germ and no germ protein**, but only instructions for your cells to make the antigen themselves?",
+              "choices": [
+                "Weakened (live) vaccine",
+                "Inactivated vaccine",
+                "Protein piece vaccine",
+                "mRNA vaccine"
+              ],
+              "correctIndex": 3,
+              "feedback": [
+                "A weakened vaccine contains a whole living germ, just a very weak one.",
+                "An inactivated vaccine contains a whole germ that has been killed.",
+                "Close! A protein piece vaccine gives you the antigen protein directly. It is already made.",
+                "Correct! mRNA is a set of instructions. Your cells use it to make the antigen protein for a short time."
+              ],
+              "explanation": "mRNA vaccines carry instructions. Your cells read them, make the antigen protein, and the immune system learns from that protein."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put the steps of how an mRNA vaccine works in the correct order.",
+              "items": [
+                "The vaccine delivers mRNA instructions into some of your cells",
+                "Your cells read the instructions and make the germ's antigen protein",
+                "The immune system spots this protein as a foreign name tag",
+                "The body builds memory cells for that antigen, and the mRNA is quickly broken down"
+              ],
+              "explanation": "First the instructions arrive. Then the cells make the antigen, the immune system notices it, and memory cells form. The mRNA does not stay in your body. It breaks down within days."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Each type has strengths and weaknesses. **Weakened** vaccines look very much like the real germ, so they often give strong, long-lasting protection with only one or two doses. But because the germ is alive, people whose immune system is very weak (for example, during some cancer treatments) usually should not get them. **Inactivated** and **protein piece** vaccines cannot grow at all, so they are safe for more people. However, they often need extra doses, called boosters."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Amara is getting strong medicine that makes her immune system very weak. Which type of vaccine would doctors **usually avoid** giving her?",
+              "choices": [
+                "Weakened (live) vaccine",
+                "Inactivated vaccine",
+                "Protein piece vaccine"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! The germ in a weakened vaccine is still alive. A very weak immune system might not be able to keep even a weak germ under control.",
+                "An inactivated vaccine contains a killed germ that cannot grow, so it is generally safe for people with weak immune systems.",
+                "A protein piece vaccine has no whole germ at all, so it cannot cause an infection."
+              ],
+              "explanation": "Only weakened vaccines contain a living germ. For most people this is harmless, but a very weak immune system may not control it."
+            },
+            {
+              "kind": "fill",
+              "prompt": "A vaccine made from a whole germ that has been killed so it cannot grow is called an ______ vaccine.",
+              "acceptedAnswers": [
+                "inactivated",
+                "inactivated vaccine",
+                "inactive",
+                "killed",
+                "killed vaccine"
+              ],
+              "explanation": "An inactivated (killed) vaccine still has the germ's antigens on the outside, so the immune system can learn from them. But the germ cannot grow or spread."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Some people **cannot** be vaccinated. Newborn babies are too young for some vaccines, and some sick people cannot get them safely. These people can still be protected by the people around them. Germs spread from person to person. When most people are immune, the germ keeps reaching people it cannot infect, so the chain of spread breaks. This is called **herd protection** (or herd immunity)."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A sick person meets 10 people. 9 of them are vaccinated and immune. Assume only people who are not immune can catch the disease. What is the largest number of these 10 people who could catch it?",
+              "answer": 1,
+              "tolerance": 0,
+              "unit": "people",
+              "explanation": "Only 10 − 9 = 1 person is not immune. The germ hits a 'dead end' with the other 9, so it has far fewer ways to keep spreading."
+            },
+            {
+              "kind": "explain",
+              "markdown": "How many people need to be immune depends on how easily a germ spreads. Measles spreads extremely easily, so about **95%** of people need to be immune to stop it. If fewer people are vaccinated, the germ can find more paths from person to person again. The people who cannot be vaccinated are the ones most at risk."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Baby Leo is too young for the measles vaccine. In his town, the share of people vaccinated against measles drops from 95% to 70%. What happens to Leo's risk of catching measles?",
+              "choices": [
+                "It goes up, because the germ now has many more non-immune people to spread through and can reach him",
+                "It stays the same, because Leo was never vaccinated in either case",
+                "It goes down, because fewer vaccines means fewer germs in the town",
+                "It stays the same, because 70% is still most of the town"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! With more non-immune people, chains of spread do not break as often, so measles is much more likely to reach Leo.",
+                "Leo's own status did not change, but his protection came from the people around him. That protection has become weaker.",
+                "Vaccines do not spread the disease. Fewer vaccinations means more people the real germ can infect.",
+                "For measles, about 95% immunity is needed. At 70%, the germ can still spread widely."
+              ],
+              "explanation": "Leo depends on herd protection. When vaccination rates fall below the level a germ needs, chains of spread stop breaking, and people who cannot be vaccinated face the greatest danger."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

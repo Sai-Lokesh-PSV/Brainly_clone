@@ -1,0 +1,554 @@
+{
+  "slug": "supply-and-demand",
+  "title": "Supply and Demand: How Prices Are Set",
+  "description": "Learn why prices go up and down through everyday examples like fruit at a market. You will build an intuition for what buyers want, what sellers offer, and how the two meet at a price. Then you will predict what happens when the world changes.",
+  "level": "beginner",
+  "language": "en",
+  "prerequisites": [],
+  "units": [
+    {
+      "id": "buyers-and-sellers",
+      "title": "Buyers and Sellers",
+      "summary": "Meet the two sides of every market. See why buyers want more when prices fall, and why sellers offer more when prices rise.",
+      "lessons": [
+        {
+          "id": "demand-basics",
+          "title": "Demand: What Buyers Want",
+          "objective": "Explain why people buy more of a good when its price falls and read this from a simple demand table or curve.",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "You go to a market to buy oranges for your family. Last week, oranges cost $1 each. Today the seller has lowered the price to $0.50 each. Your money and needs have not changed. What are you **most likely** to do?",
+              "choices": [
+                "Buy more oranges than last week",
+                "Buy fewer oranges than last week",
+                "Buy exactly the same number of oranges",
+                "Stop buying oranges"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! When something gets cheaper, most people buy more of it.",
+                "A lower price usually makes people buy more, not less. Each orange now costs you less money.",
+                "It's possible, but most people take advantage of a lower price and buy a little more.",
+                "A lower price makes oranges more attractive, not less. There is no reason to stop."
+              ],
+              "explanation": "When the price falls, the same money buys more oranges, and oranges look like a better deal. So most buyers buy more."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Economists use the word **demand** to describe how much of a good buyers want to buy **at each possible price**. The amount buyers want at one particular price is called the **quantity demanded**.\n\nWhat you just noticed is true for almost every good: when the price goes **down**, the quantity demanded goes **up**. When the price goes **up**, the quantity demanded goes **down**. This pattern is called the **law of demand**."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Why do people usually buy more of a good when its price falls? Choose the **best** reason.",
+              "choices": [
+                "Their money stretches further, and the good becomes a better deal compared to other things they could buy",
+                "The good becomes higher quality when it is cheaper",
+                "Sellers force buyers to buy more when prices are low",
+                "People always want to spend all their money on one thing"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! A lower price lets you afford more, and it makes the good attractive compared to other choices. Some new buyers who could not afford it before also join in.",
+                "The good itself has not changed. Only its price changed.",
+                "Buyers choose freely. Nobody forces them; they buy more because it is a better deal.",
+                "People spread their money across many things. The point is that a cheaper good gets a bigger share."
+              ],
+              "explanation": "A lower price means your budget can buy more of the good, and the good is now a better value compared with other options (for example, oranges instead of bananas). More people can also afford it. Together, this raises the quantity demanded."
+            },
+            {
+              "kind": "explain",
+              "markdown": "We can show demand with a simple **demand table**. Here is how many bottles of juice the people in a small town want to buy each day at different prices:\n\n| Price per bottle | Bottles demanded per day |\n|---|---|\n| $1 | 50 |\n| $2 | 40 |\n| $3 | 30 |\n| $4 | 20 |\n| $5 | 10 |\n\nRead it row by row: at a price of $1, buyers want 50 bottles. As the price rises, the number of bottles goes down."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Using the juice table above: how many bottles do buyers want per day when the price is $4?",
+              "answer": 20,
+              "tolerance": 0,
+              "unit": "bottles",
+              "explanation": "Find the row with price $4 and read across: the quantity demanded is 20 bottles per day."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "The price of juice falls from $4 to $2 per bottle. By how many bottles per day does the quantity demanded **increase**?",
+              "answer": 20,
+              "tolerance": 0,
+              "unit": "bottles",
+              "explanation": "At $4, buyers want 20 bottles. At $2, they want 40 bottles. The increase is 40 − 20 = 20 bottles per day. A lower price means a higher quantity demanded."
+            },
+            {
+              "kind": "explain",
+              "markdown": "We can also draw the table as a **demand curve**. Put **price** on the vertical axis (up and down) and **quantity** on the horizontal axis (left to right). Then mark a dot for each row of the table and join the dots.\n\nHigh prices go with small quantities (top left), and low prices go with large quantities (bottom right). So the demand curve **slopes downward** from left to right."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "On a graph with price on the vertical axis and quantity on the horizontal axis, what does a normal demand curve look like?",
+              "choices": [
+                "A line that slopes downward from left to right",
+                "A line that slopes upward from left to right",
+                "A flat, horizontal line",
+                "A straight vertical line"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Right! Higher price → smaller quantity; lower price → larger quantity. That makes the line go down as you move right.",
+                "An upward slope would mean people buy more when the price is higher. That is the opposite of the law of demand.",
+                "A flat line would mean the price never changes, no matter how much people buy. That doesn't show the price–quantity pattern.",
+                "A vertical line would mean people buy the same amount at every price. Usually, buyers react to price changes."
+              ],
+              "explanation": "Because quantity demanded rises as price falls, the points move down and to the right. This gives a downward-sloping demand curve."
+            },
+            {
+              "kind": "fill",
+              "prompt": "The rule that says \"when the price of a good falls, buyers want to buy more of it\" is called the law of ______.",
+              "acceptedAnswers": [
+                "demand",
+                "the demand",
+                "law of demand",
+                "the law of demand"
+              ],
+              "explanation": "This is the law of demand: price and quantity demanded move in opposite directions."
+            },
+            {
+              "kind": "order",
+              "prompt": "A bakery sells bread at four different prices on different days. Using the law of demand, order these prices from the one where buyers want the **most** bread to the one where they want the **least**.",
+              "items": [
+                "$0.50 per loaf",
+                "$1.00 per loaf",
+                "$1.50 per loaf",
+                "$2.00 per loaf"
+              ],
+              "explanation": "The lowest price brings the largest quantity demanded, and the highest price brings the smallest. So the order runs from cheapest to most expensive."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A cinema sells 300 tickets per week at $10 each. The owner lowers the price to $7, and nothing else changes. Based on the law of demand, which result is most likely?",
+              "choices": [
+                "More than 300 tickets are sold per week",
+                "Fewer than 300 tickets are sold per week",
+                "Exactly 300 tickets are sold per week",
+                "The demand curve now slopes upward"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! A lower price raises the quantity demanded, so the cinema should sell more tickets.",
+                "That would happen if the price went up, not down.",
+                "Buyers usually react to a price change. A cheaper ticket attracts extra visits and new customers.",
+                "The curve's shape doesn't change. The cinema simply moves to a new point lower down and further right on the same downward-sloping curve."
+              ],
+              "explanation": "A price fall from $10 to $7 is a move down along the demand curve, to a point with a larger quantity. So the cinema should sell more than 300 tickets per week."
+            }
+          ]
+        },
+        {
+          "id": "supply-basics",
+          "title": "Supply: What Sellers Offer",
+          "objective": "Explain why sellers offer more of a good when its price rises and read this from a simple supply table or curve.",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "You can bake cookies at home and sell them to a local café. Baking takes time, flour, and sugar. The café offers you one of two deals. Which deal makes you want to bake the **most** cookies?",
+              "choices": [
+                "The café pays $0.10 per cookie",
+                "The café pays $2.00 per cookie",
+                "You would bake the same number either way"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "At $0.10 you probably can't even pay for the sugar, so baking many cookies is not worth it.",
+                "Right! At $2.00 each cookie earns enough to make your time and ingredients worth it, so you would bake a lot.",
+                "Your costs are the same in both deals, but what you earn is very different. That changes how much effort is worth it."
+              ],
+              "explanation": "A higher price means each cookie brings in more money. That makes the extra time and ingredients worth spending, so you want to bake and sell more."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Last lesson, we looked at **buyers**. Now we switch sides and look at **sellers**. The amount sellers are willing to offer at a given price is called the **quantity supplied**.\n\nThe **law of supply** says: when the price of a good rises, sellers offer more of it. There are two reasons. First, each unit earns more, so it becomes worth paying the extra costs of making more. Second, new sellers join the market because it now pays well."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "The price of tomatoes goes up. Why does a farmer decide to grow **more** tomatoes?",
+              "choices": [
+                "Each tomato now earns more, which pays for the extra land, water, and work needed to grow more",
+                "Buyers want more tomatoes when the price is higher",
+                "The farmer's costs go down when the price goes up",
+                "Farmers must always grow more when prices change"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! Growing more costs extra, and the higher price makes those extra costs worth paying.",
+                "This mixes up buyers and sellers. From the last lesson: buyers usually want *less* when the price rises. Here we are asking about the seller.",
+                "The price buyers pay and the farmer's costs are different things. The cost of water and seeds does not drop just because tomatoes sell for more.",
+                "There is no rule forcing this. The farmer chooses to grow more because it is now profitable."
+              ],
+              "explanation": "Making more of something usually costs more. A higher price lets the seller earn enough to cover those extra costs, so the seller chooses to produce more."
+            },
+            {
+              "kind": "explain",
+              "markdown": "We can show supply in a **supply table**. Here is how many loaves of bread a bakery is willing to sell each day at different prices:\n\n| Price per loaf | Loaves offered |\n|---|---|\n| $1 | 20 |\n| $2 | 40 |\n| $3 | 60 |\n| $4 | 80 |\n\nRead each row like this: \"At this price, the bakery will offer this many loaves.\""
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Using the bakery's supply table, how many loaves does the bakery offer when the price is $3?",
+              "answer": 60,
+              "tolerance": 0,
+              "unit": "loaves",
+              "explanation": "Find the row with price $3. The bakery offers 60 loaves at that price."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "The price of bread rises from $2 to $4. Using the table, how many **more** loaves does the bakery offer?",
+              "answer": 40,
+              "tolerance": 0,
+              "unit": "loaves",
+              "explanation": "At $2 the bakery offers 40 loaves. At $4 it offers 80 loaves. The difference is 80 − 40 = 40 more loaves."
+            },
+            {
+              "kind": "explain",
+              "markdown": "We can also draw the table as a **supply curve**. Put price on the vertical axis and quantity on the horizontal axis, then plot each row as a point: (20, $1), (40, $2), (60, $3), (80, $4).\n\nWhen you connect the points, the line goes **up from left to right**. Higher price, more quantity. Compare this with the demand curve from the last lesson, which goes **down** from left to right."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Price is on the vertical axis and quantity is on the horizontal axis. Which way does a normal supply curve slope?",
+              "choices": [
+                "Upward from left to right",
+                "Downward from left to right",
+                "Flat (horizontal)",
+                "Straight up and down (vertical)"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! As the price goes up, the quantity sellers offer goes up too, so the curve rises.",
+                "That is the shape of a **demand** curve. Buyers want less at higher prices, but sellers offer more.",
+                "A flat line would mean sellers offer very different amounts at exactly the same price. That does not show the link between price and quantity.",
+                "A vertical line would mean sellers offer the same amount at every price. The law of supply says the amount changes when the price changes."
+              ],
+              "explanation": "A higher price goes with a larger quantity supplied, so the points climb as you move right. The supply curve slopes upward."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Complete the law of supply in one word: \"When the price of a good rises, the quantity supplied ______.\"",
+              "acceptedAnswers": [
+                "increases",
+                "rises",
+                "grows",
+                "increase",
+                "rise",
+                "goes up",
+                "go up",
+                "climbs"
+              ],
+              "explanation": "The law of supply says that price and quantity supplied move in the same direction. When the price rises, the quantity supplied increases."
+            },
+            {
+              "kind": "order",
+              "prompt": "The world price of coffee rises a lot. Put these events in the order they happen.",
+              "items": [
+                "The price of coffee rises",
+                "Each bag of coffee now earns more money for growers",
+                "Growers plant more coffee and new growers start farming it",
+                "The quantity of coffee supplied increases"
+              ],
+              "explanation": "The price rises first. This makes each bag more profitable. That profit leads existing growers to produce more and draws in new growers. As a result, the total quantity supplied goes up."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A supply curve for bicycles passes through this point: at a price of $50, shops offer 100 bicycles. Which other point could be on the **same** supply curve?",
+              "choices": [
+                "Price $70, 130 bicycles",
+                "Price $70, 80 bicycles",
+                "Price $30, 150 bicycles",
+                "Price $30, 100 bicycles"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! A higher price ($70) goes with a larger quantity (130). That matches an upward-sloping supply curve.",
+                "Here a higher price goes with *fewer* bicycles. That is how demand behaves, not supply.",
+                "Here a lower price goes with *more* bicycles. That would make the curve slope downward, like demand.",
+                "This says shops offer the same amount at a much lower price. By the law of supply, a lower price should mean fewer bicycles offered."
+              ],
+              "explanation": "On a supply curve, price and quantity supplied move together. Only the point with a higher price and a higher quantity ($70, 130 bicycles) fits."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where-markets-meet",
+      "title": "Where Markets Meet",
+      "summary": "Put buyers and sellers together to find the market price, then predict how that price moves when conditions change.",
+      "lessons": [
+        {
+          "id": "finding-equilibrium",
+          "title": "Finding the Market Price",
+          "objective": "Find the equilibrium price and quantity where supply equals demand, and explain how shortages and surpluses push the price toward it.",
+          "estMinutes": 7,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Maya sells apples at a weekend market. On Saturday she charges $5 per kilogram. At the end of the day, most of her apples are still unsold. What would most sellers in her place do on Sunday?",
+              "choices": [
+                "Lower the price",
+                "Raise the price",
+                "Keep the same price and hope for luck",
+                "Bring even more apples at $5"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Right! With many unsold apples, a lower price will bring in more buyers.",
+                "A higher price would push away even more buyers, so she would sell even fewer apples.",
+                "She could, but she would probably have many unsold apples again. Prices usually change when goods are left over.",
+                "She already has too many apples at $5. Bringing more would mean even more left over."
+              ],
+              "explanation": "Unsold goods tell the seller that the price is too high for buyers. Lowering it brings in more buyers. In this lesson we'll see how this push and pull leads to one market price."
+            },
+            {
+              "kind": "explain",
+              "markdown": "From earlier lessons: when the price goes **up**, buyers want **less** (demand) and sellers offer **more** (supply). Here is the whole apple market in one table (kilograms per day):\n\n| Price per kg | Quantity demanded | Quantity supplied |\n|---|---|---|\n| $1 | 100 | 20 |\n| $2 | 80 | 40 |\n| $3 | 60 | 60 |\n| $4 | 40 | 80 |\n| $5 | 20 | 100 |\n\nBuyers and sellers want different things, but at one price they agree."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Look at the table above. At which price is the quantity buyers want **equal** to the quantity sellers offer?",
+              "choices": [
+                "$1",
+                "$3",
+                "$5",
+                "$2"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "At $1, buyers want 100 kg but sellers offer only 20 kg. These are not equal.",
+                "Correct! At $3, buyers want 60 kg and sellers offer 60 kg.",
+                "At $5, sellers offer 100 kg but buyers want only 20 kg. These are not equal.",
+                "At $2, buyers want 80 kg but sellers offer only 40 kg. These are not equal."
+              ],
+              "explanation": "At $3 both columns show 60 kg. This is the only price where buyers and sellers agree on the amount."
+            },
+            {
+              "kind": "explain",
+              "markdown": "The price where quantity demanded equals quantity supplied is called the **equilibrium price**. The amount bought and sold at that price is the **equilibrium quantity**. On a graph, this is the point where the demand curve and the supply curve **cross**. Here, nothing is left over and no buyer goes without, so the price has no reason to change."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "In the apple market, what is the equilibrium quantity (in kilograms per day)?",
+              "answer": 60,
+              "tolerance": 0,
+              "unit": "kg",
+              "explanation": "At the equilibrium price of $3, buyers want 60 kg and sellers offer 60 kg, so 60 kg is bought and sold."
+            },
+            {
+              "kind": "explain",
+              "markdown": "What if the price is **above** equilibrium? At $4, sellers offer 80 kg but buyers want only 40 kg. The extra goods are a **surplus**: Surplus = quantity supplied − quantity demanded. Sellers with unsold apples cut their prices to sell them, just like Maya. So a surplus pushes the price **down**."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "At a price of $5, how big is the surplus of apples (in kilograms)?",
+              "answer": 80,
+              "tolerance": 0,
+              "unit": "kg",
+              "explanation": "At $5, quantity supplied is 100 kg and quantity demanded is 20 kg. Surplus = 100 − 20 = 80 kg."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Now the price is **below** equilibrium, at $1. Sellers offer 20 kg, but buyers want 100 kg. What happens next?",
+              "choices": [
+                "Buyers compete for the few apples, and the price rises",
+                "Sellers have too many apples, so the price falls",
+                "Nothing changes, because buyers are happy with a low price",
+                "The price falls further so more people can buy"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! Many buyers want the few apples, so sellers can charge more, and the price goes up.",
+                "Sellers are not left with extra apples here. They run out quickly, because buyers want much more than they offer.",
+                "Many buyers leave with nothing. Some will pay more to get apples, so the price will not stay at $1.",
+                "A lower price makes buyers want even more and sellers offer even less. The gap would grow."
+              ],
+              "explanation": "At $1, buyers want 80 kg more than sellers offer. Buyers compete for the goods, and sellers see they can charge more. The price rises."
+            },
+            {
+              "kind": "explain",
+              "markdown": "When quantity demanded is greater than quantity supplied, there is a **shortage**: Shortage = quantity demanded − quantity supplied. A shortage pushes the price **up**. As the price rises, buyers want less and sellers offer more, so the gap shrinks. Surpluses push the price down and shortages push it up, so the price keeps moving toward equilibrium."
+            },
+            {
+              "kind": "order",
+              "prompt": "The apple price starts at $5. Put these events in the order they happen.",
+              "items": [
+                "The price is above equilibrium",
+                "Sellers offer more apples than buyers want (a surplus)",
+                "Sellers lower their prices to sell the extra apples",
+                "Buyers want more and sellers offer less as the price falls",
+                "The price reaches $3, where quantity demanded equals quantity supplied"
+              ],
+              "explanation": "A high price causes a surplus. Sellers cut prices. The lower price raises quantity demanded and lowers quantity supplied. This continues until both are equal at the equilibrium price of $3."
+            },
+            {
+              "kind": "fill",
+              "prompt": "When buyers want more of a good than sellers offer at the current price, the market has a ______.",
+              "acceptedAnswers": [
+                "shortage",
+                "a shortage",
+                "shortages",
+                "excess demand"
+              ],
+              "explanation": "This is a shortage (also called excess demand). It pushes the price up toward equilibrium."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A baker sells bread. Here is the market (loaves per day):\n\n| Price | Quantity demanded | Quantity supplied |\n|---|---|---|\n| $1 | 50 | 10 |\n| $2 | 40 | 25 |\n| $3 | 30 | 30 |\n| $4 | 20 | 35 |\n\nThe current price is $2. What happens next?",
+              "choices": [
+                "Shortage of 15 loaves; the price rises toward $3, where 30 loaves are sold",
+                "Surplus of 15 loaves; the price falls toward $1",
+                "Shortage of 15 loaves; the price falls toward $1",
+                "The market is already in equilibrium at $2"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! At $2, buyers want 40 and sellers offer 25, a shortage of 15. The price rises until both equal 30 at $3.",
+                "At $2, buyers want more than sellers offer (40 vs 25). That is a shortage, not a surplus.",
+                "The shortage size is right, but a shortage pushes the price up, not down.",
+                "At $2, quantity demanded (40) and quantity supplied (25) are not equal, so this is not equilibrium."
+              ],
+              "explanation": "At $2 there is a shortage: 40 − 25 = 15 loaves. Buyers compete and the price rises. At $3, quantity demanded and quantity supplied are both 30, so $3 and 30 loaves are the equilibrium."
+            }
+          ]
+        },
+        {
+          "id": "shifts-and-changes",
+          "title": "When Supply or Demand Shifts",
+          "objective": "Predict whether the market price and quantity rise or fall when an event shifts the supply or demand curve.",
+          "estMinutes": 8,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "It is a normal spring day at the beach, and ice cream sells for $3 a cone. Then a sudden heat wave arrives and many more people want ice cream. Sellers have the same number of cones ready as before. What is most likely to happen to the price of ice cream?",
+              "choices": [
+                "The price rises",
+                "The price falls",
+                "The price stays at $3",
+                "The price drops to zero"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Right! More buyers compete for the same cones, so the price goes up.",
+                "Not quite. Lower prices happen when buyers want *less*. Here buyers want more.",
+                "Prices are not fixed. When many more people want cones at $3, a shortage appears, and that pushes the price up.",
+                "Price falls toward zero only if almost nobody wants the good. Here demand went up, not down."
+              ],
+              "explanation": "The heat wave makes people want more ice cream at every price. At $3 there are now more buyers than cones (a shortage), so the price rises. In this lesson you will learn to predict changes like this."
+            },
+            {
+              "kind": "explain",
+              "markdown": "There are two different things that can happen to a curve. If **only the good's own price** changes, we move *along* the same curve. But if **something else** changes (weather, income, tastes, the cost of making the good), buyers or sellers want a different amount *at every price*. Then the whole curve **shifts**. A shift to the **right** means more at every price (an increase). A shift to the **left** means less at every price (a decrease)."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which event would **shift the demand curve** for umbrellas (not just move along it)?",
+              "choices": [
+                "The weather forecast says it will rain all month",
+                "The price of umbrellas falls from $10 to $8",
+                "Umbrella factories raise their prices",
+                "A shop puts its umbrellas on sale for one day"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! Rain changes how many umbrellas people want at every price, so the whole demand curve shifts right.",
+                "A change in the umbrella's own price is a movement along the demand curve, not a shift.",
+                "This is about sellers and price, not about what buyers want at each price. The demand curve itself does not move.",
+                "A sale is just a lower price for umbrellas. That is a movement along the demand curve."
+              ],
+              "explanation": "Only events other than the good's own price shift the demand curve. Expected rain makes people want more umbrellas at every price, so demand shifts right."
+            },
+            {
+              "kind": "explain",
+              "markdown": "What happens when demand **increases** (shifts right)? At the old price, buyers now want more than sellers offer, so there is a **shortage**. As you learned before, a shortage pushes the price up. As the price rises, sellers offer more. The market settles at a new equilibrium with a **higher price** and a **higher quantity**."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A market for mangoes has this supply: at \\$2 sellers offer 30 kg, at \\$3 they offer 50 kg, at \\$4 they offer 70 kg, at \\$5 they offer 90 kg. The old equilibrium price was \\$3. Then a news story makes mangoes very popular. The **new** demand is: at \\$2 buyers want 110 kg, at \\$3 they want 90 kg, at \\$4 they want 70 kg, at \\$5 they want 50 kg. What is the **new equilibrium price** in dollars?",
+              "answer": 4,
+              "tolerance": 0,
+              "unit": "$",
+              "explanation": "Find the price where quantity supplied equals quantity demanded. At \\$4, sellers offer 70 kg and buyers want 70 kg. So the new price is \\$4 (up from \\$3), and the quantity rose to 70 kg. Demand increased, so both price and quantity went up."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Now think about **supply** shifts. If making a good becomes cheaper (for example, a new machine), sellers offer more at every price, so supply shifts **right**. At the old price there is a **surplus**, so the price falls, and buyers then buy more: **lower price, higher quantity**. If something makes supply **decrease** (shift left), like bad weather destroying crops, the opposite happens: **higher price, lower quantity**."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A frost destroys a large part of this year's coffee harvest. What happens in the coffee market?",
+              "choices": [
+                "Price rises, quantity sold falls",
+                "Price rises, quantity sold rises",
+                "Price falls, quantity sold falls",
+                "Price falls, quantity sold rises"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! Supply shifts left. Less coffee is available, so the price goes up and less is sold.",
+                "Price does rise, but there is less coffee to sell, so quantity cannot rise.",
+                "Quantity falls, but with fewer beans available, buyers compete and push the price up, not down.",
+                "This is what happens when supply increases. The frost decreases supply."
+              ],
+              "explanation": "The frost reduces how much coffee sellers can offer at every price, so supply shifts left. At the old price there is a shortage, the price rises, and the quantity sold falls."
+            },
+            {
+              "kind": "order",
+              "prompt": "A storm damages many wheat farms. Put the chain of events in the correct order.",
+              "items": [
+                "The storm destroys part of the wheat crop",
+                "The supply curve for wheat shifts left",
+                "At the old price, buyers want more wheat than is available (a shortage)",
+                "The price of wheat rises",
+                "The market settles at a higher price and a lower quantity"
+              ],
+              "explanation": "First the event happens, then the curve shifts. At the old price there is a shortage, which pushes the price up until a new equilibrium is reached: higher price, lower quantity."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Here is a simple rule to remember:\n- **Demand shift:** price and quantity move in the **same** direction (both up, or both down).\n- **Supply shift:** price and quantity move in **opposite** directions (one up, one down).\n\nTo use it: (1) decide which curve the event affects, (2) decide if it shifts right or left, (3) apply the rule."
+            },
+            {
+              "kind": "fill",
+              "prompt": "A new machine makes bicycles much cheaper to produce, so the supply of bicycles increases. One word: the price of bicycles ______ (rises or falls)?",
+              "acceptedAnswers": [
+                "falls",
+                "fall",
+                "fell",
+                "decreases",
+                "decrease",
+                "drops",
+                "goes down",
+                "declines",
+                "lower",
+                "lowers"
+              ],
+              "explanation": "More supply at every price creates a surplus at the old price, so the price falls. The quantity sold rises, so price and quantity move in opposite directions, as the rule for supply shifts says."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Many people stop drinking tea and switch to a new, popular fruit drink. Nothing changes for tea farmers. What happens in the **tea** market?",
+              "choices": [
+                "Price falls, quantity sold falls",
+                "Price rises, quantity sold falls",
+                "Price falls, quantity sold rises",
+                "Price rises, quantity sold rises"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! Demand for tea shifts left, so price and quantity both fall (same direction for a demand shift).",
+                "Price rises only if supply decreases or demand increases. Here buyers want less tea, which pushes the price down.",
+                "A lower price with more sold happens when supply increases. But tea farmers did not change; buyers did.",
+                "Both rise when demand increases. Here demand for tea decreased."
+              ],
+              "explanation": "The event affects buyers, so it is a demand shift. People want less tea at every price, so demand shifts left. At the old price there is a surplus, the price falls, and less tea is sold. For demand shifts, price and quantity move in the same direction."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
