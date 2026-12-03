@@ -103,18 +103,22 @@ async function pump() {
 
 function run(job: Job, units: number, lessons: number): Promise<void> {
   job.status = "running";
-  const tsx = path.join(process.cwd(), "node_modules", ".bin", "tsx");
-  const args = [
-    "scripts/generate.ts",
+  const genArgs = [
     job.topic,
     "--level", job.level,
     "--units", String(units),
     "--lessons", String(lessons),
     "--slug", job.slug,
   ];
+  // In the desktop app, LEARN_GENERATOR points at the bundled generator, run by the app's own runtime
+  // (ELECTRON_RUN_AS_NODE is inherited). In development, run the TypeScript source with tsx.
+  const bundled = process.env.LEARN_GENERATOR;
+  const [command, args] = bundled
+    ? [process.execPath, [bundled, ...genArgs]]
+    : [path.join(process.cwd(), "node_modules", ".bin", "tsx"), ["scripts/generate.ts", ...genArgs]];
   return new Promise((resolve) => {
     // Arguments are passed as an array (no shell), so the topic text can't inject commands.
-    const child = spawn(tsx, args, { cwd: process.cwd(), env: process.env });
+    const child = spawn(command, args, { cwd: process.cwd(), env: process.env, windowsHide: true });
     const onData = (chunk: Buffer) => {
       for (const line of chunk.toString().split("\n")) {
         const clean = line.replace(/\x1b\[[0-9;]*m/g, "").trimEnd();

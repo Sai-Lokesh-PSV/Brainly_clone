@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
-import { allLessons, courseLinks, findLesson, loadCourse, loadCourses } from "@/lib/content";
+import { allLessons, courseLinks, findLesson, loadCourse } from "@/lib/content";
 import { LessonPlayer } from "@/components/player/LessonPlayer";
 
-export function generateStaticParams() {
-  return loadCourses().flatMap((c) => allLessons(c).map((l) => ({ slug: c.slug, lessonId: l.id })));
-}
+// Courses live in a folder that changes while the app runs (new and extended courses),
+// so read them on every request instead of pre-rendering at build time.
+export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ slug: string; lessonId: string }> };
 

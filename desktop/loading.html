@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+    <title>Learn Anything</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        margin: 0; height: 100vh; display: grid; place-items: center;
+        background: #f3f3ee; color: #15171a; font: 16px ui-sans-serif, system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) { body { background: #111214; color: #ecebe6; } }
+      .wrap { text-align: center; }
+      h1 { font: 400 34px Georgia, serif; letter-spacing: -0.02em; margin: 0 0 14px; }
+      h1 em { font-style: italic; }
+      .bar { width: 220px; height: 6px; border-radius: 999px; background: rgba(127,127,127,.25); overflow: hidden; margin: 0 auto; }
+      .bar::after { content: ""; display: block; width: 40%; height: 100%; border-radius: 999px; background: #f2d43a; animation: slide 1.1s ease-in-out infinite; }
+      p { margin-top: 14px; opacity: .65; font-size: 14px; }
+      @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Learn <em>Anything</em></h1>
+      <div class="bar"></div>
+      <p>Getting your lessons ready…</p>
+    </div>
+  </body>
+</html>

@@ -18,7 +18,36 @@ npm run gen -- "Topic"  →  Claude (syllabus → lessons → answer check)  →
 - **Lessons alternate between short explanations and questions.** Question types: multiple choice, number answer, fill in the blank, put in order.
 - **Progress is saved in the browser.** There are no accounts.
 
-## Quick start
+## Desktop app
+
+Learn Anything runs as a desktop app for Windows, macOS and Linux. It bundles everything, including course
+generation and hints, and talks to Claude through your Claude Code sign-in.
+
+- **Windows:** download `Learn-Anything-<version>-win-x64.exe` (installer) or the `.zip` (portable) from the
+  latest **Desktop app** run in GitHub Actions, or from a GitHub Release.
+- **Claude on Windows:** the app uses a Windows `claude` if one is installed; otherwise it runs the `claude`
+  inside WSL through `wsl.exe` automatically. Sign in to Claude Code once in that environment. An
+  `ANTHROPIC_API_KEY` works too.
+- **Your data:** courses (including ones you generate) live in the app's data folder
+  (`%APPDATA%\Learn Anything\courses` on Windows), so they survive updates. Updates refresh the courses that
+  ship with the app, but never one you've changed. Logs are in the `logs` folder next to it.
+- **Without Claude** the app still works for learning; course requests and hints stay hidden.
+
+Build it yourself:
+
+```bash
+npm run desktop              # build and open the app (development)
+npm run desktop:dist         # installers for this OS, in release/
+npm run test:desktop         # test the packaged app (window, lesson, hint, generation)
+"release/linux-unpacked/learn-anything" --self-test=report.json   # start, check, write a report, exit
+```
+
+How it works: `desktop/main.cjs` copies the shipped courses into the data folder, starts the bundled Next.js
+server (`output: "standalone"`) with Electron's own runtime on a free `127.0.0.1` port, waits for it, and
+shows it in a locked-down window (external links open in your browser). The course generator is bundled into
+`dist/generate.cjs` and run the same way.
+
+## Quick start (development)
 
 ```bash
 npm install
@@ -93,6 +122,8 @@ fixes flagged questions and spot-checks quality. It can also write a course's JS
 | `npm test` | Unit, content and generator tests (fast, no browser) |
 | `npm run test:e2e` | Builds the app, then runs the browser tests |
 | `npm run build` / `npm start` | Production build and server |
+| `npm run desktop` / `npm run desktop:dist` | Open the desktop app / build its installers |
+| `npm run test:desktop` | Tests the packaged desktop app |
 
 ## Project layout
 
@@ -102,12 +133,14 @@ fixes flagged questions and spot-checks quality. It can also write a course's JS
 - `scripts/generate.ts`: the Claude-powered course generator
 - `src/lib/providers.ts`: Claude CLI and Claude API providers (shared by the generator and the hint API)
 - `src/lib/hint-core.ts`, `src/lib/hints.ts`, `src/app/api/hint/`: "Explain it differently" hints
+- `desktop/`: the Electron app (`main.cjs`, course seeding in `courses.cjs`); `electron-builder.yml` packages it
 - `src/lib/jobs.ts` and `src/app/api/`: background generation jobs for in-app requests
 - `content/courses/`: course JSON files
 
 ## Tests
 
-Every push runs the full suite in GitHub Actions (`.github/workflows/test.yml`). Nothing in it calls Claude:
+Every push runs the full suite in GitHub Actions (`.github/workflows/test.yml`), and builds, self-tests and
+window-tests the desktop app on Windows, macOS and Linux (`.github/workflows/desktop.yml`). Nothing in it calls Claude:
 generation is tested against a fake Claude CLI (`e2e/fixtures/fake-claude.mjs`) that returns canned answers.
 
 - **Grading** (`tests/grading.test.ts`): answer checking for numbers, fractions, text, symbols and ordering.

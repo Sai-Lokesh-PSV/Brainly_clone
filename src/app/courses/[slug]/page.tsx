@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { allLessons, courseLinks, loadCourse, loadCourses, type CourseLink } from "@/lib/content";
+import { allLessons, courseLinks, loadCourse, type CourseLink } from "@/lib/content";
 import { CourseMap, CourseProgressCard } from "@/components/CourseMap";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
-export function generateStaticParams() {
-  return loadCourses().map((c) => ({ slug: c.slug }));
-}
+// Courses live in a folder that changes while the app runs (new and extended courses),
+// so read them on every request instead of pre-rendering at build time.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const course = loadCourse((await params).slug);

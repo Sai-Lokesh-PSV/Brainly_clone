@@ -11,7 +11,11 @@
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts",
     "gen": "tsx scripts/generate.ts",
-    "test:e2e": "next build && playwright test"
+    "test:e2e": "next build && playwright test",
+    "desktop:prepare": "next build && node scripts/desktop-prepare.mjs",
+    "desktop": "npm run desktop:prepare && electron .",
+    "desktop:dist": "npm run desktop:prepare && electron-builder --publish never",
+    "test:desktop": "playwright test -c playwright.desktop.config.ts"
   },
   "dependencies": {
     "katex": "^0.19.1",
@@ -32,6 +36,9 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "axe-core": "^4.14.1",
+    "electron": "^39.8.10",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
     "postcss": "^8.5.33",
     "remark-parse": "^11.0.0",
     "tailwindcss": "^4.3.5",
@@ -44,5 +51,8 @@
   "overrides": {
     "katex": "^0.19.1",
     "postcss": "^8.5.33"
-  }
+  },
+  "main": "desktop/main.cjs",
+  "description": "Interactive, AI-structured courses on any topic.",
+  "author": "Learn Anything"
 }

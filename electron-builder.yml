@@ -1,0 +1,45 @@
+# Desktop installers. Build with `npm run desktop:dist` (installers for the current OS land in release/).
+appId: app.learnanything.desktop
+artifactName: Learn-Anything-${version}-${os}-${arch}.${ext}
+productName: Learn Anything
+copyright: Learn Anything
+directories:
+  output: release
+  buildResources: build
+# The app's own code is only the Electron shell; the server, courses and generator are resources.
+files:
+  - desktop/**
+  - package.json
+  - "!node_modules/**"
+extraResources:
+  - from: .next/standalone
+    to: server
+    filter: ["**/*"]
+  - from: content/courses
+    to: courses
+    filter: ["*/course.json"]
+  - from: dist/generate.cjs
+    to: generator/generate.cjs
+asar: true
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: zip
+      arch: [x64]
+  icon: build/icon.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  createDesktopShortcut: true
+  shortcutName: Learn Anything
+mac:
+  target: [dmg]
+  category: public.app-category.education
+  icon: build/icon.png
+linux:
+  target: [AppImage]
+  category: Education
+  icon: build/icon.png
+afterPack: build/after-pack.cjs

@@ -22,7 +22,7 @@ async function waitForJob(request: APIRequestContext, jobId: string) {
 test("health reports generation through the CLI", async ({ request }) => {
   const res = await request.get("/api/health/");
   expect(res.status()).toBe(200);
-  expect(await res.json()).toEqual({ generation: true, hints: true, provider: "cli" });
+  expect(await res.json()).toEqual({ generation: true, hints: true, provider: "cli", cli: expect.stringContaining("fake-claude") });
 });
 
 test.describe("POST /api/generate rejects bad input", () => {

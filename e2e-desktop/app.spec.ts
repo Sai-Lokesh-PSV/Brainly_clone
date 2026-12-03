@@ -1,0 +1,82 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { _electron as electron, expect, test, type ElectronApplication, type Page } from "@playwright/test";
+
+function appPath(): string {
+  if (process.env.DESKTOP_APP) return process.env.DESKTOP_APP;
+  const candidates = [
+    "release/linux-unpacked/learn-anything",
+    "release/win-unpacked/Learn Anything.exe",
+    "release/mac/Learn Anything.app/Contents/MacOS/Learn Anything",
+    "release/mac-arm64/Learn Anything.app/Contents/MacOS/Learn Anything",
+  ];
+  const found = candidates.find((c) => fs.existsSync(c));
+  if (!found) throw new Error("No packaged app found in release/. Run `npm run desktop:dist` first, or set DESKTOP_APP.");
+  return path.resolve(found);
+}
+
+let app: ElectronApplication;
+let win: Page;
+let dataDir: string;
+
+test.beforeAll(async () => {
+  dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "la-desktop-"));
+  app = await electron.launch({
+    executablePath: appPath(),
+    args: [`--user-data-dir=${dataDir}`],
+    // Generation and hints through the fake CLI: free and deterministic.
+    env: { ...process.env, CLAUDE_CLI_PATH: path.resolve("e2e/fixtures/fake-claude.mjs"), ANTHROPIC_API_KEY: "" },
+  });
+  win = await app.firstWindow();
+  // The loading screen comes first, then the app on its local server.
+  await win.waitForURL(/^http:\/\/127\.0\.0\.1:\d+\/$/, { timeout: 60_000 });
+});
+
+test.afterAll(async () => {
+  await app?.close();
+  fs.rmSync(dataDir, { recursive: true, force: true });
+});
+
+test("opens the catalog in a window", async () => {
+  await expect(win.getByRole("heading", { name: "Courses" })).toBeVisible();
+  expect(await win.title()).toContain("Learn Anything");
+  const courses = fs.readdirSync(path.join(dataDir, "courses")).filter((d) => !d.startsWith("."));
+  expect(courses.length).toBeGreaterThanOrEqual(8);
+});
+
+test("runs a lesson, with a hint after a wrong answer", async () => {
+  await win.getByRole("link", { name: /Probability Basics/ }).first().click();
+  await win.getByRole("link", { name: /Outcomes and events/ }).click();
+  for (let i = 0; i < 2; i++) await win.getByRole("button", { name: "Continue" }).click();
+  await win.getByLabel("Your answer").fill("7");
+  await win.getByRole("button", { name: "Check" }).click();
+  await expect(win.getByRole("status")).toContainText("Not quite.");
+  await win.getByRole("button", { name: "Explain it differently" }).click();
+  await expect(win.getByText(/You answered "7"/)).toBeVisible();
+});
+
+test("generates a course through the bundled generator", async () => {
+  await win.goto(win.url().replace(/\/courses\/.*/, "/"));
+  const topic = `Desktop test ${Date.now()}`;
+  await win.getByLabel("Topic").fill(topic);
+  await win.getByRole("button", { name: "Create course" }).click();
+  await expect(win.getByText(/Your course is ready/)).toBeVisible({ timeout: 60_000 });
+  await win.getByRole("link", { name: /Start learning/ }).click();
+  await expect(win.getByRole("heading", { name: new RegExp(`Fake: ${topic}`) })).toBeVisible();
+  // Saved in the user's data folder, not inside the app.
+  const slug = topic.toLowerCase().replace(/\s+/g, "-");
+  expect(fs.existsSync(path.join(dataDir, "courses", slug, "course.json"))).toBe(true);
+});
+
+test("keeps the window inside the app", async () => {
+  const home = new URL("/", win.url()).toString();
+  await win.goto(home);
+  await expect(win.getByRole("heading", { name: "Courses" })).toBeVisible();
+  await win.evaluate(() => {
+    window.location.href = "https://example.com/";
+  });
+  await win.waitForTimeout(1000);
+  expect(win.url()).toBe(home);
+  await expect(win.getByRole("heading", { name: "Courses" })).toBeVisible();
+});

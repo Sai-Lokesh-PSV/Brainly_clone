@@ -6,3 +6,7 @@ next-env.d.ts
 .env*
 test-results
 playwright-report
+dist
+release
+# electron-builder resources (icon, afterPack hook); overrides a global build/ ignore
+!build/

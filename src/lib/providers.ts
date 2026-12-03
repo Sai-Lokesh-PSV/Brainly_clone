@@ -43,11 +43,44 @@ export class ProviderError extends Error {}
 
 const CLI_TIMEOUT_MS = 10 * 60 * 1000;
 
-export function findClaudeCli(): { path: string; version: string } | null {
-  const bin = process.env.CLAUDE_CLI_PATH || "claude";
-  const res = spawnSync(bin, ["--version"], { encoding: "utf8" });
-  if (res.error || res.status !== 0) return null;
-  return { path: bin, version: res.stdout.trim() };
+/** How to start the Claude CLI: a command plus arguments that go before the CLI's own. */
+export type ClaudeLauncher = { command: string; prefix: string[]; label: string; version: string };
+
+/**
+ * Finds the Claude Code CLI. In order:
+ * 1. CLAUDE_CLI_PATH, if set.
+ * 2. `claude` on the PATH (claude.exe on Windows).
+ * 3. On Windows only: `claude` inside WSL, run through wsl.exe. The CLI's arguments are passed to
+ *    `bash -lc 'exec claude "$@"'` as separate parameters (never spliced into the script), and the
+ *    login shell gives it the PATH that a normal WSL terminal has.
+ * Cached for a minute, since health checks call this often.
+ */
+let cached: { at: number; value: ClaudeLauncher | null } | null = null;
+
+export function findClaudeCli(): ClaudeLauncher | null {
+  if (cached && Date.now() - cached.at < 60_000) return cached.value;
+  const candidates: Omit<ClaudeLauncher, "version">[] = [];
+  const custom = process.env.CLAUDE_CLI_PATH;
+  if (custom && /\.(c|m)?js$/.test(custom)) {
+    // A JavaScript stand-in (the tests' fake CLI): run it with this runtime, which works on every OS.
+    candidates.push({ command: process.execPath, prefix: [custom], label: custom });
+  } else if (custom) candidates.push({ command: custom, prefix: [], label: custom });
+  else {
+    candidates.push({ command: "claude", prefix: [], label: "claude" });
+    if (process.platform === "win32" && process.env.LEARN_DISABLE_WSL !== "1") {
+      candidates.push({ command: "wsl.exe", prefix: ["-e", "bash", "-lc", 'exec claude "$@"', "claude"], label: "claude (WSL)" });
+    }
+  }
+  let found: ClaudeLauncher | null = null;
+  for (const c of candidates) {
+    const res = spawnSync(c.command, [...c.prefix, "--version"], { encoding: "utf8", timeout: 15_000, windowsHide: true });
+    if (!res.error && res.status === 0 && res.stdout.trim()) {
+      found = { ...c, version: res.stdout.trim().split("\n")[0] };
+      break;
+    }
+  }
+  cached = { at: Date.now(), value: found };
+  return found;
 }
 
 /** Result envelope printed by `claude -p --output-format json` (only the fields we use). */
@@ -62,11 +95,11 @@ type CliResult = {
   total_cost_usd?: number;
 };
 
-function runClaude(bin: string, args: string[], stdin: string, timeoutMs = CLI_TIMEOUT_MS): Promise<{ stdout: string; stderr: string; code: number | null }> {
+function runClaude(cli: ClaudeLauncher, args: string[], stdin: string, timeoutMs = CLI_TIMEOUT_MS): Promise<{ stdout: string; stderr: string; code: number | null }> {
   // Empty working directory per call, so no project files or CLAUDE.md are visible to the CLI.
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "learn-anything-claude-"));
   return new Promise((resolve, reject) => {
-    const child = spawn(bin, args, { cwd, stdio: ["pipe", "pipe", "pipe"] });
+    const child = spawn(cli.command, [...cli.prefix, ...args], { cwd, stdio: ["pipe", "pipe", "pipe"], windowsHide: true });
     let stdout = "";
     let stderr = "";
     const timer = setTimeout(() => {
@@ -113,7 +146,7 @@ export function cliProvider(model = "opus"): Provider {
 
       let lastError = "";
       for (let attempt = 1; attempt <= attempts; attempt++) {
-        const { stdout, stderr, code } = await runClaude(cli.path, args, prompt, timeoutMs);
+        const { stdout, stderr, code } = await runClaude(cli, args, prompt, timeoutMs);
         let out: CliResult;
         try {
           out = JSON.parse(stdout.trim().split("\n").pop() ?? "");
