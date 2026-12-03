@@ -6,7 +6,7 @@ import type { CoursePlan, IntakeQuestion } from "@/lib/custom-core";
 import { fetchServerFeatures, type ServerFeatures } from "@/lib/serverFeatures";
 import { JobStatus, useJob } from "../JobProgress";
 import { Button } from "../ui/Button";
-import { Eyebrow } from "../ui/Eyebrow";
+import { CheckIcon } from "../ui/icons";
 import { DescribeStep } from "./DescribeStep";
 import { PlanPreview } from "./PlanPreview";
 import { QuestionStep } from "./QuestionStep";
@@ -123,14 +123,26 @@ export function CreateFlow() {
 
   return (
     <div>
-      <ol className="flex flex-wrap gap-x-5 gap-y-1" aria-label="Steps">
+      <ol className="flex items-center" aria-label="Steps">
         {STEPS.map(([id, label], i) => {
+          const at = STEPS.findIndex(([s]) => s === draft.step);
           const current = id === draft.step;
+          const done = i < at;
           return (
-            <li key={id} aria-current={current ? "step" : undefined}>
-              <Eyebrow tone={current ? "accent" : "muted"} className={current ? "font-semibold" : ""}>
-                {i + 1} {label}
-              </Eyebrow>
+            <li key={id} aria-current={current ? "step" : undefined} className="flex items-center">
+              {i > 0 && <span aria-hidden className={`mx-2 h-[2px] w-5 sm:w-10 ${done || current ? "bg-ink" : "bg-line"}`} />}
+              <span
+                aria-hidden
+                className={`flex h-7 w-7 flex-none items-center justify-center rounded-full border-2 font-mono text-xs font-semibold ${
+                  current ? "border-ink bg-ink text-on-ink" : done ? "border-good bg-good text-on-ink" : "border-line bg-surface text-muted"
+                }`}
+              >
+                {done ? <CheckIcon size={12} /> : i + 1}
+              </span>
+              <span className={`ml-2 font-mono text-xs tracking-[0.08em] uppercase ${current ? "font-semibold text-ink" : "hidden text-muted sm:inline"}`}>
+                <span className="sr-only">Step {i + 1}: </span>
+                {label}
+              </span>
             </li>
           );
         })}

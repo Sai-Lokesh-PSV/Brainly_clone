@@ -126,8 +126,8 @@ test("describe → questions → plan → change → build → a lesson, end to 
 
   // It shows up under "Your courses" on the home page, marked as made for you.
   await page.goto("/");
-  const mine = page.getByRole("region", { name: "Your courses" });
-  await expect(mine.getByRole("link", { name: /Made for you/ }).first()).toBeVisible();
+  await page.getByRole("button", { name: "Made for you", exact: true }).click();
+  await expect(page.getByRole("link", { name: /Made for you/ }).first()).toBeVisible();
   expect(errors).toEqual([]);
 
   // Finished: the next visit starts fresh instead of showing the old result.
@@ -188,7 +188,7 @@ test("a failed build says so, and Try again returns to the plan with nothing los
 
 test("corrupt saved data starts fresh instead of breaking the page", async ({ browser }) => {
   for (const bad of ["{not json", JSON.stringify({ step: "plan", request: "x", answers: {} }), JSON.stringify({ step: "nope" }), "null", JSON.stringify({ step: "building", request: "x", answers: {}, jobId: 5 })]) {
-    const ctx = await browser.newContext();
+    const ctx = await browser.newContext({ reducedMotion: "reduce" });
     await ctx.addInitScript((value) => localStorage.setItem("learn-anything:create:v1", value), bad);
     const page = await ctx.newPage();
     const errors = watchErrors(page);
@@ -200,7 +200,7 @@ test("corrupt saved data starts fresh instead of breaking the page", async ({ br
 });
 
 test("works with browser storage blocked (nothing is remembered)", async ({ browser }) => {
-  const ctx = await browser.newContext();
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
   await ctx.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new Error("blocked"); } }));
   const page = await ctx.newPage();
   const errors = watchErrors(page);
@@ -247,6 +247,7 @@ test("the page and the home card hide themselves when Claude isn't available", a
   await page.goto("/");
   await page.waitForLoadState("networkidle");
   await expect(page.getByRole("link", { name: "Make a course for me →" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Make a course", exact: true })).toHaveCount(0); // the header link too
   await page.goto("/create/");
   await expect(page.getByRole("heading", { name: "Custom courses need Claude" })).toBeVisible();
   await expect(page.getByLabel("What do you want to learn, and why?")).toHaveCount(0);
@@ -254,7 +255,7 @@ test("the page and the home card hide themselves when Claude isn't available", a
 
 for (const scheme of ["light", "dark"] as const) {
   test(`no serious accessibility violations on every step (${scheme})`, async ({ browser }) => {
-    const ctx = await browser.newContext({ colorScheme: scheme });
+    const ctx = await browser.newContext({ reducedMotion: "reduce", colorScheme: scheme });
     const page = await ctx.newPage();
     const report: string[] = [];
     const check = async (where: string) => {
@@ -282,7 +283,7 @@ for (const scheme of ["light", "dark"] as const) {
 }
 
 test("every step fits a 320px phone without sideways scrolling", async ({ browser }) => {
-  const ctx = await browser.newContext({ viewport: { width: 320, height: 640 } });
+  const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 320, height: 640 } });
   const page = await ctx.newPage();
   const bad: string[] = [];
   const check = async (where: string) => {

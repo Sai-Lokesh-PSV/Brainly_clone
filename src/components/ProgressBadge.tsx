@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getCompleted } from "@/lib/progress";
+import { summarize, type LessonRef } from "@/lib/progress-core";
 import { ProgressBar } from "./ui/ProgressBar";
 
 export function useCompleted(courseSlug: string) {
@@ -19,14 +20,19 @@ export function useCompleted(courseSlug: string) {
   return done;
 }
 
-export function CourseProgress({ courseSlug, total }: { courseSlug: string; total: number }) {
-  const done = useCompleted(courseSlug).length;
-  const pct = total ? (done / total) * 100 : 0;
+/** Progress line on a course card: a bar, how far along, and what clicking does. */
+export function CardProgress({ courseSlug, lessons }: { courseSlug: string; lessons: LessonRef[] }) {
+  const s = summarize(lessons, useCompleted(courseSlug));
   return (
     <div className="flex flex-col gap-2">
-      <ProgressBar value={pct} size="sm" />
-      <p className="text-xs text-muted">
-        {done === 0 ? "Not started" : done >= total ? "Completed" : `${done} of ${total} complete`}
+      <ProgressBar value={s.pct} size="sm" />
+      <p className="flex items-center justify-between gap-3 text-xs">
+        <span className={s.state === "complete" ? "font-medium text-good" : "text-muted"}>
+          {s.state === "new" ? "Not started" : s.state === "complete" ? "Completed" : `${s.done} of ${s.total} complete`}
+        </span>
+        <span aria-hidden className="font-semibold text-ink transition group-hover:translate-x-0.5">
+          {s.state === "new" ? "Start →" : s.state === "complete" ? "Review →" : "Continue →"}
+        </span>
       </p>
     </div>
   );

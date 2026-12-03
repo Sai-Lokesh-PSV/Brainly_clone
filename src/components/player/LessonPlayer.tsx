@@ -2,20 +2,23 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { Lesson } from "@/lib/schema";
+import { categoryKey } from "@/lib/categories";
+import type { Category, Lesson } from "@/lib/schema";
 import { getCompleted, markCompleted } from "@/lib/progress";
 import type { CourseLink } from "@/lib/content";
 import { Markdown } from "../Markdown";
 import { Button, buttonClass } from "../ui/Button";
 import { Eyebrow } from "../ui/Eyebrow";
-import { ProgressBar } from "../ui/ProgressBar";
-import { CheckIcon, CloseIcon, StatusIcon } from "../ui/icons";
+import { SegmentedProgress } from "./SegmentedProgress";
+import { CategoryGlyph } from "../ui/CategoryGlyph";
+import { CloseIcon, StatusIcon } from "../ui/icons";
 import { HintButton, HintResult, useHint } from "./HintBox";
 import { FillStepView, McqStepView, NumericStepView, OrderStepView, type Status } from "./steps";
 
 type Props = {
   courseSlug: string;
   courseTitle: string;
+  category: Category;
   lesson: Lesson;
   nextLessonId?: string;
   /** 1-based position of this lesson in the course, and the course's lesson count. */
@@ -28,7 +31,7 @@ type Props = {
 };
 
 /** Shows one step at a time: explain → question → feedback → continue. */
-export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, position, total, lessonIds, upNext }: Props) {
+export function LessonPlayer({ courseSlug, courseTitle, category, lesson, nextLessonId, position, total, lessonIds, upNext }: Props) {
   const [index, setIndex] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
   const [feedback, setFeedback] = useState<string | undefined>();
@@ -85,14 +88,13 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
   };
 
   const courseDone = finished && !nextLessonId && remaining === 0;
-  const progressPct = Math.round(((finished ? steps.length : index) / steps.length) * 100);
   const stepKey = `${lesson.id}:${index}:${attempt}`;
 
   const tone = status === "correct" ? "good" : status === "wrong" ? "bad" : "reveal";
   const kindLabel = step.kind === "explain" ? "Read" : "Question";
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div data-cat={categoryKey(category)} className="flex min-h-screen flex-col">
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-[760px] items-center gap-5 px-5 py-[18px] sm:px-8">
           <Link
@@ -103,7 +105,7 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
             <CloseIcon />
           </Link>
           <div className="flex-1">
-            <ProgressBar value={progressPct} label="Lesson progress" />
+            <SegmentedProgress current={index} total={steps.length} finished={finished} />
           </div>
           <Eyebrow className="flex-none">{finished ? "Done" : `Step ${index + 1} of ${steps.length}`}</Eyebrow>
         </div>
@@ -111,15 +113,17 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
 
       {finished ? (
         <main className="mx-auto w-full max-w-[620px] px-5 py-16 text-center sm:px-8 sm:py-[88px]">
-          <div className="mx-auto flex h-[72px] w-[72px] items-center justify-center rounded-full border-[1.5px] border-good bg-good-soft text-good">
-            <CheckIcon size={32} />
+          <div className="anim-pop mx-auto flex h-[84px] w-[84px] items-center justify-center rounded-full border-2 border-good bg-good-soft text-good">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <path className="anim-draw" d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </div>
-          <div className="mt-7">
+          <div className="anim-rise mt-7" style={{ animationDelay: "120ms" }}>
             <Eyebrow>
               Lesson {position} of {total} · {courseTitle}
             </Eyebrow>
           </div>
-          <h1 className="mt-3.5 font-display text-[44px] leading-[1.05] font-normal tracking-[-0.025em] sm:text-[52px]">
+          <h1 className="anim-rise mt-3.5 font-display text-[44px] leading-[1.05] font-normal tracking-[-0.025em] sm:text-[52px]" style={{ animationDelay: "200ms" }}>
             {courseDone ? "Course" : "Lesson"} <em className="mark-hl">complete.</em>
           </h1>
           <p className="mt-4 text-lg text-muted">
@@ -133,8 +137,8 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
               [`${firstTryCorrect}/${questionCount}`, "First try"],
               [String(steps.length), "Steps"],
               [`${minutes}m`, "Time"],
-            ].map(([value, label]) => (
-              <div key={label} className="flex flex-col-reverse p-[18px]">
+            ].map(([value, label], i) => (
+              <div key={label} className="anim-rise flex flex-col-reverse p-[18px]" style={{ animationDelay: `${320 + i * 90}ms` }}>
                 <dt>
                   <Eyebrow>{label}</Eyebrow>
                 </dt>
@@ -164,12 +168,17 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
         </main>
       ) : (
         <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col px-5 pt-12 pb-16 sm:px-8 sm:pt-14">
-          <Eyebrow tone="accent">
-            {lesson.title} · {kindLabel}
-          </Eyebrow>
-          <div className="mt-3.5 flex-1" key={stepKey}>
+          <p className="flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-cat uppercase">
+            <CategoryGlyph category={category} size={15} strokeWidth={2} />
+            <span>
+              {lesson.title} · {kindLabel}
+            </span>
+          </p>
+          <div className="anim-step mt-3.5 flex-1 sm:flex-none" key={`${lesson.id}:${index}`}>
+           <div key={stepKey}>
             {step.kind === "explain" && (
-              <div className="text-lg leading-relaxed sm:text-xl">
+              <div className="relative rounded-2xl border border-line bg-surface py-7 pr-6 pl-7 text-lg leading-relaxed sm:py-9 sm:pr-9 sm:pl-10 sm:text-[22px] sm:leading-[1.6]">
+                <span aria-hidden className="absolute top-5 bottom-5 left-0 w-1.5 rounded-r-full bg-cat" />
                 <Markdown>{step.markdown}</Markdown>
               </div>
             )}
@@ -181,7 +190,7 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
             {isQuestion && status !== "idle" && (
               <div
                 role="status"
-                className={`mt-6 rounded-[10px] border-[1.5px] px-5 py-[18px] ${
+                className={`mt-6 rounded-[10px] border-[1.5px] px-5 py-[18px] ${tone === "bad" ? "anim-shake" : "anim-step"} ${
                   tone === "good" ? "border-good bg-good-soft" : tone === "bad" ? "border-bad bg-bad-soft" : "border-line bg-surface"
                 }`}
               >
@@ -190,7 +199,9 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
                     tone === "good" ? "text-good" : tone === "bad" ? "text-bad" : "text-ink"
                   }`}
                 >
-                  <StatusIcon tone={tone} />
+                  <span className="anim-pop inline-flex">
+                    <StatusIcon tone={tone} />
+                  </span>
                   {status === "correct" ? "Correct!" : status === "wrong" ? "Not quite." : "Here's the answer"}
                 </p>
                 <div className="mt-1.5 leading-relaxed">
@@ -210,6 +221,7 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
                 )}
               </div>
             )}
+           </div>
           </div>
 
           {canContinue && (

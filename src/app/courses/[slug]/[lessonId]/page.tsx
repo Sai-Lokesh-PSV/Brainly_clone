@@ -24,6 +24,7 @@ export default async function LessonPage({ params }: Params) {
     <LessonPlayer
       courseSlug={course.slug}
       courseTitle={course.title}
+      category={course.category}
       lesson={found.lesson}
       nextLessonId={found.next?.id}
       position={found.index + 1}

@@ -13,14 +13,14 @@ export function CustomCta() {
   }, []);
   if (!on) return null;
   return (
-    <section className="mt-5 flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7" aria-labelledby="custom-title">
-      <div>
-        <h2 id="custom-title" className="font-display text-2xl font-medium tracking-[-0.015em]">
+    <section className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-dashed border-line px-5 py-4" aria-labelledby="custom-title">
+      <div className="min-w-0 flex-1">
+        <h2 id="custom-title" className="font-display text-lg font-medium">
           Want a course built around you?
         </h2>
-        <p className="mt-1 max-w-xl text-muted">Tell us your goal and what you already know. We ask a few short questions, show you the plan, then build it.</p>
+        <p className="text-sm text-muted">Share your goal and what you know. We ask a few questions, show the plan, then build it.</p>
       </div>
-      <Link href="/create/" className={buttonClass("primary", "md", "flex-none")}>
+      <Link href="/create/" className={buttonClass("secondary", "sm", "flex-none")}>
         Make a course for me →
       </Link>
     </section>

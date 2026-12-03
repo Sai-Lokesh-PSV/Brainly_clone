@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import { allLessons, courseLinks, loadCourse, type CourseLink } from "@/lib/content";
 import { CourseMap, CourseProgressCard } from "@/components/CourseMap";
 import { SiteHeader } from "@/components/SiteHeader";
+import { CategoryGlyph } from "@/components/ui/CategoryGlyph";
+import { CourseCover } from "@/components/ui/CourseCover";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { categoryKey } from "@/lib/categories";
 
 // Courses live in a folder that changes while the app runs (new and extended courses),
 // so read them on every request instead of pre-rendering at build time.
@@ -29,16 +32,19 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto grid max-w-5xl gap-12 px-5 pt-12 pb-24 sm:px-8 lg:grid-cols-[300px_1fr] lg:gap-16">
+      <main data-cat={categoryKey(course.category)} className="mx-auto grid max-w-6xl gap-12 px-5 pt-12 pb-24 sm:px-8 lg:grid-cols-[300px_1fr] lg:gap-16">
         <aside className="lg:sticky lg:top-8 lg:self-start">
           <Link href="/" className="text-sm text-muted hover:text-ink">
             ← All courses
           </Link>
-          <div className="mt-7">
-            <Eyebrow tone="accent">
-              {course.level} · {lessons.length} lessons · {minutes} min
-            </Eyebrow>
-          </div>
+          <CourseCover category={course.category} height={150} className="mt-6 rounded-2xl border border-line" />
+          <p className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.06em] text-cat uppercase">
+            <CategoryGlyph category={course.category} size={13} strokeWidth={2} />
+            {course.category}
+          </p>
+          <p className="mt-1 font-mono text-xs tracking-[0.06em] text-muted uppercase">
+            {course.level} · {lessons.length} lessons · {minutes} min
+          </p>
           <h1 className="mt-3 font-display text-[42px] leading-[1.05] font-normal tracking-[-0.025em]">{course.title}</h1>
           <p className="mt-4 leading-relaxed text-muted">{course.description}</p>
           {course.personal && (

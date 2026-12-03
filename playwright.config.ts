@@ -28,7 +28,8 @@ export default defineConfig({
   fullyParallel: true,
   workers: process.env.CI ? 2 : 4,
   reporter: [["list"]],
-  use: { trace: "retain-on-failure", launchOptions },
+  // Animations are switched off (reduced motion) so tests are fast and steady; e2e/visual.spec.ts tests the motion itself.
+  use: { trace: "retain-on-failure", launchOptions, reducedMotion: "reduce" },
   projects: [{ name: "app", use: { ...devices["Desktop Chrome"], baseURL: "http://127.0.0.1:4311" } }],
   webServer: [
     {

@@ -92,7 +92,7 @@ export function RequestTopic() {
     "rounded-md border border-line bg-surface px-2.5 py-1.5 text-ink outline-none focus-visible:border-accent";
 
   return (
-    <section className="mt-14 rounded-2xl border border-line bg-surface p-5 sm:p-7" aria-labelledby="request-title">
+    <section className="mt-9 rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6" aria-labelledby="request-title">
       <div className="flex items-baseline justify-between gap-4">
         <h2 id="request-title" className="font-display text-2xl font-medium tracking-[-0.015em]">
           What do you want to learn?

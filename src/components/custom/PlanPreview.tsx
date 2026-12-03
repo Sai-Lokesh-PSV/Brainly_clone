@@ -2,7 +2,9 @@
 
 import { forwardRef, useEffect, useState } from "react";
 import { MAX_CHANGE, MAX_REVISIONS, planLessonCount, planMinutes, type CoursePlan } from "@/lib/custom-core";
+import { categoryKey } from "@/lib/categories";
 import { Button } from "../ui/Button";
+import { CourseCover } from "../ui/CourseCover";
 import { Eyebrow } from "../ui/Eyebrow";
 
 /** "Your course plan": who it's for and what's in it. Approve it, or ask for a change in plain words. */
@@ -26,8 +28,9 @@ export const PlanPreview = forwardRef<HTMLHeadingElement, {
   const disabled = busy !== null;
 
   return (
-    <div>
-      <Eyebrow tone="accent">Your course plan</Eyebrow>
+    <div data-cat={categoryKey(outline.category)}>
+      <CourseCover category={outline.category} height={104} className="mb-6 rounded-2xl border border-line" />
+      <Eyebrow tone="cat">Your course plan</Eyebrow>
       <h2 ref={headingRef} tabIndex={-1} className="mt-2 font-display text-[34px] leading-[1.1] font-normal tracking-[-0.02em] outline-none sm:text-[40px]">
         {outline.title}
       </h2>

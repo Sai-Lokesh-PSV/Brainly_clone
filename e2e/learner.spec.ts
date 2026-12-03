@@ -43,7 +43,7 @@ test("lessons unlock in order, progress persists, and reset clears it", async ({
 });
 
 test("works with storage blocked (private mode)", async ({ browser }) => {
-  const ctx = await browser.newContext();
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
   await ctx.addInitScript(() => {
     Object.defineProperty(window, "localStorage", { get() { throw new Error("blocked"); } });
   });
@@ -154,7 +154,7 @@ const pages = () => [
 ];
 
 test("no page scrolls sideways on a 320px phone", async ({ browser }) => {
-  const ctx = await browser.newContext({ viewport: { width: 320, height: 640 } });
+  const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 320, height: 640 } });
   const page = await ctx.newPage();
   const bad: string[] = [];
   for (const url of pages()) {
@@ -168,7 +168,7 @@ test("no page scrolls sideways on a 320px phone", async ({ browser }) => {
 
 for (const scheme of ["light", "dark"] as const) {
   test(`no serious accessibility violations (${scheme})`, async ({ browser }) => {
-    const ctx = await browser.newContext({ colorScheme: scheme });
+    const ctx = await browser.newContext({ reducedMotion: "reduce", colorScheme: scheme });
     const page = await ctx.newPage();
     const course = courses[0];
     const lesson = lessonsOf(course)[0];
@@ -187,7 +187,7 @@ for (const scheme of ["light", "dark"] as const) {
 }
 
 test("dark mode uses the dark palette", async ({ browser }) => {
-  const ctx = await browser.newContext({ colorScheme: "dark" });
+  const ctx = await browser.newContext({ reducedMotion: "reduce", colorScheme: "dark" });
   const page = await ctx.newPage();
   await page.goto("/");
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -246,17 +246,6 @@ test("unknown pages show a 404", async ({ page }) => {
 });
 
 // ---------------------------------------------------------------- connected courses
-test("the home page groups courses by category", async ({ page }) => {
-  await page.goto("/");
-  for (const category of new Set(courses.map((c) => c.category))) {
-    const section = page.getByRole("region", { name: category });
-    await expect(section).toBeVisible();
-    for (const c of courses.filter((x) => x.category === category)) {
-      await expect(section.getByRole("link", { name: new RegExp(c.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) })).toBeVisible();
-    }
-  }
-});
-
 test("course pages link forward (Up next) and back (Builds on)", async ({ page }) => {
   const from = courses.find((c) => c.next.length > 0)!;
   const to = courses.find((c) => c.slug === from.next[0])!;

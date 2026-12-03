@@ -38,6 +38,33 @@
   }
 }
 
+/*
+ * Subject colours: one highlighter per subject, used for covers, tags, the lesson path and selected answers.
+ * --cat is the ink colour (text and strokes), --cat-soft its pale tint. Default = the ballpoint accent.
+ */
+:root {
+  --cat: var(--accent);
+  --cat-soft: var(--accent-soft);
+  --shadow: 0 10px 30px -12px rgb(21 23 26 / 0.22);
+}
+[data-cat="math"] { --cat: #2343c4; --cat-soft: #e8ecfb; }
+[data-cat="science"] { --cat: #1c7a4b; --cat-soft: #e3f2e9; }
+[data-cat="health"] { --cat: #be2f55; --cat-soft: #fbe8ee; }
+[data-cat="money"] { --cat: #8a6100; --cat-soft: #faf0d0; }
+[data-cat="computing"] { --cat: #6a3fc2; --cat-soft: #efe9fb; }
+[data-cat="everyday"] { --cat: #0a6e67; --cat-soft: #dff3f0; }
+[data-cat="arts"] { --cat: #a2421c; --cat-soft: #f9e7de; }
+@media (prefers-color-scheme: dark) {
+  :root { --shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6); }
+  [data-cat="math"] { --cat: #8ea4ff; --cat-soft: #1d2442; }
+  [data-cat="science"] { --cat: #5fd394; --cat-soft: #13281d; }
+  [data-cat="health"] { --cat: #ff8fab; --cat-soft: #351620; }
+  [data-cat="money"] { --cat: #e8c15a; --cat-soft: #2e2610; }
+  [data-cat="computing"] { --cat: #b69cff; --cat-soft: #251c3d; }
+  [data-cat="everyday"] { --cat: #4fd1c5; --cat-soft: #11292a; }
+  [data-cat="arts"] { --cat: #ff9a73; --cat-soft: #33190f; }
+}
+
 @theme inline {
   --color-ground: var(--ground);
   --color-surface: var(--surface);
@@ -52,6 +79,9 @@
   --color-good-soft: var(--good-soft);
   --color-bad: var(--bad);
   --color-bad-soft: var(--bad-soft);
+  --color-cat: var(--cat);
+  --color-cat-soft: var(--cat-soft);
+  --shadow-card: var(--shadow);
 
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
@@ -104,3 +134,37 @@ body {
 
 /* Ordering questions with code: keep each line's indentation on one line; the row scrolls. */
 .order-item .prose-lite code { white-space: pre; }
+
+/* ---------------------------------------------------------------- motion (all of it off for reduced-motion users) */
+@keyframes step-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(0.5); opacity: 0; } 60% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes flash-good { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 45%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-6px) rotate(var(--r, 0deg)); } }
+
+.anim-step { animation: step-in 0.3s ease-out both; }
+.anim-rise { animation: rise 0.5s ease-out both; }
+.anim-pop { animation: pop 0.4s ease-out both; }
+.anim-shake { animation: shake 0.45s ease-in-out; }
+.anim-flash { animation: flash-good 0.7s ease-out; }
+.anim-float { animation: float 6s ease-in-out infinite; }
+.anim-draw { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw 0.6s 0.15s ease-out forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .anim-draw { stroke-dashoffset: 0; }
+}
+
+/* A notebook dot grid in the current subject colour, for covers and panels. */
+.dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--cat) 28%, transparent) 1.2px, transparent 1.2px);
+  background-size: 14px 14px;
+}

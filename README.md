@@ -98,6 +98,23 @@ description, answers and plan are saved in the browser, so closing the app halfw
   calls; at most 5 courses can be waiting to build; `CUSTOM_MODEL` picks a faster model.
 - From the command line: `npm run gen -- --plan-file plan.json --slug my-course`.
 
+## Look and feel
+
+A "field notebook" look: ruled-paper ground, graphite ink, ballpoint-blue accent, highlighter-yellow reserved for
+progress. Each subject (Math, Science, Health, Money, Computing, Everyday skills, Arts & history) has its own
+highlighter colour and glyph (`src/app/globals.css`, `src/components/ui/CategoryGlyph.tsx`), used on course covers,
+tags, the lesson path and selected answers, in light and dark. The design lives on the Doop canvas "Learn Anything
+— UI redesign" (tokens, components and the reasoning behind each choice).
+
+- **Home:** a hero with a taste of a lesson, a "Pick up where you left off" strip for returning learners, and one
+  even catalog grid with subject filters.
+- **Course page:** a cover, a progress ring, and lessons laid out as a connected path with per-unit progress.
+- **Lessons:** one progress segment per step, explanations on a card, and gentle feedback animations.
+- **Motion** (`.anim-*` in `globals.css`) is switched off for anyone who prefers reduced motion. Tests run that way
+  and have separate tests for the motion itself.
+- **Hover rule:** never move the clickable element itself on hover (the pointer can end up outside it and make it
+  flicker); lift an inner element instead. A test guards this.
+
 ## Running it
 
 `npm run dev` for development, or `npm run build && npm start` for the production server.
@@ -186,6 +203,10 @@ generation is tested against a fake Claude CLI (`e2e/fixtures/fake-claude.mjs`) 
   checks in light and dark; every internal link; 404s; the topic-request API (bad input,
   reuse, duplicate jobs, injection), the request-to-course flow in the UI, and hints (bad input, caching,
   shared calls, a leaking reply replaced, Claude failing, instructions in the answer, the in-lesson button).
+- **Visual** (`e2e/visual.spec.ts`, `tests/progress-core.test.ts`): subject filters, even card rows, progress
+  labels and the "Pick up" strip (including stale or unknown saved progress), per-subject colours, the segmented
+  lesson progress, hover stability at card and button edges, the branded 404 in both themes, the header on a
+  320px phone, reduced-motion on and off, and accessibility checks with progress shown.
 - **Custom courses** (`tests/custom-core.test.ts`, `tests/limiter.test.ts`, generator tests, `e2e/server.custom.spec.ts`,
   `e2e/custom-flow.spec.ts`, plus one in the desktop app): validation of every learner input, fencing, plan
   capping, the fallback questions, `--plan-file`, the API (bad input, caching, concurrency, Claude failing,

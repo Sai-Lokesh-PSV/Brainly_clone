@@ -5,7 +5,7 @@ import { useCompleted } from "./ProgressBadge";
 import { resetCourse } from "@/lib/progress";
 import { Button, buttonClass } from "./ui/Button";
 import { Eyebrow } from "./ui/Eyebrow";
-import { ProgressBar } from "./ui/ProgressBar";
+import { ProgressRing } from "./ui/ProgressRing";
 import { CheckIcon, LockIcon } from "./ui/icons";
 
 type LessonInfo = { id: string; title: string; objective: string; estMinutes: number };
@@ -37,14 +37,16 @@ export function CourseProgressCard({ courseSlug, units }: { courseSlug: string; 
 
   return (
     <div className="mt-7 rounded-2xl border border-line bg-surface p-5">
-      <div className="flex items-baseline justify-between">
-        <p className="font-display text-2xl">
-          {count} <span className="text-base text-muted">of {total} done</span>
-        </p>
-        <Eyebrow>{Math.round(pct)}%</Eyebrow>
-      </div>
-      <div className="mt-3">
-        <ProgressBar value={pct} label="Course progress" />
+      <div className="flex items-center gap-4">
+        <ProgressRing value={pct} label="Course progress" size={68}>
+          <span className="text-[19px]">{Math.round(pct)}%</span>
+        </ProgressRing>
+        <div>
+          <p className="font-display text-2xl leading-tight">
+            {count} <span className="text-base text-muted">of {total} done</span>
+          </p>
+          <Eyebrow>{count === 0 ? "Not started" : count >= total ? "Complete" : "In progress"}</Eyebrow>
+        </div>
       </div>
       <div className="mt-[18px] flex flex-col gap-1.5">
         {next ? (
@@ -66,7 +68,7 @@ export function CourseProgressCard({ courseSlug, units }: { courseSlug: string; 
 
 const rowState: Record<LessonState, string> = {
   done: "border-line bg-surface hover:border-ink",
-  current: "border-accent bg-surface shadow-[0_0_0_3px_var(--accent-soft)] hover:border-accent",
+  current: "border-cat bg-surface shadow-[0_0_0_3px_var(--cat-soft)] hover:border-cat",
   open: "border-line bg-surface hover:border-ink",
   // Dashed and muted rather than faded: locked lessons stay readable (WCAG contrast).
   locked: "border-dashed border-line bg-transparent text-muted",
@@ -74,20 +76,15 @@ const rowState: Record<LessonState, string> = {
 
 const dotState: Record<LessonState, string> = {
   done: "border-good bg-good text-on-ink",
-  current: "border-accent bg-accent text-on-ink",
-  open: "border-line bg-ground text-muted",
+  current: "border-cat bg-cat text-on-ink",
+  open: "border-line bg-surface text-muted",
   locked: "border-line bg-ground text-muted",
 };
 
-function LessonRow({ href, number, lesson, state }: { href: string; number: number; lesson: LessonInfo; state: LessonState }) {
+/** One lesson on the path: a marker on the line at the left, and the lesson card beside it. */
+function LessonRow({ href, number, lesson, state, last }: { href: string; number: number; lesson: LessonInfo; state: LessonState; last: boolean }) {
   const body = (
     <>
-      <span
-        className={`flex h-[30px] w-[30px] flex-none items-center justify-center rounded-full border font-mono text-xs font-semibold ${dotState[state]}`}
-        aria-hidden
-      >
-        {state === "done" ? <CheckIcon /> : state === "locked" ? <LockIcon /> : number}
-      </span>
       <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
         <span className="font-semibold">
           {lesson.title}
@@ -106,49 +103,61 @@ function LessonRow({ href, number, lesson, state }: { href: string; number: numb
     </>
   );
   const cls = `flex items-center gap-4 rounded-[10px] border px-4 py-3.5 transition ${state === "locked" ? "" : "text-ink"} ${rowState[state]}`;
-  if (state === "locked") {
-    return (
-      <div className={cls}>
-        {body}
-      </div>
-    );
-  }
   return (
-    <Link
-      href={href}
-      className={`${cls} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
-    >
-      {body}
-    </Link>
+    <li className="relative pl-[50px]">
+      {/* The path: a marker per lesson, joined by a line that is green behind finished lessons. */}
+      {!last && <span aria-hidden className={`absolute top-[34px] -bottom-3 left-[14px] w-[2px] ${state === "done" ? "bg-good/50" : "bg-line"}`} />}
+      <span
+        aria-hidden
+        className={`absolute top-[14px] left-0 flex h-[30px] w-[30px] items-center justify-center rounded-full border-2 font-mono text-xs font-semibold ${dotState[state]}`}
+      >
+        {state === "done" ? <CheckIcon /> : state === "locked" ? <LockIcon /> : number}
+      </span>
+      {state === "locked" ? (
+        <div className={cls}>{body}</div>
+      ) : (
+        <Link href={href} className={`${cls} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}>
+          {body}
+        </Link>
+      )}
+    </li>
   );
 }
 
 /** Units → lessons as a path. A lesson unlocks when the previous one is complete. */
 export function CourseMap({ courseSlug, units }: { courseSlug: string; units: UnitInfo[] }) {
-  const { order, stateOf } = usePath(courseSlug, units);
+  const { done, order, stateOf } = usePath(courseSlug, units);
   return (
-    <div className="space-y-12">
-      {units.map((unit, ui) => (
-        <section key={unit.id} aria-labelledby={`u-${unit.id}`}>
-          <Eyebrow>Unit {String(ui + 1).padStart(2, "0")}</Eyebrow>
-          <h2 id={`u-${unit.id}`} className="mt-1.5 font-display text-2xl font-medium tracking-[-0.015em]">
-            {unit.title}
-          </h2>
-          <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">{unit.summary}</p>
-          <ol className="mt-[18px] flex flex-col gap-2.5">
-            {unit.lessons.map((l) => (
-              <li key={l.id}>
+    <div className="space-y-14">
+      {units.map((unit, ui) => {
+        const finished = unit.lessons.filter((l) => done.has(l.id)).length;
+        return (
+          <section key={unit.id} aria-labelledby={`u-${unit.id}`}>
+            <div className="flex items-center justify-between gap-4">
+              <Eyebrow>Unit {String(ui + 1).padStart(2, "0")}</Eyebrow>
+              <span className={`rounded-full px-2.5 py-1 font-mono text-[11px] ${finished === unit.lessons.length ? "bg-good-soft text-good" : "bg-cat-soft text-cat"}`}>
+                {finished} of {unit.lessons.length} done
+              </span>
+            </div>
+            <h2 id={`u-${unit.id}`} className="mt-1.5 font-display text-[28px] leading-tight font-medium tracking-[-0.015em]">
+              {unit.title}
+            </h2>
+            <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">{unit.summary}</p>
+            <ol className="mt-5 flex flex-col gap-3">
+              {unit.lessons.map((l, i) => (
                 <LessonRow
+                  key={l.id}
                   href={`/courses/${courseSlug}/${l.id}/`}
                   number={order.findIndex((o) => o.id === l.id) + 1}
                   lesson={l}
                   state={stateOf(l.id)}
+                  last={i === unit.lessons.length - 1}
                 />
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
+              ))}
+            </ol>
+          </section>
+        );
+      })}
     </div>
   );
 }

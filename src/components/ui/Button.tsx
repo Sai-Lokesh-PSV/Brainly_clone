@@ -8,7 +8,7 @@ const base =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-40";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "border-ink bg-ink text-on-ink hover:-translate-y-px",
+  primary: "border-ink bg-ink text-on-ink hover:opacity-85",
   secondary: "border-line bg-surface text-ink hover:border-ink",
   ghost: "border-transparent bg-transparent px-1! font-medium text-muted underline underline-offset-[3px] hover:text-ink",
 };

@@ -5,7 +5,7 @@ import { MAX_TEXT_ANSWER, type IntakeQuestion } from "@/lib/custom-core";
 import { choiceCls, keyCls } from "../player/steps";
 import { Button } from "../ui/Button";
 import { Eyebrow } from "../ui/Eyebrow";
-import { ProgressBar } from "../ui/ProgressBar";
+import { SegmentedProgress } from "../player/SegmentedProgress";
 import { CheckIcon } from "../ui/icons";
 import { hasAnswer, type Answer } from "./types";
 
@@ -89,7 +89,7 @@ export const QuestionStep = forwardRef<HTMLHeadingElement, {
     <div>
       <div className="flex items-center gap-4">
         <div className="flex-1">
-          <ProgressBar value={(index / total) * 100} label="Questions answered" />
+          <SegmentedProgress current={index} total={total} finished={false} label="Questions answered" />
         </div>
         <Eyebrow className="flex-none">
           Question {index + 1} of {total}
