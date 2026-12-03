@@ -29,7 +29,8 @@ test("subject filters show only that subject's courses, and All brings them back
       if (c.category === subject) await expect(link).toBeVisible();
       else await expect(link).toHaveCount(0);
     }
-    const count = courses.filter((c) => c.category === subject).length;
+    // Other tests may add courses to the shared folder while this one runs, so count what the page shows.
+    const count = await page.locator('section[aria-labelledby="courses-title"] > ul > li').count();
     await expect(page.getByText(new RegExp(`^${count} ${count === 1 ? "course" : "courses"} ·`))).toBeVisible();
   }
   await page.getByRole("button", { name: "All", exact: true }).click();
