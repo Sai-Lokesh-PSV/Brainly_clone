@@ -45,6 +45,14 @@ jobs:
         run: npx electron-builder --publish never
         shell: bash
 
+      - name: Set up Chromium's sandbox helper (Linux)
+        if: runner.os == 'Linux'
+        # Ubuntu 24.04 restricts unprivileged user namespaces, so Chromium uses its setuid helper,
+        # which must be root-owned with mode 4755 (installers do this; the unpacked test build doesn't).
+        run: |
+          sudo chown root:root release/linux-unpacked/chrome-sandbox
+          sudo chmod 4755 release/linux-unpacked/chrome-sandbox
+
       - name: Self-test the packaged app
         shell: bash
         run: |
