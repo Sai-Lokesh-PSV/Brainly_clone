@@ -17,6 +17,7 @@ if (!process.env.E2E_COURSES_DIR) {
   process.env.E2E_COURSES_DIR = dir;
 }
 const coursesDir = process.env.E2E_COURSES_DIR;
+process.env.E2E_FAKE_LOG ??= path.join(coursesDir, "..", `${path.basename(coursesDir)}-claude-calls.log`);
 
 const launchOptions = process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {};
 
@@ -38,7 +39,12 @@ export default defineConfig({
       command: "npx next start -H 127.0.0.1 -p 4311",
       url: "http://127.0.0.1:4311/api/health/",
       reuseExistingServer: false,
-      env: { COURSES_DIR: coursesDir, CLAUDE_CLI_PATH: path.resolve("e2e/fixtures/fake-claude.mjs"), ANTHROPIC_API_KEY: "" },
+      env: {
+        COURSES_DIR: coursesDir,
+        CLAUDE_CLI_PATH: path.resolve("e2e/fixtures/fake-claude.mjs"),
+        FAKE_CLAUDE_LOG: process.env.E2E_FAKE_LOG,
+        ANTHROPIC_API_KEY: "",
+      },
     },
   ],
 });

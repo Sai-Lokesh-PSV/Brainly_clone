@@ -54,3 +54,15 @@ export const StatusIcon = ({ tone, size = 18 }: { tone: "good" | "bad" | "reveal
     {tone === "reveal" && <path d="M12 7.5v5M12 16v.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />}
   </svg>
 );
+
+export const LightbulbIcon = ({ size = 15, className }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden className={className}>
+    <path d="M9 18h6M10 21h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    <path
+      d="M12 3a6 6 0 00-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0012 3z"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+  </svg>
+);

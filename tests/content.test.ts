@@ -14,6 +14,7 @@ import { describe, expect, it } from "vitest";
 import { Course, lintCourse, type Step } from "@/lib/schema";
 import { checkFill, checkNumeric, checkOrder, parseNumber } from "@/lib/grading";
 import { escapeCurrency } from "@/lib/markdown";
+import { fallbackHint, leaksAnswer } from "@/lib/hint-core";
 
 const DIR = path.join(process.cwd(), "content", "courses");
 const slugs = fs.readdirSync(DIR).filter((d) => fs.existsSync(path.join(DIR, d, "course.json")));
@@ -147,6 +148,13 @@ describe.each(courses)("course $slug", ({ slug, course }) => {
       }
     }
     expect(problems).toEqual([]);
+  });
+
+  it("never has its answers given away by the fallback hint", () => {
+    for (const { s, where } of all) {
+      if (s.kind === "explain") continue;
+      expect(leaksAnswer(fallbackHint(s), s), `${where}: fallback hint contains the answer`).toBe(false);
+    }
   });
 
   it("has every lesson end with a question and include several questions", () => {

@@ -80,6 +80,9 @@ test("a wrong answer freezes the question until Try again; Show answer reveals a
   await expect(main.getByRole("button", { name: "Check" })).toHaveCount(0);
   await expect(main.getByRole("radio").first()).toBeDisabled();
   await expect(main.getByRole("button", { name: "Continue" })).toHaveCount(0);
+  // No server on the static site, so no AI hint button.
+  await page.waitForLoadState("networkidle");
+  await expect(main.getByRole("button", { name: "Explain it differently" })).toHaveCount(0);
 
   await main.getByRole("button", { name: "Try again" }).click();
   await expect(main.getByRole("radio").first()).toBeEnabled();

@@ -26,6 +26,20 @@ Type any topic into **"What do you want to learn?"** on the home page. The serve
 in the background through your Claude CLI (a short course takes about 2 minutes), shows progress live,
 and the course appears in the catalog when it's ready. Requests run one at a time; others wait in line.
 
+## "Explain it differently" hints
+
+In server mode, a wrong answer offers **Explain it differently**: Claude (through your Claude CLI, or the API)
+writes a 2–4 sentence hint aimed at the learner's actual answer, in about 5 seconds.
+
+- The question and its answer are read from the course files on the server, never taken from the request.
+- The learner's answer goes to Claude fenced as data, with instructions to ignore anything inside it.
+- Every hint is checked for the correct answer (`src/lib/hint-core.ts`); one that gives it away is replaced
+  by a safe generic hint, as is any failure to reach Claude.
+- Identical requests are cached and share one call; `HINT_RATE_LIMIT` (default 30 per 10 minutes) caps usage.
+  `HINT_MODEL` picks the model (CLI alias such as `sonnet` for faster hints, or an API model id).
+
+The static site has no server, so the button doesn't appear there.
+
 ## Two ways to run it
 
 | Mode | Commands | What you get |
@@ -87,7 +101,8 @@ fixes flagged questions and spot-checks quality. It can also write a course's JS
 - `src/lib/grading.ts`: answer checking (pure functions, unit-tested)
 - `src/components/player/`: lesson player and step components
 - `scripts/generate.ts`: the Claude-powered course generator
-- `scripts/lib/providers.ts`: Claude CLI and Claude API providers
+- `src/lib/providers.ts`: Claude CLI and Claude API providers (shared by the generator and the hint API)
+- `src/lib/hint-core.ts`, `src/lib/hints.ts`, `src/app/api/hint/`: "Explain it differently" hints
 - `src/lib/jobs.ts` and `src/app/api/`: background generation jobs for in-app requests
 - `content/courses/`: course JSON files
 
@@ -106,7 +121,10 @@ generation is tested against a fake Claude CLI (`e2e/fixtures/fake-claude.mjs`) 
 - **Browser** (`e2e/`): plays every lesson of every course to the end; wrong answers, retry and reveal; the
   keyboard; progress, unlocking and reset; storage blocked; no sideways scrolling at 320px; axe accessibility
   checks in light and dark; every internal link; 404s; and, in server mode, the topic-request API (bad input,
-  reuse, duplicate jobs, injection) and the request-to-course flow in the UI.
+  reuse, duplicate jobs, injection), the request-to-course flow in the UI, and hints (bad input, caching,
+  shared calls, a leaking reply replaced, Claude failing, instructions in the answer, the in-lesson button).
+- **Hints** (`tests/hint-core.test.ts`): the leak check (whole words, numbers that stand alone, symbols like ":"),
+  the fenced prompt, and fallbacks that never contain an answer, checked against every real question too.
 
 Locally, `PW_CHROMIUM=/path/to/chromium npm run test:e2e` uses a Chromium you already have.
 

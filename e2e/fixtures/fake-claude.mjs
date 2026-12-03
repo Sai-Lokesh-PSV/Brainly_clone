@@ -54,6 +54,16 @@ if (props.includes("units")) {
       { kind: "order", prompt: "Order from smallest to largest.", items: ["1", "2", "3"], explanation: "Count up." },
     ],
   };
+} else if (props.includes("hint")) {
+  // Hints: echo the learner's answer so tests can see it arrived; "please leak" returns the answer,
+  // "please fail" makes the CLI fail, so the server's safeguards can be tested.
+  const answer = prompt.match(/<learner_answer>\n([\s\S]*?)\n<\/learner_answer>/)?.[1] ?? "";
+  const correct = prompt.match(/Correct answer \(for you only, do not reveal\): (.*)/)?.[1] ?? "";
+  if (answer.includes("please fail")) {
+    console.error("Error: overloaded");
+    process.exit(1);
+  }
+  output = { hint: answer.includes("please leak") ? `The answer is ${correct}.` : `You answered "${answer}". Try picturing it with something you can count.` };
 } else if (props.includes("verdicts")) {
   const refs = [...prompt.matchAll(/### ref: (\S+)/g)].map((m) => m[1]);
   output = { verdicts: refs.map((ref, i) => ({ ref, agrees: i !== 0, reason: i === 0 ? "Fake flag for testing." : "" })) };

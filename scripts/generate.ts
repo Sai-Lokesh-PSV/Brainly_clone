@@ -19,7 +19,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
-import { ProviderError, pickProvider } from "./lib/providers";
+import { ProviderError, pickProvider } from "../src/lib/providers";
 import { Course, LessonSteps, SyllabusOutline, lintCourse, type Lesson, type Step } from "../src/lib/schema";
 
 const CONCURRENCY = 4;

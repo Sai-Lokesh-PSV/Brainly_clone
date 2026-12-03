@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { fetchServerFeatures } from "@/lib/serverFeatures";
 import { Button, buttonClass } from "./ui/Button";
 import { Chip } from "./ui/Chip";
 import { Eyebrow } from "./ui/Eyebrow";
@@ -69,15 +70,12 @@ export function RequestTopic() {
 
   // Only show the box when the server can generate (hidden on the static build).
   useEffect(() => {
-    fetch("/api/health/")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((h) => {
-        if (h?.generation) {
-          setAvailable(true);
-          setJobId(readJobId());
-        }
-      })
-      .catch(() => {});
+    fetchServerFeatures().then((f) => {
+      if (f.generation) {
+        setAvailable(true);
+        setJobId(readJobId());
+      }
+    });
   }, []);
 
   // Poll the job while it runs.

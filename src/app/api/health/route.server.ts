@@ -11,6 +11,7 @@ export function GET() {
   const hasKey = Boolean(process.env.ANTHROPIC_API_KEY);
   return NextResponse.json({
     generation: hasCli || hasKey,
+    hints: hasCli || hasKey,
     provider: hasCli ? "cli" : hasKey ? "api" : null,
   });
 }

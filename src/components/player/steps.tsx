@@ -13,8 +13,8 @@ type QuestionProps<S> = {
   step: S;
   stepKey: string;
   status: Status;
-  /** Called on "Check". `feedback` is optional per-answer feedback text. */
-  onCheck: (correct: boolean, feedback?: string) => void;
+  /** Called on "Check": whether it was right, optional per-answer feedback, and the answer as text (for hints). */
+  onCheck: (correct: boolean, feedback: string | undefined, answer: string) => void;
 };
 
 const inputCls =
@@ -90,7 +90,7 @@ export function McqStepView({ step, status, onCheck }: QuestionProps<Extract<Ste
       {!answered && (
         <CheckButton
           disabled={selected === null}
-          onClick={() => selected !== null && onCheck(checkMcq(selected, step.correctIndex), step.feedback[selected])}
+          onClick={() => selected !== null && onCheck(checkMcq(selected, step.correctIndex), step.feedback[selected], step.choices[selected])}
         />
       )}
     </form>
@@ -117,7 +117,7 @@ export function NumericStepView({ step, status, onCheck }: QuestionProps<Extract
         />
         {step.unit && <span className="font-mono text-sm text-muted">{step.unit}</span>}
       </div>
-      {!answered && <CheckButton disabled={!value.trim()} onClick={() => onCheck(checkNumeric(value, step.answer, step.tolerance))} />}
+      {!answered && <CheckButton disabled={!value.trim()} onClick={() => onCheck(checkNumeric(value, step.answer, step.tolerance), undefined, value)} />}
     </form>
   );
 }
@@ -138,7 +138,7 @@ export function FillStepView({ step, status, onCheck }: QuestionProps<Extract<St
         onChange={(e) => setValue(e.target.value)}
         placeholder="Type your answer"
       />
-      {!answered && <CheckButton disabled={!value.trim()} onClick={() => onCheck(checkFill(value, step.acceptedAnswers))} />}
+      {!answered && <CheckButton disabled={!value.trim()} onClick={() => onCheck(checkFill(value, step.acceptedAnswers), undefined, value)} />}
     </form>
   );
 }
@@ -196,7 +196,7 @@ export function OrderStepView({ step, stepKey, status, onCheck }: QuestionProps<
           </li>
         ))}
       </ol>
-      {!answered && <CheckButton disabled={false} onClick={() => onCheck(checkOrder(order))} />}
+      {!answered && <CheckButton disabled={false} onClick={() => onCheck(checkOrder(order), undefined, order.map((i) => step.items[i]).join(" → "))} />}
     </form>
   );
 }

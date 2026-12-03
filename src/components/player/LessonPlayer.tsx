@@ -9,6 +9,7 @@ import { Button, buttonClass } from "../ui/Button";
 import { Eyebrow } from "../ui/Eyebrow";
 import { ProgressBar } from "../ui/ProgressBar";
 import { CheckIcon, CloseIcon, StatusIcon } from "../ui/icons";
+import { HintButton, HintResult, useHint } from "./HintBox";
 import { FillStepView, McqStepView, NumericStepView, OrderStepView, type Status } from "./steps";
 
 type Props = {
@@ -26,6 +27,7 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
   const [index, setIndex] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
   const [feedback, setFeedback] = useState<string | undefined>();
+  const [lastAnswer, setLastAnswer] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [firstTryCorrect, setFirstTryCorrect] = useState(0);
   const [wrongThisStep, setWrongThisStep] = useState(false);
@@ -42,8 +44,9 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
   const isQuestion = step.kind !== "explain";
   const canContinue = !isQuestion || status === "correct" || status === "revealed";
 
-  const onCheck = (correct: boolean, fb?: string) => {
+  const onCheck = (correct: boolean, fb: string | undefined, answer: string) => {
     setFeedback(fb);
+    setLastAnswer(answer);
     if (correct) {
       setStatus("correct");
       if (!wrongThisStep) setFirstTryCorrect((n) => n + 1);
@@ -172,14 +175,15 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
                   {status !== "wrong" && <Markdown>{step.explanation}</Markdown>}
                 </div>
                 {status === "wrong" && (
-                  <div className="mt-3 flex gap-2.5">
-                    <Button size="sm" onClick={retry}>
-                      Try again
-                    </Button>
-                    <Button size="sm" variant="secondary" onClick={() => setStatus("revealed")}>
-                      Show answer
-                    </Button>
-                  </div>
+                  <WrongActions
+                    key={stepKey}
+                    courseSlug={courseSlug}
+                    lessonId={lesson.id}
+                    stepIndex={index}
+                    answer={lastAnswer}
+                    onRetry={retry}
+                    onReveal={() => setStatus("revealed")}
+                  />
                 )}
               </div>
             )}
@@ -195,5 +199,31 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
         </main>
       )}
     </div>
+  );
+}
+
+/** Actions after a wrong answer: retry, reveal, and (server mode) a tailored hint. */
+function WrongActions(props: {
+  courseSlug: string;
+  lessonId: string;
+  stepIndex: number;
+  answer: string;
+  onRetry: () => void;
+  onReveal: () => void;
+}) {
+  const hint = useHint(props);
+  return (
+    <>
+      <div className="mt-3 flex flex-wrap gap-2.5">
+        <Button size="sm" onClick={props.onRetry}>
+          Try again
+        </Button>
+        <Button size="sm" variant="secondary" onClick={props.onReveal}>
+          Show answer
+        </Button>
+        {hint.available && <HintButton state={hint.state} onClick={hint.ask} />}
+      </div>
+      <HintResult state={hint.state} />
+    </>
   );
 }

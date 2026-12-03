@@ -23,8 +23,19 @@ export type ProviderName = "cli" | "api";
 export interface Provider {
   name: ProviderName;
   model: string;
-  generate<T extends z.ZodType>(req: { schema: T; system: string; prompt: string; maxTokens?: number }): Promise<z.infer<T>>;
+  generate<T extends z.ZodType>(req: GenerateRequest<T>): Promise<z.infer<T>>;
 }
+
+export type GenerateRequest<T extends z.ZodType> = {
+  schema: T;
+  system: string;
+  prompt: string;
+  maxTokens?: number;
+  /** Per-call limit (CLI provider). Defaults to 10 minutes, for course generation. */
+  timeoutMs?: number;
+  /** How many times the CLI provider tries before giving up. Default 2. */
+  attempts?: number;
+};
 
 export class ProviderError extends Error {}
 
@@ -51,7 +62,7 @@ type CliResult = {
   total_cost_usd?: number;
 };
 
-function runClaude(bin: string, args: string[], stdin: string): Promise<{ stdout: string; stderr: string; code: number | null }> {
+function runClaude(bin: string, args: string[], stdin: string, timeoutMs = CLI_TIMEOUT_MS): Promise<{ stdout: string; stderr: string; code: number | null }> {
   // Empty working directory per call, so no project files or CLAUDE.md are visible to the CLI.
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "learn-anything-claude-"));
   return new Promise((resolve, reject) => {
@@ -60,8 +71,8 @@ function runClaude(bin: string, args: string[], stdin: string): Promise<{ stdout
     let stderr = "";
     const timer = setTimeout(() => {
       child.kill("SIGTERM");
-      reject(new ProviderError(`Claude CLI timed out after ${CLI_TIMEOUT_MS / 60000} minutes`));
-    }, CLI_TIMEOUT_MS);
+      reject(new ProviderError(`Claude CLI timed out after ${Math.round(timeoutMs / 1000)} seconds`));
+    }, timeoutMs);
     child.stdout.on("data", (d) => (stdout += d));
     child.stderr.on("data", (d) => (stderr += d));
     child.on("error", (err) => {
@@ -85,7 +96,7 @@ export function cliProvider(model = "opus"): Provider {
   return {
     name: "cli",
     model,
-    async generate({ schema, system, prompt }) {
+    async generate({ schema, system, prompt, timeoutMs, attempts = 2 }) {
       // The CLI's validator wants a plain draft-07 schema without a $schema tag.
       const { $schema: _ignored, ...jsonSchema } = z.toJSONSchema(schema, { target: "draft-7" }) as Record<string, unknown>;
       const args = [
@@ -101,8 +112,8 @@ export function cliProvider(model = "opus"): Provider {
       ];
 
       let lastError = "";
-      for (let attempt = 1; attempt <= 2; attempt++) {
-        const { stdout, stderr, code } = await runClaude(cli.path, args, prompt);
+      for (let attempt = 1; attempt <= attempts; attempt++) {
+        const { stdout, stderr, code } = await runClaude(cli.path, args, prompt, timeoutMs);
         let out: CliResult;
         try {
           out = JSON.parse(stdout.trim().split("\n").pop() ?? "");
