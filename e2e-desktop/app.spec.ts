@@ -26,7 +26,8 @@ test.beforeAll(async () => {
     executablePath: appPath(),
     args: [`--user-data-dir=${dataDir}`],
     // Generation and hints through the fake CLI: free and deterministic.
-    env: { ...process.env, CLAUDE_CLI_PATH: path.resolve("e2e/fixtures/fake-claude.mjs"), ANTHROPIC_API_KEY: "" },
+    // LEARN_NO_EXTERNAL: record external links instead of opening a real browser.
+    env: { ...process.env, CLAUDE_CLI_PATH: path.resolve("e2e/fixtures/fake-claude.mjs"), ANTHROPIC_API_KEY: "", LEARN_NO_EXTERNAL: "1" },
   });
   win = await app.firstWindow();
   // The loading screen comes first, then the app on its local server.
@@ -69,14 +70,19 @@ test("generates a course through the bundled generator", async () => {
   expect(fs.existsSync(path.join(dataDir, "courses", slug, "course.json"))).toBe(true);
 });
 
-test("keeps the window inside the app", async () => {
+test("keeps the window inside the app and hands web links to the browser", async () => {
   const home = new URL("/", win.url()).toString();
   await win.goto(home);
   await expect(win.getByRole("heading", { name: "Courses" })).toBeVisible();
+  // Link clicks and scripted navigation both go through the app's navigation guard.
   await win.evaluate(() => {
-    window.location.href = "https://example.com/";
+    const a = document.createElement("a");
+    a.href = "https://example.com/";
+    document.body.append(a);
+    a.click();
   });
-  await win.waitForTimeout(1000);
-  expect(win.url()).toBe(home);
-  await expect(win.getByRole("heading", { name: "Courses" })).toBeVisible();
+  await expect
+    .poll(() => app.evaluate(() => (globalThis as unknown as { learnOpenedExternally: string[] }).learnOpenedExternally))
+    .toContain("https://example.com/");
+  expect(new URL(await win.evaluate(() => location.href)).host).toBe(new URL(home).host);
 });

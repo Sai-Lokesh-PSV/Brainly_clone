@@ -121,6 +121,16 @@ function stopServer() {
 
 // ------------------------------------------------------------------ window
 
+/** Opens a web link in the user's browser. LEARN_NO_EXTERNAL=1 (tests) only records it. */
+const openedExternally = [];
+function openExternal(target) {
+  if (!/^https?:\/\//.test(target)) return;
+  openedExternally.push(target);
+  if (process.env.LEARN_NO_EXTERNAL === "1") return;
+  shell.openExternal(target).catch((err) => console.error("couldn't open link:", err));
+}
+global.learnOpenedExternally = openedExternally;
+
 async function start() {
   mainWindow = new BrowserWindow({
     width: 1240,
@@ -142,13 +152,13 @@ async function start() {
   // Stay inside the app; anything else opens in the user's browser.
   const isApp = (target) => target.startsWith(`${serverUrl}/`) || target === serverUrl;
   mainWindow.webContents.setWindowOpenHandler(({ url: target }) => {
-    if (/^https?:\/\//.test(target)) shell.openExternal(target);
+    openExternal(target);
     return { action: "deny" };
   });
   mainWindow.webContents.on("will-navigate", (event, target) => {
     if (!isApp(target)) {
       event.preventDefault();
-      if (/^https?:\/\//.test(target)) shell.openExternal(target);
+      openExternal(target);
     }
   });
   await mainWindow.loadURL(`${serverUrl}/`);
