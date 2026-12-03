@@ -1,6 +1,6 @@
 # Plan: custom courses ("Make a course for me")
 
-Status: proposed · 2026-12-03
+Status: implemented · 2026-12-03 (see "As built" at the end)
 
 ## Goal
 
@@ -115,3 +115,18 @@ Questions ≈ $0.02 and ~5 s · plan ≈ $0.05–0.10 and ~10 s per round · gen
 
 Accounts and syncing across devices; editing a course after it's built (beyond `--extend`); adapting a
 course while it's being taken (e.g. from wrong answers): a natural next step once this exists.
+
+## As built (differences from the plan above)
+
+- One `--plan-file` (request + brief + outline) instead of separate `--outline-file` / `--brief-file`.
+- A dedicated `POST /api/custom/build` route instead of extending `/api/generate`; progress still comes from
+  `/api/jobs/<id>`, now through a shared `JobProgress` component that the quick-request box uses too.
+- The server is stateless, so the browser sends the questions back with the answers; they are re-validated
+  (`normalizeQuestions`, `validateAnswers`) before use. The learner can only affect their own course by
+  tampering, and everything they write is fenced anyway. The plan is likewise re-validated and re-capped when built.
+- Planning calls have their own limit (`CUSTOM_RATE_LIMIT`, 20 per 10 minutes, separate from hints), and at most
+  5 builds can be queued.
+- A custom course's slug comes from its plan title and is made unique (`-2`, `-3`) rather than reusing a course.
+- The learner's language is taken from how they wrote (`outline.language`), so a plan can be written in it.
+- Verified against the real Claude CLI: questions in ~9 s, plan in ~11 s, a 6-lesson course built in ~3 min for $0.74;
+  the answer check caught one genuinely ambiguous question.

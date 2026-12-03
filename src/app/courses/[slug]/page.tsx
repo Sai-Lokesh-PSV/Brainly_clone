@@ -41,6 +41,15 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           </div>
           <h1 className="mt-3 font-display text-[42px] leading-[1.05] font-normal tracking-[-0.025em]">{course.title}</h1>
           <p className="mt-4 leading-relaxed text-muted">{course.description}</p>
+          {course.personal && (
+            <aside aria-label="Made for you" className="mt-5 rounded-[10px] border border-line bg-surface px-4 py-3.5">
+              <Eyebrow tone="accent">Made for you</Eyebrow>
+              <p className="mt-1.5 text-sm leading-relaxed">{course.personal.brief.summary}</p>
+              <p className="mt-2 text-xs text-muted">
+                You asked: <q>{course.personal.request}</q>
+              </p>
+            </aside>
+          )}
           {course.prerequisites.length > 0 && (
             <p className="mt-3 text-sm text-muted">
               <span className="font-medium text-ink">Before you start:</span> {course.prerequisites.join(", ")}

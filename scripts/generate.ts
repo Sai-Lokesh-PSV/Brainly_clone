@@ -3,6 +3,11 @@
  *
  *   npm run gen -- "Probability basics" [--level beginner] [--units 4] [--lessons 3] [--lang en] [--slug name]
  *   npm run gen -- --extend <slug> [--add-units 2] [--lessons 3]
+ *   npm run gen -- --plan-file <file> [--slug name]
+ *
+ * --plan-file builds a custom course from an approved plan (the learner's brief and outline, written by the
+ * app): the syllabus pass is skipped, so the course has exactly the units and lessons the learner approved,
+ * and every lesson is written for that learner.
  *
  * --extend keeps every existing lesson (so learners' progress is kept) and adds new units that
  * continue the course; only the new lessons are written and answer-checked.
@@ -24,7 +29,8 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
 import { ProviderError, pickProvider } from "../src/lib/providers";
-import { CATEGORIES, Course, ExtensionOutline, LessonSteps, SyllabusOutline, lintCourse, type Lesson, type Step } from "../src/lib/schema";
+import { briefForLessons, CustomError, parsePlanFile, type PlanFile } from "../src/lib/custom-core";
+import { CATEGORIES, Course, ExtensionOutline, LessonSteps, SyllabusOutline, lintCourse, type LearnerBrief, type Lesson, type Step } from "../src/lib/schema";
 
 const CONCURRENCY = 4;
 
@@ -39,17 +45,28 @@ const { values, positionals } = parseArgs({
     provider: { type: "string", default: "auto" },
     model: { type: "string" },
     extend: { type: "string" },
+    "plan-file": { type: "string" },
     "add-units": { type: "string", default: "2" },
   },
 });
 
 const coursesDir = process.env.COURSES_DIR || path.join(process.cwd(), "content", "courses");
 const topic = positionals.join(" ").trim();
-if (!topic && !values.extend) {
+if (!topic && !values.extend && !values["plan-file"]) {
   console.error('Usage: npm run gen -- "<topic>" [--level beginner|intermediate|advanced] [--units 4] [--lessons 3] [--lang en]');
   console.error("       npm run gen -- --extend <slug> [--add-units 2] [--lessons 3]");
+  console.error("       npm run gen -- --plan-file <file> [--slug name]");
   process.exit(1);
 }
+const planFile: PlanFile | undefined = (() => {
+  if (!values["plan-file"]) return undefined;
+  try {
+    return parsePlanFile(JSON.parse(fs.readFileSync(values["plan-file"], "utf8")));
+  } catch (err) {
+    console.error(`✗ ${err instanceof CustomError ? err.message : `Can't read the plan file: ${err instanceof Error ? err.message : err}`}`);
+    process.exit(1);
+  }
+})();
 const existing = values.extend ? readCourse(values.extend) : undefined;
 if (values.extend && !existing) {
   console.error(`✗ No course "${values.extend}" in ${path.relative(process.cwd(), coursesDir) || coursesDir}.`);
@@ -69,6 +86,7 @@ function catalog(except: string): { slug: string; title: string }[] {
     .filter((d) => d !== except)
     .map((d) => readCourse(d))
     .filter((c): c is Course => Boolean(c))
+    .filter((c) => !c.personal)
     .map((c) => ({ slug: c.slug, title: c.title }));
 }
 
@@ -117,7 +135,7 @@ function outlineText(units: { title: string; lessons: { id: string; title: strin
 }
 
 /** Pass 2: write the steps for each lesson outline. */
-async function writeLessons(meta: { title: string; level: string; language: string }, syllabusText: string, flat: { unit: string; lesson: Omit<Lesson, "steps"> }[]) {
+async function writeLessons(meta: { title: string; level: string; language: string }, syllabusText: string, flat: { unit: string; lesson: Omit<Lesson, "steps"> }[], brief?: LearnerBrief) {
   console.log(`\n2/3  Writing ${flat.length} lessons…`);
   let done = 0;
   return pool(flat, CONCURRENCY, async ({ unit, lesson }) => {
@@ -126,7 +144,7 @@ async function writeLessons(meta: { title: string; level: string; language: stri
       `Course: "${meta.title}" (${meta.level}, language: ${meta.language}).
 Full syllabus, for context (only build on earlier lessons):
 ${syllabusText}
-
+${brief ? `\n${briefForLessons(brief)}\n` : ""}
 Write the steps for lesson [${lesson.id}] "${lesson.title}" in unit "${unit}".
 Objective: ${lesson.objective}
 
@@ -142,6 +160,25 @@ Requirements:
     console.log(`     ✓ ${lesson.title} (${steps.length} steps) [${++done}/${flat.length}]`);
     return { ...lesson, steps } as Lesson;
   });
+}
+
+/** Builds the course the learner approved: no syllabus pass, every lesson written for them. */
+async function createFromPlan(plan: PlanFile): Promise<{ course: Course; toVerify: Lesson[] }> {
+  const slug = values.slug ?? slugify(plan.outline.title);
+  const outline = { ...plan.outline, slug, next: plan.outline.next.filter((n) => catalog(slug).some((c) => c.slug === n)).slice(0, 2) };
+  console.log(`\n📚 Building "${outline.title}" from your plan → ${path.relative(process.cwd(), path.join(coursesDir, slug))}`);
+  console.log(`   via ${provider.name === "cli" ? "Claude Code CLI" : "Claude API"}, model ${provider.model}\n`);
+  console.log("1/3  Using your approved plan…");
+  outline.units.forEach((u, i) => console.log(`     Unit ${i + 1}: ${u.title} (${u.lessons.map((l) => l.title).join(" · ")})`));
+
+  const flat = outline.units.flatMap((u) => u.lessons.map((l) => ({ unit: u.title, lesson: l })));
+  const lessons = await writeLessons(outline, outlineText(outline.units), flat, plan.brief);
+  const course = Course.parse({
+    ...outline,
+    personal: { request: plan.request, brief: plan.brief },
+    units: outline.units.map((u) => ({ ...u, lessons: u.lessons.map((l) => lessons.find((x) => x.id === l.id)!) })),
+  });
+  return { course, toVerify: lessons };
 }
 
 async function createCourse(): Promise<{ course: Course; toVerify: Lesson[] }> {
@@ -215,7 +252,7 @@ Unit and lesson ids are kebab-case and must not reuse any id above. estMinutes i
 }
 
 async function main() {
-  const { course, toVerify } = existing ? await extendCourse(existing) : await createCourse();
+  const { course, toVerify } = planFile ? await createFromPlan(planFile) : existing ? await extendCourse(existing) : await createCourse();
   const slug = course.slug;
 
   // Pass 3 — answer check (new lessons only)

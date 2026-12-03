@@ -38,13 +38,13 @@ export function Prompt({ children }: { children: string }) {
 }
 
 type ChoiceState = "idle" | "selected" | "correct" | "wrong";
-const choiceCls: Record<ChoiceState, string> = {
+export const choiceCls: Record<ChoiceState, string> = {
   idle: "border-line bg-surface hover:border-muted",
   selected: "border-accent bg-accent-soft",
   correct: "border-good bg-good-soft",
   wrong: "border-bad bg-bad-soft",
 };
-const keyCls: Record<ChoiceState, string> = {
+export const keyCls: Record<ChoiceState, string> = {
   idle: "border-line text-muted",
   selected: "border-accent bg-accent text-on-ink",
   correct: "border-good bg-good text-on-ink",

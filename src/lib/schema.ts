@@ -66,6 +66,18 @@ export const Level = z.enum(["beginner", "intermediate", "advanced"]);
 export const CATEGORIES = ["Math", "Science", "Health", "Money", "Computing", "Everyday skills", "Arts & history"] as const;
 export const Category = z.enum(CATEGORIES);
 
+/** What Claude distils from a learner's answers. Shown to them as "Who it's for", and given to every lesson. */
+export const LearnerBrief = z.object({
+  summary: z.string().describe("One or two sentences in the second person: who the learner is and what they want ('You…')."),
+  goals: z.array(z.string()).describe("What they want to be able to do (1-4 short phrases)."),
+  knows: z.array(z.string()).describe("What they already know (0-4 short phrases)."),
+  skip: z.array(z.string()).describe("Topics to skip or only touch briefly because they already know them (0-4)."),
+  examplesFrom: z.string().describe("The settings examples should come from, e.g. 'office work with spreadsheets'."),
+  pace: z.string().describe("How much time they have and how fast to go, in a short phrase."),
+  style: z.string().describe("How they like to learn, in a short phrase, e.g. 'try first, explain after'."),
+  level: Level,
+});
+
 export const Course = z.object({
   slug: z.string(),
   title: z.string(),
@@ -75,12 +87,14 @@ export const Course = z.object({
   prerequisites: z.array(z.string()),
   category: Category,
   next: z.array(z.string()).describe("Slugs of existing courses a learner should take after this one (0-2)."),
+  /** Present on courses made for one learner ("Made for you"); shipped and quick-request courses don't have it. */
+  personal: z.object({ request: z.string(), brief: LearnerBrief }).optional(),
   units: z.array(Unit),
 });
 
 /** Outline produced in the first generation pass (lessons without steps). */
 export const LessonOutline = Lesson.omit({ steps: true });
-export const SyllabusOutline = Course.omit({ units: true }).extend({
+export const SyllabusOutline = Course.omit({ units: true, personal: true }).extend({
   units: z.array(Unit.omit({ lessons: true }).extend({ lessons: z.array(LessonOutline) })),
 });
 
@@ -96,6 +110,7 @@ export type Lesson = z.infer<typeof Lesson>;
 export type Unit = z.infer<typeof Unit>;
 export type Course = z.infer<typeof Course>;
 export type SyllabusOutline = z.infer<typeof SyllabusOutline>;
+export type LearnerBrief = z.infer<typeof LearnerBrief>;
 export type Category = z.infer<typeof Category>;
 
 /** Semantic checks that the type schema can't express. Returns a list of problems. */

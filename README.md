@@ -70,6 +70,34 @@ writes a 2–4 sentence hint aimed at the learner's actual answer, in about 5 se
 - Identical requests are cached and share one call; `HINT_RATE_LIMIT` (default 30 per 10 minutes) caps usage.
   `HINT_MODEL` picks the model (CLI alias such as `sonnet` for faster hints, or an API model id).
 
+## Custom courses ("Make a course for me")
+
+Besides the quick "What do you want to learn?" box, **Make a course for me** (`/create`) builds a course around
+one learner:
+
+1. **Describe** what you want to learn and why, in your own words.
+2. **Questions:** Claude picks 4-6 questions for that topic and person (goal, what you already know, time,
+   which examples you relate to…). One per screen: tap an option (or press its letter), pick several, write
+   your own answer, skip, or go back.
+3. **Your course plan:** who it's for, what will be skipped, and every unit and lesson. Approve it, or ask for
+   up to 3 changes in plain words ("more practice, less theory").
+4. **Build:** the generator writes exactly the approved plan, with the learner's brief in every lesson prompt
+   (examples from their world, no re-teaching what they know, their pace and style).
+
+The course appears under **Your courses**, marked **Made for you**, with a note about who it was made for. The
+description, answers and plan are saved in the browser, so closing the app halfway doesn't lose them.
+
+- **Safe by construction:** everything the learner types reaches Claude fenced as data (a typed fence tag is
+  stripped), with length limits. Claude is told never to ask for personal details. The plan is re-validated and
+  capped (4 units x 4 lessons, URL-safe unique ids, minutes 3-8) again when it is built, so a tampered request
+  can't build more than was approved. Courses made for a learner are never suggested as "Up next" elsewhere.
+- **If Claude fails:** unusable questions fall back to a generic set; a failed call shows a clear message and
+  nothing typed is lost.
+- **Usage:** about $0.02 for the questions, $0.05-0.10 per plan round, then about $0.10 per lesson to build
+  (a real 6-lesson course cost $0.74). `CUSTOM_RATE_LIMIT` (default 20 calls per 10 minutes) caps the planning
+  calls; at most 5 courses can be waiting to build; `CUSTOM_MODEL` picks a faster model.
+- From the command line: `npm run gen -- --plan-file plan.json --slug my-course`.
+
 ## Running it
 
 `npm run dev` for development, or `npm run build && npm start` for the production server.
@@ -133,6 +161,8 @@ fixes flagged questions and spot-checks quality. It can also write a course's JS
 - `scripts/generate.ts`: the Claude-powered course generator
 - `src/lib/providers.ts`: Claude CLI and Claude API providers (shared by the generator and the hint API)
 - `src/lib/hint-core.ts`, `src/lib/hints.ts`, `src/app/api/hint/`: "Explain it differently" hints
+- `src/lib/custom-core.ts` (pure: shapes, validation, prompts), `src/lib/custom.ts` (server), `src/app/api/custom/`,
+  `src/components/custom/`, `src/app/create/`: custom courses
 - `desktop/`: the Electron app (`main.cjs`, course seeding in `courses.cjs`); `electron-builder.yml` packages it
 - `src/lib/jobs.ts` and `src/app/api/`: background generation jobs for in-app requests
 - `content/courses/`: course JSON files
@@ -156,6 +186,11 @@ generation is tested against a fake Claude CLI (`e2e/fixtures/fake-claude.mjs`) 
   checks in light and dark; every internal link; 404s; the topic-request API (bad input,
   reuse, duplicate jobs, injection), the request-to-course flow in the UI, and hints (bad input, caching,
   shared calls, a leaking reply replaced, Claude failing, instructions in the answer, the in-lesson button).
+- **Custom courses** (`tests/custom-core.test.ts`, `tests/limiter.test.ts`, generator tests, `e2e/server.custom.spec.ts`,
+  `e2e/custom-flow.spec.ts`, plus one in the desktop app): validation of every learner input, fencing, plan
+  capping, the fallback questions, `--plan-file`, the API (bad input, caching, concurrency, Claude failing,
+  tampered plans), and the whole journey in a browser including back/resume, blocked or corrupt storage,
+  accessibility, and a 320px phone.
 - **Hints** (`tests/hint-core.test.ts`): the leak check (whole words, numbers that stand alone, symbols like ":"),
   the fenced prompt, and fallbacks that never contain an answer, checked against every real question too.
 

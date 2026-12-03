@@ -10,6 +10,7 @@ export function GET() {
   return NextResponse.json({
     generation: Boolean(cli) || hasKey,
     hints: Boolean(cli) || hasKey,
+    custom: Boolean(cli) || hasKey,
     provider: cli ? "cli" : hasKey ? "api" : null,
     cli: cli?.label ?? null,
   });

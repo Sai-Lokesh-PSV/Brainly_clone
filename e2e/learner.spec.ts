@@ -53,7 +53,7 @@ test("works with storage blocked (private mode)", async ({ browser }) => {
   await page.goto(`/courses/${course.slug}/${lessonsOf(course)[0].id}/`);
   await playLesson(page, lessonsOf(course)[0]);
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Courses" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Courses", exact: true })).toBeVisible();
   expect(errors).toEqual([]);
   await ctx.close();
 });

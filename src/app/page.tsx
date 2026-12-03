@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { allLessons, byCategory, loadCourses } from "@/lib/content";
 import { CourseCard } from "@/components/CourseCard";
+import { CustomCta } from "@/components/CustomCta";
 import { RequestTopic } from "@/components/RequestTopic";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -30,6 +31,7 @@ export default async function Home() {
         </section>
 
         <RequestTopic />
+        <CustomCta />
 
         <section className="mt-[72px]" aria-labelledby="courses-title">
           <div className="flex items-baseline justify-between border-b border-line pb-3.5">
@@ -46,6 +48,35 @@ export default async function Home() {
             </p>
           ) : (
             <div className="mt-4 flex flex-col gap-12">
+              {courses.some((c) => c.personal) && (
+                <section aria-labelledby="cat-mine">
+                  <div className="flex items-baseline gap-3">
+                    <h3 id="cat-mine" className="font-display text-2xl tracking-[-0.015em]">
+                      Your courses
+                    </h3>
+                    <Eyebrow>Made for you</Eyebrow>
+                  </div>
+                  <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {courses.filter((c) => c.personal).map((c) => {
+                      const lessons = allLessons(c);
+                      return (
+                        <li key={c.slug}>
+                          <CourseCard
+                            slug={c.slug}
+                            title={c.title}
+                            description={c.description}
+                            level={c.level}
+                            units={c.units.length}
+                            lessons={lessons.length}
+                            minutes={lessons.reduce((m, l) => m + l.estMinutes, 0)}
+                            personal
+                          />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              )}
               {byCategory(courses).map((group) => (
                 <section key={group.category} aria-labelledby={`cat-${group.category}`}>
                   <div className="flex items-baseline gap-3">

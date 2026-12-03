@@ -37,11 +37,11 @@ export function courseLinks(course: Course, all: Course[] = loadCourses()) {
   const link = (c: Course): CourseLink => ({ slug: c.slug, title: c.title, category: c.category });
   return {
     upNext: course.next.map((s) => all.find((c) => c.slug === s)).filter((c): c is Course => Boolean(c)).map(link),
-    buildsOn: all.filter((c) => c.next.includes(course.slug) && c.slug !== course.slug).map(link),
+    buildsOn: all.filter((c) => !c.personal && c.next.includes(course.slug) && c.slug !== course.slug).map(link),
   };
 }
 
 /** Courses grouped by category, in the fixed category order. */
 export function byCategory(courses: Course[]): { category: Category; courses: Course[] }[] {
-  return CATEGORIES.map((category) => ({ category, courses: courses.filter((c) => c.category === category) })).filter((g) => g.courses.length);
+  return CATEGORIES.map((category) => ({ category, courses: courses.filter((c) => !c.personal && c.category === category) })).filter((g) => g.courses.length);
 }

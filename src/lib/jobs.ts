@@ -54,11 +54,32 @@ export function getJob(id: string): Job | undefined {
   return store.jobs.get(id);
 }
 
-/** Returns an existing queued/running job for the same slug instead of starting a duplicate. */
-export function enqueue(input: { topic: string; level: string; units: number; lessons: number }): Job {
-  const slug = slugify(input.topic);
-  for (const job of store.jobs.values()) {
-    if (job.slug === slug && (job.status === "queued" || job.status === "running")) return job;
+/** A slug no course or queued/running job is using: "python-for-reports", then "-2", "-3"… */
+export function uniqueSlug(base: string): string {
+  const root = slugify(base) || "course";
+  const busy = (slug: string) =>
+    courseExists(slug) || [...store.jobs.values()].some((j) => j.slug === slug && (j.status === "queued" || j.status === "running"));
+  let slug = root;
+  for (let n = 2; busy(slug); n++) slug = `${root.slice(0, 55)}-${n}`;
+  return slug;
+}
+
+/** How many jobs are waiting or running. */
+export function queueDepth(): number {
+  return [...store.jobs.values()].filter((j) => j.status === "queued" || j.status === "running").length;
+}
+
+/**
+ * Queues a course. A quick request (`topic`, `units`, `lessons`) returns the existing queued/running job
+ * for the same slug instead of starting a duplicate. A custom course (`planFile`) always gets its own
+ * `slug`; the plan file is deleted when the job ends.
+ */
+export function enqueue(input: { topic: string; level: string; units?: number; lessons?: number; slug?: string; planFile?: string }): Job {
+  const slug = input.slug ?? slugify(input.topic);
+  if (!input.planFile) {
+    for (const job of store.jobs.values()) {
+      if (job.slug === slug && (job.status === "queued" || job.status === "running")) return job;
+    }
   }
   const job: Job = {
     id: randomUUID(),
@@ -72,13 +93,13 @@ export function enqueue(input: { topic: string; level: string; units: number; le
   };
   store.jobs.set(job.id, job);
   store.queue.push(job.id);
-  argsFor.set(job.id, { units: input.units, lessons: input.lessons });
+  argsFor.set(job.id, { units: input.units ?? 2, lessons: input.lessons ?? 2, planFile: input.planFile });
   prune();
   void pump();
   return job;
 }
 
-const argsFor = new Map<string, { units: number; lessons: number }>();
+const argsFor = new Map<string, { units: number; lessons: number; planFile?: string }>();
 
 export function queuePosition(id: string): number {
   return store.queue.indexOf(id);
@@ -93,23 +114,20 @@ async function pump() {
   if (!job || !extra) return pump();
   store.running = true;
   try {
-    await run(job, extra.units, extra.lessons);
+    await run(job, extra.units, extra.lessons, extra.planFile);
   } finally {
+    if (extra.planFile) fs.rmSync(extra.planFile, { force: true });
     argsFor.delete(id);
     store.running = false;
     void pump();
   }
 }
 
-function run(job: Job, units: number, lessons: number): Promise<void> {
+function run(job: Job, units: number, lessons: number, planFile?: string): Promise<void> {
   job.status = "running";
-  const genArgs = [
-    job.topic,
-    "--level", job.level,
-    "--units", String(units),
-    "--lessons", String(lessons),
-    "--slug", job.slug,
-  ];
+  const genArgs = planFile
+    ? ["--plan-file", planFile, "--slug", job.slug]
+    : [job.topic, "--level", job.level, "--units", String(units), "--lessons", String(lessons), "--slug", job.slug];
   // In the desktop app, LEARN_GENERATOR points at the bundled generator, run by the app's own runtime
   // (ELECTRON_RUN_AS_NODE is inherited). In development, run the TypeScript source with tsx.
   const bundled = process.env.LEARN_GENERATOR;

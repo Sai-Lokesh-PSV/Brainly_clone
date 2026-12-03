@@ -17,6 +17,7 @@ if (!process.env.E2E_COURSES_DIR) {
 }
 const coursesDir = process.env.E2E_COURSES_DIR;
 process.env.E2E_FAKE_LOG ??= path.join(coursesDir, "..", `${path.basename(coursesDir)}-claude-calls.log`);
+process.env.E2E_PROMPT_LOG ??= path.join(coursesDir, "..", `${path.basename(coursesDir)}-claude-prompts.log`);
 
 const launchOptions = process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {};
 
@@ -38,6 +39,8 @@ export default defineConfig({
         COURSES_DIR: coursesDir,
         CLAUDE_CLI_PATH: path.resolve("e2e/fixtures/fake-claude.mjs"),
         FAKE_CLAUDE_LOG: process.env.E2E_FAKE_LOG,
+        FAKE_CLAUDE_PROMPT_LOG: process.env.E2E_PROMPT_LOG,
+        CUSTOM_RATE_LIMIT: "1000", // the limit itself is unit-tested (tests/limiter.test.ts)
         ANTHROPIC_API_KEY: "",
       },
     },

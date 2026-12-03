@@ -40,7 +40,7 @@ test.afterAll(async () => {
 });
 
 test("opens the catalog in a window", async () => {
-  await expect(win.getByRole("heading", { name: "Courses" })).toBeVisible();
+  await expect(win.getByRole("heading", { name: "Courses", exact: true })).toBeVisible();
   expect(await win.title()).toContain("Learn Anything");
   const courses = fs.readdirSync(path.join(dataDir, "courses")).filter((d) => !d.startsWith("."));
   expect(courses.length).toBeGreaterThanOrEqual(8);
@@ -70,10 +70,37 @@ test("generates a course through the bundled generator", async () => {
   expect(fs.existsSync(path.join(dataDir, "courses", slug, "course.json"))).toBe(true);
 });
 
+test("makes a custom course: questions, plan, change, build, and plays it", async () => {
+  await win.goto(new URL("/", win.url()).toString());
+  await win.getByRole("link", { name: "Make a course for me →" }).click();
+  await win.getByLabel("What do you want to learn, and why?").fill(`Python for my Excel reports at work ${Date.now()}`);
+  await win.getByRole("button", { name: "Continue →" }).click();
+  await expect(win.getByRole("heading", { name: "What will you use it for?" })).toBeVisible();
+  await win.getByRole("radio", { name: "Work" }).click();
+  await win.getByRole("button", { name: "Next →" }).click();
+  await win.getByRole("checkbox", { name: "The basics" }).click();
+  await win.getByRole("button", { name: "Next →" }).click();
+  await win.getByRole("button", { name: "Skip" }).click();
+  await win.getByRole("button", { name: "Skip" }).click();
+  await expect(win.getByRole("heading", { name: /^Custom:/ })).toBeVisible();
+  await win.getByRole("button", { name: "Change something" }).click();
+  await win.getByLabel("What would you like changed?").fill("more practice");
+  await win.getByRole("button", { name: "Update plan" }).click();
+  await expect(win.getByRole("heading", { name: /\(revised\)/ })).toBeVisible();
+  await win.getByRole("button", { name: "Build my course" }).click();
+  await expect(win.getByText(/Your course is ready/)).toBeVisible({ timeout: 60_000 });
+  await win.getByRole("link", { name: /Start learning/ }).click();
+  await expect(win.getByRole("complementary", { name: "Made for you" })).toBeVisible();
+  // Saved in the user's data folder, with the learner's brief.
+  const slug = new URL(win.url()).pathname.split("/").filter(Boolean).at(-1)!;
+  const saved = JSON.parse(fs.readFileSync(path.join(dataDir, "courses", slug, "course.json"), "utf8"));
+  expect(saved.personal.brief.summary).toBeTruthy();
+});
+
 test("keeps the window inside the app and hands web links to the browser", async () => {
   const home = new URL("/", win.url()).toString();
   await win.goto(home);
-  await expect(win.getByRole("heading", { name: "Courses" })).toBeVisible();
+  await expect(win.getByRole("heading", { name: "Courses", exact: true })).toBeVisible();
   // Link clicks and scripted navigation both go through the app's navigation guard.
   await win.evaluate(() => {
     const a = document.createElement("a");

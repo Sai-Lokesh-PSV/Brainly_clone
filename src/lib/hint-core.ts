@@ -5,6 +5,7 @@
 import { z } from "zod";
 import type { Step } from "./schema";
 import { normalizeText } from "./grading";
+import { fence } from "./fence";
 
 export type QuestionStep = Exclude<Step, { kind: "explain" }>;
 
@@ -95,9 +96,7 @@ ${step.prompt}${choices}${items}
 Correct answer (for you only, do not reveal): ${correctAnswerText(step)}
 Why it is correct: ${step.explanation}
 
-<learner_answer>
-${opts.learnerAnswer.slice(0, MAX_ANSWER_CHARS)}
-</learner_answer>
+${fence("learner_answer", opts.learnerAnswer, MAX_ANSWER_CHARS)}
 
 Write the hint.`;
 }
