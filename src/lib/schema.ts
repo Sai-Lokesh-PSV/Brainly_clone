@@ -62,6 +62,10 @@ export const Unit = z.object({
 
 export const Level = z.enum(["beginner", "intermediate", "advanced"]);
 
+/** Catalog sections. Keep short: the home page groups courses by these. */
+export const CATEGORIES = ["Math", "Science", "Health", "Money", "Computing", "Everyday skills", "Arts & history"] as const;
+export const Category = z.enum(CATEGORIES);
+
 export const Course = z.object({
   slug: z.string(),
   title: z.string(),
@@ -69,6 +73,8 @@ export const Course = z.object({
   level: Level,
   language: z.string().describe("BCP-47 language code, e.g. en"),
   prerequisites: z.array(z.string()),
+  category: Category,
+  next: z.array(z.string()).describe("Slugs of existing courses a learner should take after this one (0-2)."),
   units: z.array(Unit),
 });
 
@@ -80,11 +86,17 @@ export const SyllabusOutline = Course.omit({ units: true }).extend({
 
 export const LessonSteps = z.object({ steps: z.array(Step) });
 
+/** New units that continue an existing course (generator --extend). */
+export const ExtensionOutline = z.object({
+  units: z.array(Unit.omit({ lessons: true }).extend({ lessons: z.array(LessonOutline) })),
+});
+
 export type Step = z.infer<typeof Step>;
 export type Lesson = z.infer<typeof Lesson>;
 export type Unit = z.infer<typeof Unit>;
 export type Course = z.infer<typeof Course>;
 export type SyllabusOutline = z.infer<typeof SyllabusOutline>;
+export type Category = z.infer<typeof Category>;
 
 /** Semantic checks that the type schema can't express. Returns a list of problems. */
 export function lintCourse(course: Course): string[] {

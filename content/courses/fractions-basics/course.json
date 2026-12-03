@@ -8,6 +8,11 @@
     "Counting whole numbers",
     "Basic idea of sharing or dividing things"
   ],
+  "category": "Math",
+  "next": [
+    "probability-basics",
+    "budgeting-basics"
+  ],
   "units": [
     {
       "id": "what-is-a-fraction",
@@ -245,6 +250,1075 @@
                 "The numbers are swapped. The whole (4 beds) goes on the bottom."
               ],
               "explanation": "The whole garden has 4 equal beds (bottom). The empty beds are $4 - 1 = 3$ (top). So $\\frac{3}{4}$ of the garden is empty."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fractions-of-different-sizes",
+      "title": "Comparing and Equal Fractions",
+      "summary": "See how fractions can be the same size even with different numbers, and decide which of two fractions is bigger.",
+      "lessons": [
+        {
+          "id": "unit-fractions-and-size",
+          "title": "More Parts, Smaller Pieces",
+          "objective": "Explain why $\\frac{1}{8}$ is smaller than $\\frac{1}{4}$ by picturing a whole cut into more equal parts.",
+          "estMinutes": 5,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "You bake one pizza. You can cut it into 4 equal slices or into 8 equal slices. You get **one** slice. Which way of cutting gives you the bigger slice?",
+              "choices": [
+                "Cutting into 4 equal slices",
+                "Cutting into 8 equal slices",
+                "Both slices are the same size"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! When the same pizza is cut into fewer pieces, each piece is bigger.",
+                "It is easy to think 8 means more, but more slices of the same pizza means each slice is thinner.",
+                "The pizza is the same, but cutting it into more slices makes each slice smaller."
+              ],
+              "explanation": "The same pizza is shared out into 4 slices or into 8 slices. With 8 slices, each slice has to be smaller so that all 8 still fit in the same pizza."
+            },
+            {
+              "kind": "explain",
+              "markdown": "One slice of a pizza cut into 4 equal parts is $\\frac{1}{4}$. One slice of the same pizza cut into 8 equal parts is $\\frac{1}{8}$. The whole stays the same size, so when we cut it into **more** equal parts, each part gets **smaller**."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Picture two chocolate bars that are the same size. One is cut into 4 equal pieces and the other into 8 equal pieces. Which is bigger: $\\frac{1}{4}$ or $\\frac{1}{8}$ of the bar?",
+              "choices": [
+                "$\\frac{1}{8}$, because 8 is bigger than 4",
+                "$\\frac{1}{4}$, because the bar is cut into fewer pieces",
+                "They are equal, because both have 1 on top"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "A common mistake! The 8 tells us how many pieces we cut, not how big a piece is. More pieces means smaller pieces.",
+                "Correct! Fewer equal pieces from the same bar means each piece is bigger.",
+                "Both fractions mean one piece, but the pieces are not the same size. A piece from 4 parts is bigger than a piece from 8 parts."
+              ],
+              "explanation": "The bottom number counts how many equal parts make the whole. A bigger bottom number means more parts, so each part is smaller. So $\\frac{1}{4}$ is bigger than $\\frac{1}{8}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Look at it another way. Start with a bar cut into 4 equal pieces. Now cut **each** of those pieces in half. You now have 8 equal pieces, and every new piece is half as big as an old one. So two pieces of $\\frac{1}{8}$ fill the same space as one piece of $\\frac{1}{4}$."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Two bars are the same size. How many $\\frac{1}{8}$ pieces does it take to cover exactly one $\\frac{1}{4}$ piece?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "pieces",
+              "explanation": "Cutting each quarter in half gives eighths, so one $\\frac{1}{4}$ piece is the same as 2 pieces of $\\frac{1}{8}$. This shows that $\\frac{1}{8}$ is only half as big as $\\frac{1}{4}$."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Complete the sentence with one word: When the same whole is cut into more equal parts, each part becomes ______.",
+              "acceptedAnswers": [
+                "smaller",
+                "small",
+                "tinier",
+                "less",
+                "thinner"
+              ],
+              "explanation": "The whole does not grow. Sharing it into more equal parts makes every part smaller."
+            },
+            {
+              "kind": "explain",
+              "markdown": "There is one important rule: we can only compare pieces like this when the **wholes are the same size**. Half of a small cookie can be smaller than a quarter of a huge cake! In this lesson, we always compare fractions of the same whole."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Lena has $\\frac{1}{2}$ of a small apple. Omar has $\\frac{1}{4}$ of a very large watermelon. Why can we **not** use the rule \"more parts, smaller pieces\" to decide who has more fruit?",
+              "choices": [
+                "Because $\\frac{1}{2}$ is always smaller than $\\frac{1}{4}$",
+                "Because the two wholes are not the same size",
+                "Because the top numbers are different"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "Not true. For the same whole, $\\frac{1}{2}$ is bigger than $\\frac{1}{4}$.",
+                "Right! The rule only works when the wholes are the same size. An apple and a watermelon are very different sizes.",
+                "Both top numbers are 1 here, so that is not the problem."
+              ],
+              "explanation": "\"More parts, smaller pieces\" compares parts of the same whole. A quarter of a huge watermelon can be bigger than half of a small apple."
+            },
+            {
+              "kind": "order",
+              "prompt": "All of these are pieces of the same cake. Put them in order from the **biggest** piece to the **smallest** piece.",
+              "items": [
+                "$\\frac{1}{2}$",
+                "$\\frac{1}{3}$",
+                "$\\frac{1}{6}$",
+                "$\\frac{1}{10}$"
+              ],
+              "explanation": "Each fraction is one piece of the same cake. The cake is cut into 2, then 3, then 6, then 10 equal parts. More parts means smaller pieces, so the order is $\\frac{1}{2}$, $\\frac{1}{3}$, $\\frac{1}{6}$, $\\frac{1}{10}$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Sam says: \"$\\frac{1}{8}$ of a pizza is bigger than $\\frac{1}{4}$ of the same pizza, because 8 is bigger than 4.\" Which answer best explains Sam's mistake?",
+              "choices": [
+                "Sam is right. A bigger number always means a bigger fraction.",
+                "The 8 means the pizza is cut into 8 equal parts. More parts of the same pizza means each part is smaller, so $\\frac{1}{8}$ is smaller.",
+                "The 8 means you get 8 slices, so $\\frac{1}{8}$ is more pizza.",
+                "Sam should look at the top numbers. They are both 1, so the pieces are equal."
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "This is the same trap Sam fell into. The bottom number counts parts, so a bigger bottom number means smaller parts.",
+                "Exactly! The same pizza is shared into more parts, so each $\\frac{1}{8}$ slice is smaller than a $\\frac{1}{4}$ slice.",
+                "The top number 1 says you get just one slice. The 8 tells how many slices the pizza was cut into.",
+                "The top numbers say we take one piece each time, but the pieces are different sizes. Look at the bottom numbers to see the size."
+              ],
+              "explanation": "The bottom number tells how many equal parts the whole is cut into. Cutting the same pizza into 8 parts makes smaller slices than cutting it into 4 parts, so $\\frac{1}{8} < \\frac{1}{4}$."
+            }
+          ]
+        },
+        {
+          "id": "equivalent-fractions",
+          "title": "Different Names, Same Amount",
+          "objective": "Find fractions that show the same amount, such as $\\frac{1}{2} = \\frac{2}{4} = \\frac{4}{8}$, by splitting each part into smaller equal parts.",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Amir and Lina each have a pizza. The pizzas are exactly the same size.\n\n- Amir cuts his pizza into **2** equal slices and eats **1** slice.\n- Lina cuts her pizza into **4** equal slices and eats **2** slices.\n\nWho ate more pizza?",
+              "choices": [
+                "Amir ate more",
+                "Lina ate more",
+                "They ate the same amount"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "Amir's slice is bigger, but Lina ate two slices. Two quarters fill the same space as one half.",
+                "Lina ate more slices, but each slice was smaller. More slices does not always mean more pizza.",
+                "Yes! Two quarters of a pizza cover exactly the same space as one half."
+              ],
+              "explanation": "Lina's 4 slices are made by cutting each of Amir's halves into 2 pieces. So her 2 slices together make exactly one half. Both ate the same amount: $\\frac{1}{2} = \\frac{2}{4}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Picture a bar with **1 of 2** equal parts shaded: that is $\\frac{1}{2}$. Now cut **every** part into 2 smaller equal pieces. The whole now has 4 pieces, and the shaded area is 2 pieces: $\\frac{2}{4}$.\n\nThe shaded amount did not change. We only drew more lines. Fractions that show the **same amount** are called **equivalent fractions**."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Start again with the bar showing $\\frac{2}{4}$. Now cut **each** of the 4 parts into 2 smaller equal pieces. How many equal pieces does the whole bar have now?",
+              "answer": 8,
+              "tolerance": 0,
+              "explanation": "4 parts, each cut into 2 pieces, gives $4 \\times 2 = 8$ equal pieces in the whole."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "In that same bar (now 8 equal pieces), the 2 shaded parts were also each cut into 2 pieces. How many of the 8 pieces are shaded?",
+              "answer": 4,
+              "tolerance": 0,
+              "explanation": "2 shaded parts, each cut into 2, gives $2 \\times 2 = 4$ shaded pieces. So $\\frac{1}{2} = \\frac{2}{4} = \\frac{4}{8}$ — three names for the same amount."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Here is the pattern. When you cut **every** part into the same number of pieces, two things happen:\n\n- the bottom number (parts in the whole) is multiplied by that number,\n- the top number (parts taken) is multiplied by the **same** number.\n\nFor example, cutting every part into 3 pieces: $\\frac{1}{2} = \\frac{1 \\times 3}{2 \\times 3} = \\frac{3}{6}$. The amount stays the same."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A bar shows $\\frac{1}{3}$ shaded. You cut **every** part into 2 equal pieces. Which fraction now describes the shaded amount?",
+              "choices": [
+                "$\\frac{1}{6}$",
+                "$\\frac{2}{3}$",
+                "$\\frac{2}{6}$",
+                "$\\frac{3}{6}$"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "The whole now has 6 pieces, but the shaded part was cut too. It is now 2 pieces, not 1.",
+                "The shaded part became 2 pieces, but the whole also changed. It now has 6 pieces, not 3.",
+                "Correct! Both numbers are multiplied by 2: $\\frac{1 \\times 2}{3 \\times 2} = \\frac{2}{6}$.",
+                "$\\frac{3}{6}$ is half the bar. That is more than $\\frac{1}{3}$, so it is a different amount."
+              ],
+              "explanation": "Cutting every part into 2 doubles both numbers: 3 parts become 6 pieces, and 1 shaded part becomes 2 shaded pieces. So $\\frac{1}{3} = \\frac{2}{6}$."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Fill in the missing top number: $\\frac{3}{4} = \\frac{?}{8}$",
+              "acceptedAnswers": [
+                "6",
+                "six"
+              ],
+              "explanation": "To go from 4 parts to 8 parts, cut every part into 2 pieces ($4 \\times 2 = 8$). The 3 shaded parts become $3 \\times 2 = 6$ pieces. So $\\frac{3}{4} = \\frac{6}{8}$."
+            },
+            {
+              "kind": "order",
+              "prompt": "You want to write $\\frac{2}{3}$ as a fraction with bottom number 12. Put the steps in order.",
+              "items": [
+                "Find how many pieces to cut each part into: $12 \\div 3 = 4$",
+                "Cut each of the 3 parts into 4 equal pieces, making 12 pieces",
+                "Count the shaded pieces: 2 parts × 4 pieces = 8 pieces",
+                "Write the new fraction: $\\frac{8}{12}$"
+              ],
+              "explanation": "First find the cutting number (4). Then cut every part into 4 pieces. Then count the shaded pieces ($2 \\times 4 = 8$). Finally write $\\frac{2}{3} = \\frac{8}{12}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Be careful: **adding** the same number to the top and bottom does **not** keep the amount. For example, $\\frac{1}{2}$ is half, but $\\frac{1+1}{2+1} = \\frac{2}{3}$ is more than half.\n\nEquivalent fractions come from **cutting every part into equal pieces**, which means **multiplying** top and bottom by the same number."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which fraction is **NOT** equal to $\\frac{1}{2}$?",
+              "choices": [
+                "$\\frac{3}{6}$",
+                "$\\frac{5}{10}$",
+                "$\\frac{2}{3}$",
+                "$\\frac{4}{8}$"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "$\\frac{3}{6}$ is $\\frac{1}{2}$ with every part cut into 3 pieces, so it is equal to one half.",
+                "$\\frac{5}{10}$ is $\\frac{1}{2}$ with every part cut into 5 pieces, so it is equal to one half.",
+                "Correct! $\\frac{2}{3}$ comes from adding 1 to top and bottom, not multiplying. It is 2 out of 3 parts, which is more than half.",
+                "$\\frac{4}{8}$ is $\\frac{1}{2}$ with every part cut into 4 pieces, so it is equal to one half."
+              ],
+              "explanation": "In $\\frac{3}{6}$, $\\frac{5}{10}$, and $\\frac{4}{8}$, the top is exactly half of the bottom, so each is one half. In $\\frac{2}{3}$, 2 is more than half of 3, so it shows a bigger amount."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A recipe says to use $\\frac{2}{5}$ of a cake. But the cake is already cut into **10** equal slices. How many slices should you use?",
+              "answer": 4,
+              "tolerance": 0,
+              "explanation": "10 slices is the same as cutting each fifth into 2 pieces ($5 \\times 2 = 10$). So the 2 fifths become $2 \\times 2 = 4$ slices: $\\frac{2}{5} = \\frac{4}{10}$."
+            }
+          ]
+        },
+        {
+          "id": "comparing-fractions",
+          "title": "Which Fraction Is Bigger?",
+          "objective": "Compare two fractions with the same bottom number or the same top number and choose $<$, $>$, or $=$.",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "explain",
+              "markdown": "Two friends each have a pizza. The pizzas are the **same size**, and each one is cut into 8 equal slices. Amara eats $\\frac{3}{8}$ of her pizza. Ben eats $\\frac{5}{8}$ of his pizza. Who ate more pizza?"
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Amara ate $\\frac{3}{8}$ of a pizza. Ben ate $\\frac{5}{8}$ of a same-size pizza. Who ate more?",
+              "choices": [
+                "Ben",
+                "Amara",
+                "They ate the same amount"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! The slices are the same size, and Ben ate 5 slices while Amara ate 3.",
+                "Not quite. Both pizzas have the same slice size, so the person who ate more slices ate more. 5 slices is more than 3.",
+                "Both pizzas have 8 slices, but they did not eat the same number of slices: 3 is not the same as 5."
+              ],
+              "explanation": "Both pizzas are cut into 8 equal slices, so every slice is the same size. 5 slices is more than 3 slices, so $\\frac{5}{8} > \\frac{3}{8}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "When two fractions have the **same bottom number**, the pieces are the same size. So we just count the pieces: the bigger top number means more pieces, which means a bigger amount.\n\nWe write the answer with a symbol. $<$ means \"is less than\" and $>$ means \"is greater than\". The open side always faces the bigger amount: $\\frac{3}{8} < \\frac{5}{8}$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which symbol makes this true?  $\\frac{7}{9} \\;\\_\\_\\; \\frac{4}{9}$",
+              "choices": [
+                "$>$",
+                "$<$",
+                "$=$"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! Same piece size (ninths), and 7 pieces is more than 4 pieces.",
+                "Check the direction. $<$ would say $\\frac{7}{9}$ is smaller, but 7 ninths is more than 4 ninths. The open side should face $\\frac{7}{9}$.",
+                "The bottom numbers are the same, but the top numbers are different, so the amounts are different."
+              ],
+              "explanation": "Both fractions are in ninths, so the pieces are the same size. 7 pieces is more than 4 pieces, so $\\frac{7}{9} > \\frac{4}{9}$."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these fractions in order from **smallest** to **largest**.",
+              "items": [
+                "$\\frac{1}{7}$",
+                "$\\frac{3}{7}$",
+                "$\\frac{5}{7}$",
+                "$\\frac{6}{7}$"
+              ],
+              "explanation": "All the fractions are in sevenths, so the pieces are the same size. Just order the top numbers: $1 < 3 < 5 < 6$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Now let's look at fractions with the **same top number**, like $\\frac{3}{4}$ and $\\frac{3}{8}$. Both mean \"take 3 pieces\", but the pieces are different sizes.\n\nRemember: when a whole is cut into **more** parts, each part is **smaller**. A fourth is bigger than an eighth. So 3 fourths is more than 3 eighths: $\\frac{3}{4} > \\frac{3}{8}$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which symbol makes this true?  $\\frac{2}{3} \\;\\_\\_\\; \\frac{2}{5}$",
+              "choices": [
+                "$>$",
+                "$<$",
+                "$=$"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Right! Both take 2 pieces, but thirds are bigger pieces than fifths.",
+                "This is a common mistake: 5 is bigger than 3, but a bigger bottom number means **smaller** pieces. 2 fifths is less than 2 thirds.",
+                "Both fractions take 2 pieces, but the pieces are different sizes, so the amounts are not equal."
+              ],
+              "explanation": "The top numbers are the same (2 pieces each). A whole cut into 3 parts has bigger pieces than a whole cut into 5 parts. So $\\frac{2}{3} > \\frac{2}{5}$."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Type the symbol $<$, $>$, or $=$ to make this true:  $\\frac{5}{10} \\;\\_\\_\\; \\frac{5}{6}$",
+              "acceptedAnswers": [
+                "<",
+                "less than",
+                "is less than",
+                "smaller than",
+                "is smaller than"
+              ],
+              "explanation": "Both fractions take 5 pieces. Tenths are smaller pieces than sixths, so 5 tenths is less: $\\frac{5}{10} < \\frac{5}{6}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Two quick rules:\n\n- **Same bottom number:** the bigger top number wins.\n- **Same top number:** the **smaller** bottom number wins, because its pieces are bigger.\n\nIf both numbers are the same, like $\\frac{4}{6}$ and $\\frac{4}{6}$, the fractions are equal: $\\frac{4}{6} = \\frac{4}{6}$."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Find the top number that makes both of these true:  $\\frac{?}{12} > \\frac{7}{12}$  and  $\\frac{?}{12} < \\frac{9}{12}$.",
+              "answer": 8,
+              "tolerance": 0,
+              "explanation": "All the fractions are in twelfths, so we only compare top numbers. We need a whole number bigger than 7 and smaller than 9. That number is 8."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Lena and Omar each have a same-size bottle of juice. Lena drinks $\\frac{2}{3}$ of her bottle. Omar drinks $\\frac{2}{4}$ of his bottle. Which statement is true?",
+              "choices": [
+                "$\\frac{2}{3} > \\frac{2}{4}$, so Lena drank more",
+                "$\\frac{2}{3} < \\frac{2}{4}$, so Omar drank more",
+                "$\\frac{2}{3} = \\frac{2}{4}$, so they drank the same",
+                "You cannot compare them because the bottom numbers are different"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! Both drank 2 parts, and thirds are bigger parts than fourths.",
+                "Careful: 4 is bigger than 3, but cutting into 4 parts makes **smaller** parts. So 2 fourths is less than 2 thirds.",
+                "The top numbers are the same, but the parts are different sizes, so the amounts are not equal.",
+                "You can compare them! When the top numbers are the same, compare the size of the parts."
+              ],
+              "explanation": "Both fractions have the same top number, 2. A bottle split into 3 parts has bigger parts than one split into 4 parts. So $\\frac{2}{3} > \\frac{2}{4}$, and Lena drank more juice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fractions-beyond-one-whole",
+      "title": "Fractions on the Number Line and Beyond One",
+      "summary": "Place fractions on a number line and work with amounts bigger than one whole.",
+      "lessons": [
+        {
+          "id": "fractions-on-a-number-line",
+          "title": "Fractions on a Number Line",
+          "objective": "Mark a fraction such as $\\frac{3}{5}$ on a number line by splitting the space from 0 to 1 into equal steps.",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "explain",
+              "markdown": "Picture a straight path from a tree to a well. The tree is at **0** and the well is at **1**. Small stones split the path into **4 equal steps**. A number line works the same way: a fraction tells you how far you have walked from 0 toward 1."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "An ant starts at 0 and walks along the path. It stops after **3** of the **4** equal steps. What fraction of the way from 0 to 1 has it walked?",
+              "choices": [
+                "$\\frac{3}{4}$",
+                "$\\frac{3}{5}$",
+                "$\\frac{1}{4}$",
+                "$\\frac{4}{3}$"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! The whole path has 4 equal steps, and the ant walked 3 of them.",
+                "It looks like you counted the marks (0, three stones, and 1 make 5 marks). We count the equal **steps** between marks, and there are 4.",
+                "$\\frac{1}{4}$ is only one step. The ant walked 3 steps, so the top number is 3.",
+                "The numbers are swapped. The bottom number is the total steps (4), and the top number is the steps walked (3)."
+              ],
+              "explanation": "The path from 0 to 1 is split into 4 equal steps, so the bottom number is 4. The ant walked 3 steps, so the top number is 3: $\\frac{3}{4}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "On a number line, the space from 0 to 1 is **one whole**. The **bottom number** tells you how many equal steps to cut that space into. The **top number** tells you how many steps to count from 0. Always count the **spaces** between marks, not the marks themselves."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "You want to mark fifths on a number line. Into how many equal steps should you split the space from 0 to 1?",
+              "answer": 5,
+              "tolerance": 0,
+              "explanation": "For fifths, the bottom number is 5, so you split the space from 0 to 1 into 5 equal steps."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Sam draws a line from 0 to 1. He draws **5 tick marks** in total, counting the marks at 0 and at 1, all evenly spaced. How many equal steps are between 0 and 1?",
+              "choices": [
+                "4",
+                "5",
+                "6"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! 5 marks make 4 spaces between them, so Sam's line shows quarters.",
+                "This is a common mix-up: the number of marks is not the number of steps. 5 marks make only 4 spaces between them.",
+                "Adding marks gives more steps, but here there are fewer spaces than marks, not more. 5 marks make 4 spaces."
+              ],
+              "explanation": "Think of fence posts: 5 posts in a row have 4 gaps between them. So Sam's line has 4 equal steps, and each step is $\\frac{1}{4}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "The steps must be **equal**, just like the equal parts of a shape. If one step is longer than another, the fractions land in the wrong places. Once the steps are equal, each mark has a name: on a line cut into 5 steps, the marks after 0 are $\\frac{1}{5}, \\frac{2}{5}, \\frac{3}{5}, \\frac{4}{5}$, and then 1."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put the steps in order to mark $\\frac{3}{5}$ on a number line.",
+              "items": [
+                "Look at the bottom number: it is 5",
+                "Split the space from 0 to 1 into 5 equal steps",
+                "Starting at 0, count 3 steps to the right",
+                "Put a dot where the third step ends and label it $\\frac{3}{5}$"
+              ],
+              "explanation": "First read the bottom number so you know how many steps to make. Then split 0 to 1 into that many equal steps. Then count 3 steps (the top number) from 0. Last, mark the spot where you stop."
+            },
+            {
+              "kind": "fill",
+              "prompt": "A number line from 0 to 1 is split into **6 equal steps**. A dot sits at the end of the **2nd** step after 0. Write the fraction for the dot, using 6 as the bottom number (for example, 1/6).",
+              "acceptedAnswers": [
+                "2/6",
+                "two sixths",
+                "two-sixths",
+                "2 sixths",
+                "two over six"
+              ],
+              "explanation": "6 equal steps means sixths. The dot is 2 steps from 0, so it is at $\\frac{2}{6}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "You can also count from the other end. The point 1 is at the end of all the steps. So if a line has 8 steps and a dot is 5 steps from 0, the steps left to reach 1 are $8 - 5$."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A number line from 0 to 1 is split into 8 equal steps. A dot is at $\\frac{5}{8}$. How many more steps does it take to go from the dot to 1?",
+              "answer": 3,
+              "tolerance": 0,
+              "explanation": "The dot is 5 steps from 0. The whole line has 8 steps, so $8 - 5 = 3$ steps are left to reach 1."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A race track goes from the start (0) to the finish (1). Flags split the track into **10 equal parts**. A runner is standing at the **7th flag after the start** (not counting the start line). What fraction of the track has she run?",
+              "choices": [
+                "$\\frac{7}{10}$",
+                "$\\frac{7}{11}$",
+                "$\\frac{3}{10}$",
+                "$\\frac{8}{10}$"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Great! 10 equal parts make tenths, and 7 parts from the start gives $\\frac{7}{10}$.",
+                "The bottom number counts the equal parts (10), not the flags plus the start line.",
+                "$\\frac{3}{10}$ is how much she still has to run. We count from 0, the start.",
+                "Don't count the start line as a step. She has passed 7 parts, not 8."
+              ],
+              "explanation": "The track from 0 to 1 is cut into 10 equal parts, so the bottom number is 10. She has gone 7 parts from 0, so she is at $\\frac{7}{10}$."
+            }
+          ]
+        },
+        {
+          "id": "fractions-equal-to-one",
+          "title": "When a Fraction Makes One Whole",
+          "objective": "Recognize that fractions like $\\frac{4}{4}$ and $\\frac{6}{6}$ equal 1 because all equal parts are taken.",
+          "estMinutes": 4,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "A round bread is cut into 4 equal pieces. You and your friends eat **all 4 pieces**. How much bread was eaten?",
+              "choices": [
+                "$\\frac{1}{4}$ of the bread",
+                "4 whole breads",
+                "1 whole bread",
+                "$\\frac{3}{4}$ of the bread"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "$\\frac{1}{4}$ is just one piece. You ate all 4 pieces.",
+                "There was only one bread. It was cut into 4 pieces, but it is still one bread.",
+                "Yes! Eating every piece means you ate the whole bread.",
+                "$\\frac{3}{4}$ would leave one piece on the plate. Here no pieces are left."
+              ],
+              "explanation": "All 4 of the 4 equal pieces were eaten, so nothing is left. That is exactly 1 whole bread."
+            },
+            {
+              "kind": "explain",
+              "markdown": "We can write what you ate as a fraction: $\\frac{4}{4}$. The bottom number says the whole has **4 equal parts**. The top number says you took **4 parts**. You took every part, so you have the whole thing: $$\\frac{4}{4} = 1$$"
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A chocolate bar has 6 equal pieces. All 6 pieces are shaded, so the shaded amount is $\\frac{6}{6}$. What whole number is $\\frac{6}{6}$ equal to?",
+              "answer": 1,
+              "tolerance": 0,
+              "explanation": "The whole has 6 equal parts and all 6 are taken. Taking every part gives one whole, so $\\frac{6}{6} = 1$."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Finish the rule: when the top number and the bottom number of a fraction are the same, the fraction is equal to ___.",
+              "acceptedAnswers": [
+                "1",
+                "one",
+                "one whole",
+                "1 whole",
+                "a whole",
+                "the whole"
+              ],
+              "explanation": "Same top and bottom means you took all the equal parts there are, so the fraction equals 1 whole."
+            },
+            {
+              "kind": "explain",
+              "markdown": "This also works on a number line. Split the space from 0 to 1 into 5 equal steps. After 1 step you are at $\\frac{1}{5}$, after 2 steps at $\\frac{2}{5}$, and so on. After **all 5 steps** you land exactly on 1. So $\\frac{5}{5}$ sits at the same point as 1."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "The space from 0 to 1 on a number line is split into 8 equal steps. Which fraction is at the point **1**?",
+              "choices": [
+                "$\\frac{1}{8}$",
+                "$\\frac{7}{8}$",
+                "$\\frac{8}{8}$",
+                "$\\frac{8}{1}$"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "$\\frac{1}{8}$ is only the first step after 0, not the end.",
+                "Close! $\\frac{7}{8}$ is one step short of 1. You need all 8 steps.",
+                "Correct! 8 steps out of 8 takes you all the way to 1.",
+                "$\\frac{8}{1}$ means 8 wholes, which is far past 1. The bottom number should count the steps in one whole."
+              ],
+              "explanation": "With 8 equal steps between 0 and 1, you reach 1 after all 8 steps. That point is $\\frac{8}{8} = 1$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Bigger numbers do not always mean a bigger amount. $\\frac{2}{2}$ is a whole cut into 2 big pieces. $\\frac{10}{10}$ is the same whole cut into 10 small pieces. In both cases you take **all** the pieces, so both are exactly 1."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Two same-size cakes. Lina eats $\\frac{3}{3}$ of one cake. Tomas eats $\\frac{10}{10}$ of the other cake. Who ate more cake?",
+              "choices": [
+                "Tomas, because 10 is bigger than 3",
+                "Lina, because her pieces were bigger",
+                "They ate the same amount"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "Tomas ate more pieces, but his pieces were smaller. Look at the total, not just the count.",
+                "Lina's pieces were bigger, but she had fewer of them. Both ate every piece.",
+                "Yes! $\\frac{3}{3} = 1$ and $\\frac{10}{10} = 1$, so each ate one whole cake."
+              ],
+              "explanation": "Each person took all the equal parts of a same-size cake. $\\frac{3}{3} = \\frac{10}{10} = 1$ whole cake."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these fractions in order from smallest to largest.",
+              "items": [
+                "$\\frac{1}{5}$",
+                "$\\frac{2}{5}$",
+                "$\\frac{3}{5}$",
+                "$\\frac{4}{5}$",
+                "$\\frac{5}{5}$"
+              ],
+              "explanation": "All the pieces are fifths, so more pieces means more. The last one, $\\frac{5}{5}$, takes all the pieces and equals 1 whole."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A cake is cut into 12 equal slices. How many slices must be eaten to eat exactly **1 whole cake**?",
+              "answer": 12,
+              "tolerance": 0,
+              "unit": "slices",
+              "explanation": "One whole means all the equal parts. The cake has 12 parts, so you need all 12 slices: $\\frac{12}{12} = 1$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A loaf of bread is cut into 6 equal slices. Amara eats 2 slices and her brother eats 4 slices. How much of the loaf did they eat together?",
+              "choices": [
+                "$\\frac{2}{6}$ of the loaf",
+                "$\\frac{6}{12}$ of the loaf",
+                "1 whole loaf",
+                "More than 1 loaf"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "$\\frac{2}{6}$ is only what Amara ate. Add her brother's slices too.",
+                "The loaf has 6 slices, not 12. The bottom number stays the number of parts in the whole.",
+                "Correct! $2 + 4 = 6$ slices, which is $\\frac{6}{6} = 1$ whole loaf.",
+                "They ate 6 slices and the loaf only has 6. That is exactly 1 loaf, not more."
+              ],
+              "explanation": "Together they ate $2 + 4 = 6$ of the 6 equal slices. That is $\\frac{6}{6}$, which equals 1 whole loaf."
+            }
+          ]
+        },
+        {
+          "id": "mixed-numbers",
+          "title": "More Than One Whole",
+          "objective": "Change between a fraction greater than one, such as $\\frac{7}{4}$, and a mixed number, such as $1\\frac{3}{4}$, using pictures of wholes.",
+          "estMinutes": 7,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Every pizza at a party is cut into 4 equal slices. Your plate has 7 slices on it. If you put the slices back together into pizzas, what do you get?",
+              "choices": [
+                "1 whole pizza and 3 slices left over",
+                "7 whole pizzas",
+                "2 whole pizzas exactly",
+                "1 whole pizza and 4 slices left over"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! 4 slices make 1 whole pizza, and 3 slices are left over.",
+                "Each slice is only a quarter of a pizza, not a whole pizza. You need 4 slices to make one pizza.",
+                "2 whole pizzas would need 4 + 4 = 8 slices, but you only have 7.",
+                "If 4 slices were left over, you could make another whole pizza. A leftover is always smaller than one whole."
+              ],
+              "explanation": "One whole pizza is 4 slices. 7 slices = 4 slices (1 whole pizza) + 3 more slices."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Each slice is $\\frac{1}{4}$ of a pizza, so 7 slices is $\\frac{7}{4}$. The top number is bigger than the bottom number, so this is **more than one whole**. Because $\\frac{4}{4} = 1$, we can say $\\frac{7}{4}$ is 1 whole and $\\frac{3}{4}$ more. We write this as $1\\frac{3}{4}$ and say \"one and three quarters\". A number like this is called a **mixed number**."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Picture $\\frac{5}{3}$: five pieces, and each piece is one third of a cake. Three thirds make one whole cake. After you make one whole cake, how many thirds are left over?",
+              "answer": 2,
+              "tolerance": 0,
+              "explanation": "5 thirds take away 3 thirds (one whole) leaves 2 thirds. So $\\frac{5}{3} = 1\\frac{2}{3}$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which mixed number is the same as $\\frac{11}{4}$? (Think: how many groups of 4 quarters can you make from 11 quarters?)",
+              "choices": [
+                "$1\\frac{1}{4}$",
+                "$2\\frac{3}{4}$",
+                "$3\\frac{1}{4}$",
+                "$11\\frac{1}{4}$"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "The two 1s in 11 do not split into a whole and a part. 11 is eleven quarters, so make groups of 4.",
+                "Correct! 4 + 4 = 8 quarters make 2 wholes, and 3 quarters are left over.",
+                "3 wholes would need 12 quarters, but you only have 11. You can't make that third whole.",
+                "$\\frac{11}{4}$ is 11 pieces, each a quarter, not 11 whole things."
+              ],
+              "explanation": "11 quarters = 4 + 4 + 3. Two groups of 4 make 2 wholes, and 3 quarters are left over, so $\\frac{11}{4} = 2\\frac{3}{4}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "We can also go the other way. Take $2\\frac{1}{3}$: 2 whole cakes and 1 more third. Cut each whole cake into 3 equal pieces. Then 2 cakes give $3 + 3 = 6$ thirds. Add the extra third: $6 + 1 = 7$ thirds. So $2\\frac{1}{3} = \\frac{7}{3}$."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Change $1\\frac{2}{5}$ into a fraction with 5 on the bottom. What number goes on top?",
+              "answer": 7,
+              "tolerance": 0,
+              "explanation": "One whole is $\\frac{5}{5}$, which is 5 fifths. Add the 2 extra fifths: 5 + 2 = 7. So $1\\frac{2}{5} = \\frac{7}{5}$."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these steps in order to change $2\\frac{3}{4}$ into a fraction.",
+              "items": [
+                "Find how many pieces are in one whole: 4 quarters",
+                "Find how many pieces are in 2 wholes: $4 + 4 = 8$ quarters",
+                "Add the 3 extra quarters: $8 + 3 = 11$ quarters",
+                "Write the answer as a fraction: $\\frac{11}{4}$"
+              ],
+              "explanation": "You first need the pieces in one whole, then the pieces in all the wholes, then add the extra pieces, and last write the total over the bottom number."
+            },
+            {
+              "kind": "explain",
+              "markdown": "To change a fraction like $\\frac{13}{5}$ into a mixed number, put the pieces into groups that each make one whole. One whole is 5 fifths. From 13 pieces you can make two groups of 5 (that is 10 pieces), and 3 pieces are left. So $\\frac{13}{5} = 2\\frac{3}{5}$. The leftover part is always less than one whole."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Write $\\frac{17}{5}$ as a mixed number. What is the **whole number** part?",
+              "answer": 3,
+              "tolerance": 0,
+              "explanation": "Groups of 5: 5, 10, 15. That is 3 wholes, using 15 fifths, with 2 fifths left over. So $\\frac{17}{5} = 3\\frac{2}{5}$, and the whole number part is 3."
+            },
+            {
+              "kind": "fill",
+              "prompt": "A number like $2\\frac{1}{3}$ has a whole number and a fraction together. It is called a ______ number.",
+              "acceptedAnswers": [
+                "mixed",
+                "mixed number",
+                "a mixed number"
+              ],
+              "explanation": "It \"mixes\" a whole number (2) with a fraction ($\\frac{1}{3}$), so it is called a mixed number."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A baker uses $\\frac{1}{3}$ of a bag of flour for each cake. She bakes 8 cakes, so she uses $\\frac{8}{3}$ bags of flour. How much flour is this, written as a mixed number?",
+              "choices": [
+                "$2\\frac{2}{3}$ bags",
+                "$8\\frac{1}{3}$ bags",
+                "$3\\frac{2}{3}$ bags",
+                "$2\\frac{1}{3}$ bags"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Right! 3 + 3 = 6 thirds make 2 full bags, and 2 thirds are left over.",
+                "$\\frac{8}{3}$ means 8 thirds of a bag, not 8 whole bags.",
+                "3 full bags would need 9 thirds, but she only uses 8 thirds.",
+                "Check the leftover: 8 thirds take away 6 thirds leaves 2 thirds, not 1."
+              ],
+              "explanation": "One bag is 3 thirds. 8 thirds = 3 + 3 + 2, so 2 full bags and $\\frac{2}{3}$ of a bag more: $\\frac{8}{3} = 2\\frac{2}{3}$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fractions-in-everyday-life",
+      "title": "Fractions in Everyday Life",
+      "summary": "Use fractions to share groups of objects, add simple parts, and solve real-life problems with food, time, and money.",
+      "lessons": [
+        {
+          "id": "fraction-of-a-group",
+          "title": "A Fraction of a Group",
+          "objective": "Find a fraction of a set of objects, such as $\\frac{2}{3}$ of 12 apples, by sharing the set into equal groups.",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "You have a plate of 6 cookies. You eat **half** of them. How many cookies do you eat?",
+              "choices": [
+                "3",
+                "2",
+                "6",
+                "12"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! Half means 2 equal groups. 6 cookies make 2 groups of 3, and you eat 1 group.",
+                "Not quite. 2 is the number of equal groups for a half, not the number of cookies in each group.",
+                "That is all the cookies. Half is only 1 of the 2 equal groups.",
+                "Half of something is smaller than the whole, so it can't be more than 6 cookies."
+              ],
+              "explanation": "Half means splitting the cookies into 2 equal groups. 6 cookies make 2 groups of 3, so half of 6 is 3."
+            },
+            {
+              "kind": "explain",
+              "markdown": "You just found a **fraction of a group**. It works for any fraction. The **bottom number** tells you how many **equal groups** to share the objects into.\n\nTo find $\\frac{1}{3}$ of 12 apples, share the 12 apples into 3 equal groups. Each group has 4 apples, so $\\frac{1}{3}$ of 12 is **4**."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "There are 20 marbles. What is $\\frac{1}{4}$ of 20 marbles?",
+              "answer": 5,
+              "tolerance": 0,
+              "unit": "marbles",
+              "explanation": "The bottom number is 4, so share 20 marbles into 4 equal groups. Each group has 5 marbles. One group is $\\frac{1}{4}$, so the answer is 5."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Now the **top number**. It tells you how many of the equal groups you **take**.\n\nTo find $\\frac{2}{3}$ of 12 apples: share 12 into 3 equal groups of 4. Then take 2 groups: $4 + 4 = 8$. So $\\frac{2}{3}$ of 12 is **8**."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "What is $\\frac{3}{4}$ of 8 pencils?",
+              "choices": [
+                "2",
+                "6",
+                "3",
+                "24"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "That is only one group, which is $\\frac{1}{4}$ of 8. The top number 3 says to take 3 groups.",
+                "Correct! 8 pencils in 4 equal groups gives 2 in each. Taking 3 groups gives $2 + 2 + 2 = 6$.",
+                "3 is the top number. It tells how many groups to take, not how many pencils there are.",
+                "A fraction of a group can't be more than the whole group of 8. Here, 3 is the number of groups to take, not a number to multiply 8 by."
+              ],
+              "explanation": "Bottom number 4: share 8 pencils into 4 groups of 2. Top number 3: take 3 groups, $2 + 2 + 2 = 6$."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put the steps in order to find $\\frac{2}{5}$ of 15 stones.",
+              "items": [
+                "Share the 15 stones into 5 equal groups",
+                "Count the stones in one group: 3",
+                "Take 2 of those groups: $3 + 3$",
+                "Answer: $\\frac{2}{5}$ of 15 is 6"
+              ],
+              "explanation": "First use the bottom number to make 5 equal groups. Then count one group (3). Then use the top number to take 2 groups ($3 + 3$). That gives the answer, 6. Each step needs the step before it."
+            },
+            {
+              "kind": "fill",
+              "prompt": "To find $\\frac{1}{6}$ of a bag of beads, you share the beads into how many equal groups? (Write the number.)",
+              "acceptedAnswers": [
+                "6",
+                "six"
+              ],
+              "explanation": "The bottom number tells how many equal groups to make. For $\\frac{1}{6}$, you make 6 equal groups and take 1 of them."
+            },
+            {
+              "kind": "explain",
+              "markdown": "A quick check: if you take **all** the groups, you get the whole set back. For example, $\\frac{3}{3}$ of 12 is $4 + 4 + 4 = 12$, just like $\\frac{3}{3} = 1$ whole.\n\nA short way to say the method: **divide by the bottom number** to get one group, then **multiply by the top number** to take that many groups."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A farmer has 18 eggs. What is $\\frac{5}{6}$ of 18 eggs?",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "eggs",
+              "explanation": "Divide by the bottom number: $18 \\div 6 = 3$ eggs in each group. Multiply by the top number: $3 \\times 5 = 15$ eggs."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which is **more**: $\\frac{1}{3}$ of 12 balloons or $\\frac{1}{4}$ of 12 balloons?",
+              "choices": [
+                "$\\frac{1}{3}$ of 12",
+                "$\\frac{1}{4}$ of 12",
+                "They are the same"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Right! $\\frac{1}{3}$ of 12 is 4, and $\\frac{1}{4}$ of 12 is 3. Fewer groups means more balloons in each group.",
+                "4 is a bigger number than 3, but sharing into 4 groups makes each group smaller: only 3 balloons.",
+                "Both are one group, but the groups are different sizes: 3 groups of 4 compared with 4 groups of 3."
+              ],
+              "explanation": "12 shared into 3 groups gives 4 each. 12 shared into 4 groups gives 3 each. More groups means smaller groups, just like more parts means smaller pieces."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A class has 24 students. $\\frac{3}{8}$ of the students walk to school. How many students walk to school?",
+              "answer": 9,
+              "tolerance": 0,
+              "unit": "students",
+              "explanation": "Share 24 students into 8 equal groups: $24 \\div 8 = 3$ students in each group. Take 3 groups: $3 \\times 3 = 9$ students walk to school."
+            }
+          ]
+        },
+        {
+          "id": "adding-like-fractions",
+          "title": "Putting Parts Together",
+          "objective": "Add and subtract fractions with the same bottom number, such as $\\frac{2}{8} + \\frac{3}{8} = \\frac{5}{8}$, and explain why the bottom number stays the same.",
+          "estMinutes": 7,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "A pizza is cut into 8 equal slices. You eat 2 slices and your friend eats 3 slices. What fraction of the pizza did you eat **together**?",
+              "choices": [
+                "$\\frac{5}{8}$",
+                "$\\frac{5}{16}$",
+                "$\\frac{6}{8}$",
+                "$\\frac{5}{5}$"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! 2 slices + 3 slices = 5 slices, and each slice is still one eighth of the pizza.",
+                "The pizza did not get cut into 16 slices. There are still 8 slices in the whole, so the bottom number stays 8.",
+                "Count again: 2 slices + 3 slices is 5 slices, not 6.",
+                "The bottom number counts the slices in the whole pizza, which is 8, not the 5 slices you ate."
+              ],
+              "explanation": "Together you ate 2 + 3 = 5 slices. The whole pizza still has 8 equal slices, so the answer is $\\frac{5}{8}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "When you add $\\frac{2}{8} + \\frac{3}{8}$, you are counting pieces of the **same size**: eighths. It is like saying 2 apples + 3 apples = 5 apples. The *name* of the piece (eighths) does not change, so the bottom number stays the same. Only the top number changes, because you are counting more pieces: $$\\frac{2}{8} + \\frac{3}{8} = \\frac{5}{8}$$"
+            },
+            {
+              "kind": "fill",
+              "prompt": "Complete the sentence with one word: 3 fifths + 1 fifth = 4 ____",
+              "acceptedAnswers": [
+                "fifths",
+                "fifth",
+                "5ths"
+              ],
+              "explanation": "The pieces are all fifths, so the answer is 4 fifths, or $\\frac{4}{5}$. The type of piece stays the same; only the count changes."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Find the top number: $\\frac{3}{10} + \\frac{4}{10} = \\frac{?}{10}$",
+              "answer": 7,
+              "tolerance": 0,
+              "explanation": "3 tenths + 4 tenths = 7 tenths. Add the top numbers (3 + 4 = 7) and keep the bottom number 10. So the answer is $\\frac{7}{10}$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Sam writes $\\frac{1}{4} + \\frac{2}{4} = \\frac{3}{8}$. What mistake did Sam make?",
+              "choices": [
+                "Sam added the bottom numbers too. The answer should be $\\frac{3}{4}$.",
+                "Sam added the top numbers wrong. The answer should be $\\frac{2}{8}$.",
+                "There is no mistake. $\\frac{3}{8}$ is correct.",
+                "Sam should multiply. The answer should be $\\frac{2}{16}$."
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! The pieces are quarters before and after adding, so the bottom number stays 4. The answer is $\\frac{3}{4}$.",
+                "1 + 2 = 3, so the top number 3 is right. The problem is the bottom number.",
+                "Think about size: $\\frac{3}{8}$ is less than half, but $\\frac{1}{4} + \\frac{2}{4}$ is more than half. Adding the bottom numbers made the pieces smaller by mistake.",
+                "We are putting parts together, so we add the parts. We do not multiply, and the bottom number stays 4."
+              ],
+              "explanation": "Adding does not change the size of the pieces. They are quarters, so 1 quarter + 2 quarters = 3 quarters = $\\frac{3}{4}$. Adding the bottom numbers would wrongly make the pieces smaller."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Subtracting works the same way. Picture a bar cut into 8 equal parts, with 7 parts shaded: $\\frac{7}{8}$. If you take away 2 of the shaded parts, 5 parts are left. The parts are still eighths, so $$\\frac{7}{8} - \\frac{2}{8} = \\frac{5}{8}$$ Subtract the top numbers and keep the bottom number."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Find the top number: $\\frac{9}{12} - \\frac{4}{12} = \\frac{?}{12}$",
+              "answer": 5,
+              "tolerance": 0,
+              "explanation": "9 twelfths take away 4 twelfths leaves 5 twelfths. 9 − 4 = 5, and the bottom number stays 12. So the answer is $\\frac{5}{12}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Sometimes the parts you put together make a whole. For example, $\\frac{3}{6} + \\frac{3}{6} = \\frac{6}{6}$. Remember from earlier: when all the equal parts are taken, the fraction equals 1. So $\\frac{6}{6} = 1$ whole."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "What is $\\frac{2}{5} + \\frac{3}{5}$?",
+              "choices": [
+                "$1$",
+                "$\\frac{5}{10}$",
+                "$\\frac{6}{5}$",
+                "$\\frac{1}{5}$"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! $\\frac{2}{5} + \\frac{3}{5} = \\frac{5}{5}$, and taking all 5 of the 5 parts makes 1 whole.",
+                "The bottom number should not be added. The pieces are still fifths, so the answer is $\\frac{5}{5}$.",
+                "Check the top numbers: 2 + 3 = 5, not 6. Multiplying 2 × 3 gives 6, but we are adding.",
+                "That is what you get when you subtract ($\\frac{3}{5} - \\frac{2}{5}$). Here we add."
+              ],
+              "explanation": "2 fifths + 3 fifths = 5 fifths = $\\frac{5}{5}$. All 5 equal parts are taken, so the sum is 1 whole."
+            },
+            {
+              "kind": "order",
+              "prompt": "A cake is cut into 8 equal pieces. Ana eats $\\frac{2}{8}$, then Ben eats $\\frac{3}{8}$, then Chen eats $\\frac{1}{8}$. Put the steps in order to find how much cake is left.",
+              "items": [
+                "Start with the amount Ana ate: $\\frac{2}{8}$",
+                "Add Ben's part to that amount: $\\frac{2}{8} + \\frac{3}{8} = \\frac{5}{8}$",
+                "Add Chen's part to that amount: $\\frac{5}{8} + \\frac{1}{8} = \\frac{6}{8}$",
+                "Subtract the total eaten from the whole cake: $\\frac{8}{8} - \\frac{6}{8} = \\frac{2}{8}$ left"
+              ],
+              "explanation": "Each step uses the result of the step before it: $\\frac{2}{8}$ → $\\frac{5}{8}$ → $\\frac{6}{8}$ eaten. The whole cake is $\\frac{8}{8}$, so $\\frac{8}{8} - \\frac{6}{8} = \\frac{2}{8}$ is left."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A full water bottle is split into 10 equal parts. You drink $\\frac{3}{10}$ of the bottle in the morning and $\\frac{4}{10}$ in the afternoon. How many tenths of the water are left? (Write only the top number of the fraction $\\frac{?}{10}$.)",
+              "answer": 3,
+              "tolerance": 0,
+              "explanation": "You drank $\\frac{3}{10} + \\frac{4}{10} = \\frac{7}{10}$. The full bottle is $\\frac{10}{10}$, so $\\frac{10}{10} - \\frac{7}{10} = \\frac{3}{10}$ is left. The pieces are tenths the whole time, so the bottom number stays 10."
+            }
+          ]
+        },
+        {
+          "id": "fractions-in-real-problems",
+          "title": "Fractions in Recipes, Time, and Money",
+          "objective": "Solve short real-world problems using fractions, such as half an hour in minutes or a quarter of a cake recipe.",
+          "estMinutes": 8,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Your bus leaves in **half an hour**. One hour is 60 minutes. How many minutes do you have before the bus leaves?",
+              "choices": [
+                "30 minutes",
+                "50 minutes",
+                "2 minutes",
+                "12 minutes"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes! Split 60 minutes into 2 equal parts, and each part is 30 minutes.",
+                "An hour has 60 minutes, not 100, so half of an hour is not 50.",
+                "The 2 tells us how many equal parts to make. It is not the answer.",
+                "It is easy to mix up numbers here. Half means 2 equal parts of 60 minutes, so each part is 30."
+              ],
+              "explanation": "Half means the whole is split into 2 equal parts. $60 \\div 2 = 30$, so half an hour is 30 minutes."
+            },
+            {
+              "kind": "explain",
+              "markdown": "In real life, the **whole** often has a size: an hour has 60 minutes, and a recipe needs some amount of each food. To find a fraction of it, do the same thing as with a group of objects. First split the whole into equal parts (the **bottom number** tells you how many). Then take the number of parts given by the **top number**."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A quarter of an hour is $\\frac{1}{4}$ of 60 minutes. How many minutes is that?",
+              "answer": 15,
+              "tolerance": 0,
+              "unit": "minutes",
+              "explanation": "Split 60 minutes into 4 equal parts: $60 \\div 4 = 15$. Take 1 part, so it is 15 minutes."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these steps in order to find how many minutes are in $\\frac{3}{4}$ of an hour.",
+              "items": [
+                "Remember that the whole hour is 60 minutes.",
+                "Split the 60 minutes into 4 equal parts: each part is 15 minutes.",
+                "Take 3 of those parts: $15 + 15 + 15 = 45$ minutes."
+              ],
+              "explanation": "You need the size of the whole (60) before you can split it. You need the size of one part (15) before you can take 3 of them (45)."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Recipes work the same way. If a recipe makes one big cake and you want to make **a quarter of the recipe**, you use $\\frac{1}{4}$ of **every** ingredient. Split each amount into 4 equal parts and keep 1 part. For example, 4 cups of milk becomes 1 cup."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A cake recipe needs 8 eggs. You want to make $\\frac{1}{4}$ of the recipe. How many eggs do you need?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "eggs",
+              "explanation": "Split 8 eggs into 4 equal groups: $8 \\div 4 = 2$. One group is 2 eggs."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "One small cake needs $\\frac{3}{4}$ cup of sugar. You want to make **2** small cakes. How much sugar do you need?",
+              "choices": [
+                "$\\frac{6}{4}$ cups, which is $1\\frac{2}{4}$ cups",
+                "$\\frac{6}{8}$ cup",
+                "$\\frac{3}{4}$ cup",
+                "$\\frac{3}{8}$ cup"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! $\\frac{3}{4} + \\frac{3}{4} = \\frac{6}{4}$. That is 1 whole cup and $\\frac{2}{4}$ more.",
+                "Be careful: we add the top numbers only. The pieces are still quarters, so the bottom number stays 4.",
+                "That is enough sugar for only one cake. Two cakes need twice as much.",
+                "Two cakes need more sugar, not less. Eighths are smaller pieces than quarters."
+              ],
+              "explanation": "Add the parts: $\\frac{3}{4} + \\frac{3}{4} = \\frac{6}{4}$. Four quarters make 1 whole, so $\\frac{6}{4} = 1\\frac{2}{4}$ cups."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Money works the same way too. In many countries, 1 unit of money (like a dollar or a euro) is worth **100 cents**. So $\\frac{1}{2}$ of it is $100 \\div 2 = 50$ cents, and $\\frac{1}{4}$ of it is $100 \\div 4 = 25$ cents."
+            },
+            {
+              "kind": "fill",
+              "prompt": "You want to find $\\frac{1}{5}$ of 100 cents. Into how many equal parts do you split the 100 cents?",
+              "acceptedAnswers": [
+                "5",
+                "five"
+              ],
+              "explanation": "The bottom number, 5, tells you how many equal parts to make. Each part is $100 \\div 5 = 20$ cents."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "You have 40 coins. You spend $\\frac{3}{4}$ of them on food. How many coins did you spend?",
+              "answer": 30,
+              "tolerance": 0,
+              "unit": "coins",
+              "explanation": "Split 40 into 4 equal parts: $40 \\div 4 = 10$. Take 3 parts: $3 \\times 10 = 30$ coins."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A movie lasts $1\\frac{1}{2}$ hours. How many minutes long is the movie?",
+              "answer": 90,
+              "tolerance": 0,
+              "unit": "minutes",
+              "explanation": "1 whole hour is 60 minutes. Half an hour is $60 \\div 2 = 30$ minutes. Together: $60 + 30 = 90$ minutes."
             }
           ]
         }

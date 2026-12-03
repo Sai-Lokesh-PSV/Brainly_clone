@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Lesson } from "@/lib/schema";
-import { markCompleted } from "@/lib/progress";
+import { getCompleted, markCompleted } from "@/lib/progress";
+import type { CourseLink } from "@/lib/content";
 import { Markdown } from "../Markdown";
 import { Button, buttonClass } from "../ui/Button";
 import { Eyebrow } from "../ui/Eyebrow";
@@ -20,10 +21,14 @@ type Props = {
   /** 1-based position of this lesson in the course, and the course's lesson count. */
   position: number;
   total: number;
+  /** Every lesson id in the course, to tell when the whole course is done. */
+  lessonIds: string[];
+  /** Courses to suggest when this is the course's last lesson. */
+  upNext: CourseLink[];
 };
 
 /** Shows one step at a time: explain → question → feedback → continue. */
-export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, position, total }: Props) {
+export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, position, total, lessonIds, upNext }: Props) {
   const [index, setIndex] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
   const [feedback, setFeedback] = useState<string | undefined>();
@@ -32,6 +37,7 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
   const [firstTryCorrect, setFirstTryCorrect] = useState(0);
   const [wrongThisStep, setWrongThisStep] = useState(false);
   const [finished, setFinished] = useState(false);
+  const [remaining, setRemaining] = useState(0);
   const startedAt = useRef(0);
   const [minutes, setMinutes] = useState(0);
   useEffect(() => {
@@ -59,6 +65,8 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
   const next = () => {
     if (index + 1 >= steps.length) {
       markCompleted(courseSlug, lesson.id);
+      const done = new Set(getCompleted(courseSlug));
+      setRemaining(lessonIds.filter((id) => !done.has(id)).length);
       setMinutes(Math.max(1, Math.round((Date.now() - startedAt.current) / 60000)));
       setFinished(true);
       return;
@@ -76,6 +84,7 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
     setAttempt((a) => a + 1); // remounts the step so the input resets
   };
 
+  const courseDone = finished && !nextLessonId && remaining === 0;
   const progressPct = Math.round(((finished ? steps.length : index) / steps.length) * 100);
   const stepKey = `${lesson.id}:${index}:${attempt}`;
 
@@ -111,9 +120,14 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
             </Eyebrow>
           </div>
           <h1 className="mt-3.5 font-display text-[44px] leading-[1.05] font-normal tracking-[-0.025em] sm:text-[52px]">
-            Lesson <em className="mark-hl">complete.</em>
+            {courseDone ? "Course" : "Lesson"} <em className="mark-hl">complete.</em>
           </h1>
-          <p className="mt-4 text-lg text-muted">{lesson.title}</p>
+          <p className="mt-4 text-lg text-muted">
+            {courseDone ? `You finished every lesson in ${courseTitle}.` : lesson.title}
+            {!nextLessonId && !courseDone && remaining > 0 && (
+              <> {remaining} {remaining === 1 ? "lesson is" : "lessons are"} still open in this course.</>
+            )}
+          </p>
           <dl className="mx-auto mt-9 grid max-w-[480px] grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-surface">
             {[
               [`${firstTryCorrect}/${questionCount}`, "First try"],
@@ -134,7 +148,16 @@ export function LessonPlayer({ courseSlug, courseTitle, lesson, nextLessonId, po
                 Next lesson →
               </Link>
             )}
-            <Link href={`/courses/${courseSlug}/`} className={buttonClass(nextLessonId ? "secondary" : "primary")}>
+            {!nextLessonId &&
+              upNext.map((c, i) => (
+                <Link key={c.slug} href={`/courses/${c.slug}/`} className={buttonClass(i === 0 ? "primary" : "secondary")}>
+                  Up next: {c.title} →
+                </Link>
+              ))}
+            <Link
+              href={`/courses/${courseSlug}/`}
+              className={buttonClass(nextLessonId || upNext.length ? "secondary" : "primary")}
+            >
               Back to course
             </Link>
           </div>

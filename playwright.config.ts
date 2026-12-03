@@ -5,8 +5,7 @@ import path from "node:path";
 
 /**
  * End-to-end tests. Run with `npm run test:e2e`, which builds both modes first.
- * - "static": the exported site (what GitHub Pages serves), on :4310
- * - "server": `next start` with a fake Claude CLI and a throwaway courses folder, on :4311
+ * Runs against `next start` with a fake Claude CLI and a throwaway courses folder, on :4311.
  * Set PW_CHROMIUM to use a Chromium you already have instead of `npx playwright install chromium`.
  */
 // The config is loaded by the runner and again by each worker; workers inherit the runner's env,
@@ -29,12 +28,8 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 4,
   reporter: [["list"]],
   use: { trace: "retain-on-failure", launchOptions },
-  projects: [
-    { name: "static", testMatch: /static\..*spec\.ts/, use: { ...devices["Desktop Chrome"], baseURL: "http://127.0.0.1:4310" } },
-    { name: "server", testMatch: /server\..*spec\.ts/, use: { ...devices["Desktop Chrome"], baseURL: "http://127.0.0.1:4311" } },
-  ],
+  projects: [{ name: "app", use: { ...devices["Desktop Chrome"], baseURL: "http://127.0.0.1:4311" } }],
   webServer: [
-    { command: "node e2e/static-server.mjs out-e2e 4310", url: "http://127.0.0.1:4310/", reuseExistingServer: false },
     {
       command: "npx next start -H 127.0.0.1 -p 4311",
       url: "http://127.0.0.1:4311/api/health/",

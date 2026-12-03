@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { findLesson, loadCourse, loadCourses, allLessons } from "@/lib/content";
+import { allLessons, courseLinks, findLesson, loadCourse, loadCourses } from "@/lib/content";
 import { LessonPlayer } from "@/components/player/LessonPlayer";
 
 export function generateStaticParams() {
@@ -28,6 +28,8 @@ export default async function LessonPage({ params }: Params) {
       nextLessonId={found.next?.id}
       position={found.index + 1}
       total={allLessons(course).length}
+      lessonIds={allLessons(course).map((l) => l.id)}
+      upNext={found.next ? [] : courseLinks(course).upNext}
     />
   );
 }

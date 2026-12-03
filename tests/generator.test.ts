@@ -41,6 +41,37 @@ describe("course generator (fake Claude CLI)", () => {
     expect(r.out).toMatch(/need review/);
   });
 
+  it("links only to courses that exist", () => {
+    const course = Course.parse(JSON.parse(fs.readFileSync(path.join(tmp, "kitchen-chemistry", "course.json"), "utf8")));
+    expect(course.category).toBe("Science");
+    expect(course.next).not.toContain("no-such-course");
+  });
+
+  it("--extend keeps every existing lesson and adds new ones with unique ids", () => {
+    const file = path.join(tmp, "kitchen-chemistry", "course.json");
+    const before = Course.parse(JSON.parse(fs.readFileSync(file, "utf8")));
+    const r = gen(["--extend", "kitchen-chemistry", "--add-units", "1", "--provider", "cli"]);
+    expect(r.status, r.out).toBe(0);
+    const after = Course.parse(JSON.parse(fs.readFileSync(file, "utf8")));
+    expect(lintCourse(after)).toEqual([]);
+    // Old units and lessons are untouched, in place.
+    expect(after.units.slice(0, before.units.length)).toEqual(before.units);
+    expect(after.units).toHaveLength(before.units.length + 1);
+    const ids = after.units.flatMap((u) => u.lessons.map((l) => l.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(new Set(after.units.map((u) => u.id)).size).toBe(after.units.length);
+    expect(after.units.at(-1)!.lessons.every((l) => l.steps.length > 0)).toBe(true);
+    // 1 plan + 2 lessons + 2 answer checks: the old lessons are not rewritten or re-checked.
+    expect(r.calls.length).toBe(5);
+    expect({ ...after, units: [] }).toEqual({ ...before, units: [] });
+  });
+
+  it("--extend refuses an unknown course", () => {
+    const r = gen(["--extend", "no-such-course", "--provider", "cli"]);
+    expect(r.status).toBe(1);
+    expect(r.out).toMatch(/No course "no-such-course"/);
+  });
+
   it("calls the CLI as a bare model provider: no tools, MCP, settings or saved sessions", () => {
     const r = gen(["Tea", "--provider", "cli", "--slug", "tea"]);
     expect(r.status, r.out).toBe(0);

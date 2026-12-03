@@ -5,6 +5,10 @@
   "level": "beginner",
   "language": "en",
   "prerequisites": [],
+  "category": "Computing",
+  "next": [
+    "probability-basics"
+  ],
   "units": [
     {
       "id": "unit-first-steps",
@@ -485,6 +489,960 @@
                 "print(total) is not indented, so it runs only once, after the loop ends."
               ],
               "explanation": "range(1, 4) gives 1, 2, 3. Each one is added to total: 0+1=1, 1+2=3, 3+3=6. The print is outside the loop, so 6 is printed once."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collections-and-functions",
+      "title": "Lists and Functions",
+      "summary": "Store many values together in lists, loop over them, and package reusable steps into your own functions.",
+      "lessons": [
+        {
+          "id": "lists-hold-many-values",
+          "title": "Lists: Many Values in One Place",
+          "objective": "Create a list, read items by their index (starting at 0), and predict the result of len() on it.",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "You want to keep the names of 5 fruits for a shopping trip. Using only what you know so far, you write:\n\n```python\nfruit1 = \"apple\"\nfruit2 = \"banana\"\nfruit3 = \"cherry\"\nfruit4 = \"mango\"\nfruit5 = \"orange\"\n```\n\nWhat is the biggest problem with this if you later need to keep 200 fruits?",
+              "choices": [
+                "You would need 200 separate variables, which is long and hard to manage",
+                "Python cannot store more than 10 variables",
+                "Variables cannot hold text",
+                "Nothing, this is the best way"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Right! One variable per value gets messy fast. We need one name that holds many values.",
+                "Python has no such small limit. The real problem is that it gets messy to write and manage.",
+                "Variables can hold text. You saw this in the variables lesson.",
+                "It works for 5, but writing 200 lines like this is slow and easy to get wrong."
+              ],
+              "explanation": "Making one variable per value does not scale. Python gives us a better tool: the list."
+            },
+            {
+              "kind": "explain",
+              "markdown": "A **list** holds many values under one name. You write the values inside square brackets `[ ]` and put commas between them:\n\n```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\n```\n\nNow the one variable `fruits` holds three values, in this order. A list can also hold numbers: `scores = [7, 10, 4]`."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which line correctly creates a list of three numbers?",
+              "choices": [
+                "`nums = [3, 6, 9]`",
+                "`nums = (3 6 9)`",
+                "`nums = 3, 6, 9]`",
+                "`nums = [3 6 9]`"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct: square brackets on both sides and commas between the items.",
+                "A list uses square brackets `[ ]`, and the items need commas between them.",
+                "The opening bracket `[` is missing. A list needs both `[` and `]`.",
+                "The brackets are right, but you need commas between the items."
+              ],
+              "explanation": "A list is written with square brackets and commas between the items: `[3, 6, 9]`."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Every item in a list has a position number called an **index**. Python starts counting at **0**, not 1. To get one item, write the list name, then the index in square brackets:\n\n```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits[0])   # apple\nprint(fruits[2])   # cherry\n```\n\nThink of the index as \"how many steps from the start\". The first item is 0 steps away."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits[1])\n```\nWhat does this show?",
+              "choices": [
+                "apple",
+                "banana",
+                "cherry",
+                "1"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "\"apple\" is at index 0. Python starts counting at 0, so index 1 is the second item.",
+                "Yes! Index 0 is \"apple\", so index 1 is \"banana\".",
+                "\"cherry\" is at index 2. Remember that counting starts at 0.",
+                "`fruits[1]` gives the item stored at index 1. It does not print the number 1."
+              ],
+              "explanation": "Indexes start at 0: apple is 0, banana is 1, cherry is 2. So `fruits[1]` is \"banana\"."
+            },
+            {
+              "kind": "fill",
+              "prompt": "In any Python list, what index does the **first** item have? (Type the number.)",
+              "acceptedAnswers": [
+                "0",
+                "zero"
+              ],
+              "explanation": "Python lists start counting at 0, so the first item is always at index 0."
+            },
+            {
+              "kind": "explain",
+              "markdown": "The function `len()` tells you how many items a list has:\n\n```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\nprint(len(fruits))   # 3\n```\n\nThere are 3 items, but the indexes are only 0, 1 and 2. So the **last index is always `len - 1`**. If you ask for `fruits[3]`, Python stops with an **IndexError**, because there is no item at that position."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "```python\nnums = [4, 8, 15, 16, 23, 42]\nprint(len(nums))\n```\nWhat number does this show?",
+              "answer": 6,
+              "tolerance": 0,
+              "explanation": "`len()` counts the items: 4, 8, 15, 16, 23, 42. That is 6 items. It counts items; it does not add up the values."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "```python\ncolors = [\"red\", \"green\", \"blue\"]\nprint(colors[3])\n```\nWhat happens?",
+              "choices": [
+                "It shows blue",
+                "It shows red",
+                "Python gives an IndexError",
+                "It shows 3"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "\"blue\" is the third item, but its index is 2, not 3.",
+                "Python does not go back to the start. Asking past the end is an error.",
+                "Correct! The indexes are 0, 1, 2. There is no index 3, so Python stops with an IndexError.",
+                "Square brackets give the item at that index. They do not print the index number."
+              ],
+              "explanation": "The list has 3 items, so the valid indexes are 0, 1 and 2. Index 3 is past the end, so Python gives an IndexError."
+            },
+            {
+              "kind": "order",
+              "prompt": "Python runs `print(scores[len(scores) - 1])`. Put the steps in the order Python does them.",
+              "items": [
+                "Count the items in `scores` with `len(scores)`",
+                "Subtract 1 from that count to get the last index",
+                "Look up the item in `scores` at that index",
+                "Show that item on the screen"
+              ],
+              "explanation": "Python works from the inside out: first it finds the length, then subtracts 1 to get the last index, then takes the item at that index, and finally prints it. Each step needs the result of the step before it."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A week of morning temperatures is stored in a list:\n\n```python\ntemps = [12, 18, 25, 9]\nprint(temps[0] + temps[len(temps) - 1])\n```\nWhat number does this show?",
+              "answer": 21,
+              "tolerance": 0,
+              "explanation": "`temps[0]` is the first item, 12. `len(temps)` is 4, so `len(temps) - 1` is 3, and `temps[3]` is the last item, 9. Then 12 + 9 = 21."
+            }
+          ]
+        },
+        {
+          "id": "looping-over-lists",
+          "title": "Looping Over a List",
+          "objective": "Use a for loop to visit each item in a list and combine it with if to pick out or count certain items.",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "explain",
+              "markdown": "Suppose you have a shopping list: `items = [\"rice\", \"milk\", \"eggs\"]`. You could print each item with `print(items[0])`, `print(items[1])`, and so on. But what if the list had 500 items? A `for` loop can visit **every item for you**:\n\n```python\nfor item in items:\n    print(item)\n```\n\nEach time the loop runs, the variable `item` holds the **next item** in the list. The first time it is `\"rice\"`, then `\"milk\"`, then `\"eggs\"`."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "What does this program print?\n\n```python\ncolors = [\"red\", \"green\", \"blue\"]\nfor c in colors:\n    print(c)\n```",
+              "choices": [
+                "`red`, then `green`, then `blue`, each on its own line",
+                "Only `blue`",
+                "`['red', 'green', 'blue']` three times",
+                "`0`, then `1`, then `2`"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! `c` takes each item in turn, and the body prints it.",
+                "The loop prints on every turn, not only the last one. `blue` is just the last value of `c`.",
+                "`c` is one item at a time, not the whole list. To print the whole list you would write `print(colors)`.",
+                "Those are the indexes. When you loop directly over a list, you get the items, not their positions."
+              ],
+              "explanation": "`for c in colors:` runs the body once for each item. Each time, `c` holds that item, so the three colors are printed in list order."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Complete the missing word so the loop visits every name:\n\n```python\nnames = [\"Ana\", \"Ben\", \"Chen\"]\nfor name ___ names:\n    print(name)\n```",
+              "acceptedAnswers": [
+                "in"
+              ],
+              "explanation": "A `for` loop over a list is written `for variable in list:`. You used the same keyword before with `range()`."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "How many lines does this program print?\n\n```python\nnames = [\"Ana\", \"Ben\", \"Chen\", \"Dia\", \"Eli\"]\nfor n in names:\n    print(\"Hi\", n)\n```",
+              "answer": 5,
+              "tolerance": 0,
+              "explanation": "The loop body runs once for each item in the list. The list has 5 items (`len(names)` is 5), so it prints 5 lines."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Often you only want **some** of the items. Put an `if` inside the loop:\n\n```python\ntemps = [25, 32, 28, 35]\nfor t in temps:\n    if t > 30:\n        print(t)\n```\n\nThe loop still visits **every** item, but `print(t)` runs only when the comparison is `True`. Look at the indentation: `print` is indented twice because it is inside the `if`, and the `if` is inside the loop."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "What does this program print?\n\n```python\ntemps = [25, 32, 28, 35]\nfor t in temps:\n    if t > 30:\n        print(t)\n```",
+              "choices": [
+                "`32` only",
+                "`32`, then `35`",
+                "`25`, `32`, `28`, `35`",
+                "`False`, `True`, `False`, `True`"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "The loop does not stop when it finds a match. It keeps going and checks every item.",
+                "Correct! Only 32 and 35 are greater than 30, so only they are printed.",
+                "The `if` filters the items. 25 and 28 are not greater than 30, so they are skipped.",
+                "The program prints `t`, the temperature, not the result of the comparison."
+              ],
+              "explanation": "The loop checks all four temperatures. `t > 30` is True only for 32 and 35, so only those two are printed, in list order."
+            },
+            {
+              "kind": "explain",
+              "markdown": "To **count** matching items, use a counter variable:\n\n```python\nscores = [7, 4, 9]\ncount = 0\nfor s in scores:\n    if s > 5:\n        count = count + 1\nprint(count)\n```\n\nThe counter starts at `0` **before** the loop. Each time an item matches, we add 1. After the loop ends (no indentation), we print the result: here `2`."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these lines in the correct order to count how many prices are over 10 and show the result.",
+              "items": [
+                "`count = 0`",
+                "`for p in prices:`",
+                "`    if p > 10:`",
+                "`        count = count + 1`",
+                "`print(count)`"
+              ],
+              "explanation": "The counter must exist before the loop. The loop gives us each `p`; the `if` checks `p`; the counter increases only inside the `if`; and we print once, after the loop is finished."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "What number does this program print?\n\n```python\nscores = [7, 4, 9, 5, 10]\ncount = 0\nfor s in scores:\n    if s >= 5:\n        count = count + 1\nprint(count)\n```",
+              "answer": 4,
+              "tolerance": 0,
+              "explanation": "Check each score with `>= 5`: 7 yes, 4 no, 9 yes, 5 yes (5 is equal to 5, so `>=` is True), 10 yes. That is 4 matches."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A student put `count = 0` **inside** the loop by mistake. What does this print?\n\n```python\nscores = [8, 3, 9]\nfor s in scores:\n    count = 0\n    if s > 5:\n        count = count + 1\nprint(count)\n```",
+              "choices": [
+                "`2`",
+                "`1`",
+                "`0`",
+                "`3`"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "That would be the right answer if `count = 0` were before the loop. Here it resets to 0 on every turn.",
+                "Correct! The counter resets each turn. On the last turn, `s` is 9, so count goes from 0 to 1.",
+                "On the last turn `s` is 9, which is greater than 5, so count does become 1 after the reset.",
+                "Only 8 and 9 are greater than 5, and the reset throws away earlier counts anyway."
+              ],
+              "explanation": "Because `count = 0` runs at the start of every turn, earlier counts are lost. Only the last item (9) matters: count is reset to 0, then 9 > 5 adds 1. This is why the counter must be set before the loop."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Now use the same pattern to **add up** values instead of counting. What does this program print?\n\n```python\nprices = [12, 5, 20, 8, 15]\ntotal = 0\nfor p in prices:\n    if p > 10:\n        total = total + p\nprint(total)\n```",
+              "answer": 47,
+              "tolerance": 0,
+              "explanation": "This time we add the price itself, not 1. The prices over 10 are 12, 20, and 15. So total = 0 + 12 + 20 + 15 = 47. 5 and 8 are skipped by the `if`."
+            }
+          ]
+        },
+        {
+          "id": "building-lists-with-append",
+          "title": "Growing a List with append()",
+          "objective": "Start with an empty list and use append() inside a loop to build a new list, predicting its final contents.",
+          "estMinutes": 5,
+          "steps": [
+            {
+              "kind": "explain",
+              "markdown": "Think of a shopping basket. It starts **empty**, and you put items in one by one as you walk through the shop. In Python, an empty list is written `[]`. To add an item to the **end** of a list, use `append()`:\n\n```python\nbasket = []\nbasket.append(\"apple\")\n```\n\nNow `basket` is `['apple']`. The list grows, and the old items stay."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "What does this program print?\n\n```python\nbasket = []\nbasket.append(\"apple\")\nbasket.append(\"bread\")\nprint(basket)\n```",
+              "choices": [
+                "['apple', 'bread']",
+                "['bread', 'apple']",
+                "['bread']",
+                "['apple']"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! Each append() adds the new item to the end, so the items stay in the order they were added.",
+                "Not quite. append() adds to the end, not the front. 'bread' was added second, so it comes second.",
+                "append() does not replace what is already there. 'apple' stays in the list, and 'bread' is added after it.",
+                "The second append() also runs, so 'bread' is added too."
+              ],
+              "explanation": "The list starts empty. The first append() gives ['apple'], and the second adds 'bread' at the end: ['apple', 'bread']."
+            },
+            {
+              "kind": "explain",
+              "markdown": "The real power comes from putting `append()` **inside a loop**. Each time the loop runs, one new item is added:\n\n```python\ndoubles = []\nfor n in range(4):\n    doubles.append(n * 2)\nprint(doubles)\n```\n\nThe loop runs with `n` = 0, 1, 2, 3, so it adds 0, 2, 4, 6. The result is `[0, 2, 4, 6]`. Notice that `doubles = []` comes **before** the loop, so it is created only once."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Look at this code:\n\n```python\nitems = []\nfor i in range(5):\n    items.append(i)\nprint(len(items))\n```\n\nWhat number is printed?",
+              "answer": 5,
+              "tolerance": 0,
+              "explanation": "range(5) makes the loop run 5 times (i = 0, 1, 2, 3, 4). Each time, one item is appended, so the list ends with 5 items."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "What does this program print?\n\n```python\nnums = []\nfor i in range(1, 4):\n    nums.append(i * 10)\nprint(nums)\n```",
+              "choices": [
+                "[0, 10, 20, 30]",
+                "[10, 20, 30]",
+                "[10, 20, 30, 40]",
+                "[30]"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "range(1, 4) starts at 1, not 0, so 0 * 10 is never added.",
+                "Correct! i takes the values 1, 2, 3, so the list gets 10, 20, 30.",
+                "range(1, 4) stops before 4, so i is never 4 and 40 is not added.",
+                "append() keeps the earlier items. All three values stay in the list, not just the last one."
+              ],
+              "explanation": "range(1, 4) gives 1, 2, 3. Each value times 10 is appended in order: [10, 20, 30]."
+            },
+            {
+              "kind": "explain",
+              "markdown": "You can also build a new list by **picking items** from another list. Add an `if` inside the loop, and only append the items you want:\n\n```python\nprices = [3, 12, 7, 20]\ncheap = []\nfor p in prices:\n    if p < 10:\n        cheap.append(p)\nprint(cheap)\n```\n\nOnly 3 and 7 pass the test, so this prints `[3, 7]`. The original `prices` list does not change."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "How many items are in `long_words` at the end?\n\n```python\nwords = [\"cat\", \"elephant\", \"dog\", \"giraffe\"]\nlong_words = []\nfor w in words:\n    if len(w) > 3:\n        long_words.append(w)\nprint(len(long_words))\n```",
+              "answer": 2,
+              "tolerance": 0,
+              "explanation": "\"cat\" and \"dog\" have 3 letters, which is not more than 3. \"elephant\" and \"giraffe\" are longer, so only those 2 are appended."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A student wrote this code, but the result surprised them. What does it print?\n\n```python\nfor x in [1, 2, 3]:\n    result = []\n    result.append(x)\nprint(result)\n```",
+              "choices": [
+                "[1, 2, 3]",
+                "[3]",
+                "[]",
+                "[1]"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "This is what the student wanted, but `result = []` is inside the loop. It makes a new empty list on every round.",
+                "Correct! Each round makes result empty again, then adds one number. After the last round, only 3 is left.",
+                "The append() runs after the reset in each round, so the list is not empty at the end.",
+                "The loop continues after x = 1. Later rounds reset the list and add 2, then 3."
+              ],
+              "explanation": "Because `result = []` is inside the loop, the list is emptied at the start of every round. Only the last value, 3, is kept. To keep all values, create the empty list once, before the loop."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Fill in the blank so this code builds the list `[5, 6, 7]`:\n\n```python\nnums = []\nfor n in range(5, 8):\n    nums.____(n)\n```\n\nWhat word goes in the blank?",
+              "acceptedAnswers": [
+                "append",
+                "append()",
+                ".append",
+                "append(n)"
+              ],
+              "explanation": "append() adds n to the end of the list on each round, giving [5, 6, 7]."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these lines in order to make a program that collects the numbers bigger than 10 and prints `[15, 30]`.",
+              "items": [
+                "big = []",
+                "for n in [4, 15, 8, 30]:",
+                "    if n > 10:",
+                "        big.append(n)",
+                "print(big)"
+              ],
+              "explanation": "First create the empty list. Then loop over the numbers. Inside the loop, check each number, and only append it if it passes the check. Print after the loop ends, when the list is complete."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A weather app keeps only the hot days. What does this print?\n\n```python\ntemps = [18, 25, 31, 22, 35]\nhot = []\nfor t in temps:\n    if t >= 25:\n        hot.append(t)\nprint(hot)\n```",
+              "choices": [
+                "[31, 35]",
+                "[25, 31, 35]",
+                "[35, 31, 25]",
+                "3"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                ">= means 'greater than or equal to', so 25 also passes the test.",
+                "Correct! 25, 31 and 35 are all 25 or more, and they are appended in the order the loop visits them.",
+                "append() adds to the end, so the items keep the same order as in temps. They are not reversed.",
+                "print(hot) shows the list itself. You would need len(hot) to print the count 3."
+              ],
+              "explanation": "The loop visits 18, 25, 31, 22, 35 in order. Only 25, 31 and 35 meet t >= 25, and each is added to the end of hot: [25, 31, 35]."
+            }
+          ]
+        },
+        {
+          "id": "defining-functions",
+          "title": "Your Own Functions with def",
+          "objective": "Define a function with parameters that returns a value, and predict what a call to it gives back.",
+          "estMinutes": 7,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Imagine a small machine: you put a number in, and it gives back that number times two. In Python, we can build a machine like this ourselves:\n\n```python\ndef double(n):\n    return n * 2\n\nprint(double(4))\n```\n\nTake a guess: what do you think this program shows on screen?",
+              "choices": [
+                "8",
+                "4",
+                "n * 2",
+                "44"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Good guess! The 4 goes in as `n`, and the machine gives back `4 * 2`, which is 8.",
+                "4 is the number we put in. The machine does some work on it and gives back a different number.",
+                "Python does the calculation. It does not show the code as text, so you see the result, not `n * 2`.",
+                "That would happen if 4 were text and got repeated. Here 4 is a number, so `* 2` multiplies it."
+              ],
+              "explanation": "`double(4)` puts 4 into the function as `n`. The function gives back `4 * 2 = 8`, and `print` shows 8."
+            },
+            {
+              "kind": "explain",
+              "markdown": "What you just saw is a **function**. It is a named piece of code that you can use again and again. Here are its parts:\n\n```python\ndef double(n):\n    return n * 2\n```\n\n- `def` means \"I am defining a function\".\n- `double` is the function's **name**.\n- `n` inside the parentheses is a **parameter**. It is a variable that gets the value you pass in.\n- The colon `:` and the indented line below it form the function's **body**.\n- `return` sends a value **back** to the place where the function was called."
+            },
+            {
+              "kind": "fill",
+              "prompt": "In `def add(a, b):`, the names `a` and `b` in the parentheses receive the values you pass in. What are these names called?",
+              "acceptedAnswers": [
+                "parameters",
+                "parameter",
+                "params",
+                "param"
+              ],
+              "explanation": "`a` and `b` are parameters. When you call `add(2, 3)`, the parameter `a` gets 2 and `b` gets 3."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Which keyword sends a value back from a function to the place where it was called?",
+              "acceptedAnswers": [
+                "return",
+                "return statement"
+              ],
+              "explanation": "`return` gives a value back. For example, `return n * 2` sends back double the input."
+            },
+            {
+              "kind": "order",
+              "prompt": "Here is the function:\n\n```python\ndef add(a, b):\n    return a + b\n\nresult = add(2, 3)\n```\n\nPut the things Python does for the last line in the correct order.",
+              "items": [
+                "Python reaches the call `add(2, 3)`",
+                "The parameters get their values: `a` is 2 and `b` is 3",
+                "The body calculates `a + b`, which is 5",
+                "`return` sends 5 back to where the call was",
+                "The value 5 is stored in the variable `result`"
+              ],
+              "explanation": "First the call happens, then the parameters get their values, then the body uses those values to do the calculation, then `return` sends back the result, and only after that can `result` store it."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Writing `def` only **creates** the function, like writing a recipe in a notebook. Nothing runs yet. The code inside runs only when you **call** the function by writing its name with parentheses, like `area(3, 5)`.\n\nYou can call the same function many times with different values. Each call gives back its own result:\n\n```python\ndef area(w, h):\n    return w * h\n\nprint(area(2, 10))   # 20\nprint(area(4, 4))    # 16\n```"
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Using the same function:\n\n```python\ndef area(w, h):\n    return w * h\n\nprint(area(3, 5) + area(2, 2))\n```\n\nWhat number does this program print?",
+              "answer": 19,
+              "tolerance": 0,
+              "explanation": "`area(3, 5)` gives back 15 and `area(2, 2)` gives back 4. Each call is replaced by the value it returns, so Python calculates 15 + 4 = 19."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "```python\ndef minus(a, b):\n    return a - b\n\nprint(minus(3, 10))\n```\n\nWhat does this print?",
+              "choices": [
+                "7",
+                "-7",
+                "13",
+                "An error, because 3 is smaller than 10"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "This would be correct for `minus(10, 3)`. The order matters: the first value goes to `a` and the second goes to `b`.",
+                "Correct! `a` gets 3 and `b` gets 10, so `a - b` is 3 - 10 = -7.",
+                "That is `a + b`. The body uses minus, not plus.",
+                "Python can subtract a bigger number from a smaller one. The answer is just a negative number."
+              ],
+              "explanation": "Values are matched to parameters by position: the first value goes to the first parameter. So `a = 3`, `b = 10`, and `3 - 10 = -7`."
+            },
+            {
+              "kind": "explain",
+              "markdown": "A function body can contain any code you already know, such as `if`/`else` or a `for` loop. When Python reaches a `return`, the function **stops right away** and gives back that value. That is why you can put a different `return` in each branch of an `if`:\n\n```python\ndef bigger(a, b):\n    if a > b:\n        return a\n    else:\n        return b\n```\n\n`bigger(4, 9)` gives back 9."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "```python\ndef check(age):\n    if age >= 18:\n        return \"adult\"\n    else:\n        return \"child\"\n\nprint(check(12))\n```\n\nWhat does this print?",
+              "choices": [
+                "child",
+                "adult",
+                "adult child",
+                "age"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! 12 >= 18 is False, so the `else` branch runs and returns \"child\".",
+                "\"adult\" is returned only when the comparison is True. 12 >= 18 is False.",
+                "Only one branch runs, and `return` stops the function right away. So you never get both words.",
+                "`age` is the parameter's name. Its value is 12. The function returns one of the two words, not the name of the parameter."
+              ],
+              "explanation": "`age` is 12. The comparison `12 >= 18` is False, so Python runs the `else` branch, which returns \"child\"."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Now let's use a function together with a list and a loop:\n\n```python\ndef total(prices):\n    s = 0\n    for p in prices:\n        s = s + p\n    return s\n\nprint(total([4, 10, 6]) * 2)\n```\n\nWhat number does this program print?",
+              "answer": 40,
+              "tolerance": 0,
+              "explanation": "Inside the function, `s` goes 0 → 4 → 14 → 20, so `total([4, 10, 6])` gives back 20. The call is replaced by 20, and 20 * 2 = 40."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real-world-python",
+      "title": "Python for Real Tasks",
+      "summary": "Combine everything so far to work with user input, text, and repeated-until-done logic in small practical programs.",
+      "lessons": [
+        {
+          "id": "input-and-conversion",
+          "title": "Asking the User with input()",
+          "objective": "Read text with input(), convert it to a number with int(), and explain why \"5\" + \"5\" differs from 5 + 5.",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Before we start, make a guess. What does this line show on screen?\n\n```python\nprint(\"5\" + \"5\")\n```",
+              "choices": [
+                "10",
+                "55",
+                "An error message",
+                "5 + 5"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "That's a good guess, but look at the quotes. \"5\" in quotes is text, not a number, so Python doesn't do math here.",
+                "Correct! Both values are text, so `+` sticks them together: \"5\" then \"5\" makes \"55\".",
+                "Python can use `+` on two pieces of text, so there's no error. It joins them.",
+                "The quotes go around each \"5\", not around the whole `5 + 5`, so Python doesn't print those characters."
+              ],
+              "explanation": "Values in quotes are text (strings). When you use `+` on two strings, Python joins them end to end, so the result is \"55\". This lesson explains why that matters when your program asks the user a question."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Until now, our programs always used values we wrote into the code ourselves. With `input()`, a program can **ask the user** for something. Python shows a message, waits for the user to type an answer and press Enter, and then gives back what they typed.\n\n```python\nname = input(\"What is your name? \")\nprint(\"Hello, \" + name)\n```\nIf the user types `Ada`, the program prints `Hello, Ada`."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Here is the key rule: `input()` **always gives back text** (a string), even if the user types digits. If the user types `12`, Python stores it as the text `\"12\"`, not the number `12`. To Python, `\"12\"` is just the character 1 followed by the character 2."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "```python\nage = input(\"How old are you? \")\n```\nThe user types `12` and presses Enter. What is stored in `age`?",
+              "choices": [
+                "The number 12",
+                "The text \"12\"",
+                "Nothing, because the user must type a word",
+                "The text \"How old are you? \""
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "This is the most common mistake! `input()` doesn't check whether you typed digits. It always gives back text.",
+                "Right! Whatever the user types, `input()` gives it back as a string.",
+                "`input()` accepts any characters, including digits.",
+                "That's the message shown to the user. The variable gets the user's answer, not the message."
+              ],
+              "explanation": "`input()` always returns a string. So `age` holds the text \"12\", even though it looks like a number."
+            },
+            {
+              "kind": "explain",
+              "markdown": "This is why `\"5\" + \"5\"` and `5 + 5` give different results. With **text**, `+` *joins*: `\"5\" + \"5\"` gives `\"55\"`. With **numbers**, `+` *adds*: `5 + 5` gives `10`.\n\nTo turn text into a whole number, use `int()`: `int(\"5\")` gives the number `5`. Now we can do math with it."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "What number does this program print?\n\n```python\nx = int(\"7\")\ny = int(\"8\")\nprint(x + y)\n```",
+              "answer": 15,
+              "tolerance": 0,
+              "explanation": "`int(\"7\")` gives the number 7 and `int(\"8\")` gives the number 8. Both are numbers, so `+` adds them: 7 + 8 = 15. (Without `int()`, you would get \"78\".)"
+            },
+            {
+              "kind": "fill",
+              "prompt": "Which Python function turns the text \"42\" into the whole number 42? (Write just its name.)",
+              "acceptedAnswers": [
+                "int",
+                "int()"
+              ],
+              "explanation": "`int()` converts text that holds a whole number, like \"42\", into the number 42."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "```python\nn = input(\"Pick a number: \")\n```\nThe user types `5`. Which line prints `10`?",
+              "choices": [
+                "`print(n + n)`",
+                "`print(int(n) + int(n))`",
+                "`print(int(n + n))`",
+                "`print(\"n\" + \"n\")`"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "`n` is the text \"5\", so `n + n` joins the text and prints 55.",
+                "Correct! Each `int(n)` gives the number 5, and 5 + 5 = 10.",
+                "Watch the order. `n + n` runs first and joins the text to make \"55\". Then `int()` turns that into the number 55.",
+                "These are the letters \"n\" in quotes, not the variable. This prints nn."
+              ],
+              "explanation": "You need to convert *before* adding. `int(n) + int(n)` adds the numbers 5 and 5, so it prints 10. If you join first, you get 55."
+            },
+            {
+              "kind": "explain",
+              "markdown": "People usually do both steps on one line:\n```python\nage = int(input(\"How old are you? \"))\n```\nPython works from the inside out. `input()` runs first and gets the text. Then `int()` turns that text into a number. Be careful: `int()` only works on text that looks like a whole number. `int(\"hello\")` or `int(\"3.5\")` stops the program with an error."
+            },
+            {
+              "kind": "order",
+              "prompt": "A program asks for your age and shows your age next year. Put the steps in the order they happen.",
+              "items": [
+                "Python shows the message and waits for the user to type",
+                "The user types 20 and input() gives back the text \"20\"",
+                "int() turns the text \"20\" into the number 20",
+                "Python adds 1 to get the number 21",
+                "print() shows 21 on screen"
+              ],
+              "explanation": "Each step needs the result of the step before it. First Python asks, then it gets the text, then converts it to a number, then does the math, and finally prints the answer."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A shop program asks for a price and a quantity:\n\n```python\nprice = int(input(\"Price: \"))\nqty = int(input(\"How many? \"))\ntotal = price * qty\nif total > 20:\n    print(total - 5)\nelse:\n    print(total)\n```\nThe user types `4` for the price and `6` for the quantity. What number is printed?",
+              "answer": 19,
+              "tolerance": 0,
+              "explanation": "`int()` turns both answers into numbers: price = 4 and qty = 6. total = 4 × 6 = 24. Since 24 > 20 is True, the program prints 24 − 5 = 19."
+            }
+          ]
+        },
+        {
+          "id": "while-loops-until-done",
+          "title": "while Loops: Repeat Until Done",
+          "objective": "Write a while loop that stops when a condition becomes False and spot a loop that would never stop.",
+          "estMinutes": 7,
+          "steps": [
+            {
+              "kind": "explain",
+              "markdown": "Picture filling a bucket with a small cup. You don't know ahead of time how many cups it will take. You just keep pouring **while** the bucket is not full.\n\nA `for` loop with `range()` works best when you know the count in advance. A **`while` loop** repeats as long as a condition is `True`. When the condition becomes `False`, it stops."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which task fits a `while` loop better than a `for` loop with `range()`?",
+              "choices": [
+                "Print \"Hello\" exactly 5 times",
+                "Keep asking for a password until the user types the right one",
+                "Print each item in a list of 4 fruits",
+                "Print the numbers from 1 to 100"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "You know the count here (5), so `for i in range(5)` is a natural fit.",
+                "Yes! You can't know how many tries the user will need, so you repeat until a condition changes.",
+                "A `for` loop visits each list item directly. There is no unknown stopping point.",
+                "The count is known (100 numbers), so `for` with `range()` works well."
+              ],
+              "explanation": "A `while` loop is the right tool when you repeat until something happens, and you don't know in advance how many times that will take."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Here is a `while` loop:\n\n```python\ncount = 1\nwhile count <= 3:\n    print(count)\n    count = count + 1\n```\n\nPython **checks** the condition. If it is `True`, it runs the indented body, then goes back and checks again. The loop prints 1, 2, 3. When `count` becomes 4, `4 <= 3` is `False`, so the loop stops."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "How many numbers does this program print?\n\n```python\nn = 10\nwhile n > 0:\n    print(n)\n    n = n - 3\n```",
+              "answer": 4,
+              "tolerance": 0,
+              "explanation": "It prints 10, 7, 4 and 1. After 1, `n` becomes -2, so `n > 0` is `False` and the loop stops. That makes 4 numbers."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these steps in the order Python runs them for this code:\n\n```python\ncount = 2\nwhile count <= 3:\n    print(count)\n    count = count + 1\n```",
+              "items": [
+                "Check `2 <= 3`: True",
+                "Print 2",
+                "`count` becomes 3",
+                "Check `3 <= 3`: True",
+                "Print 3",
+                "`count` becomes 4",
+                "Check `4 <= 3`: False, so the loop stops"
+              ],
+              "explanation": "Each pass is: check the condition, run the body, update the variable. Then Python checks again. The loop ends at the first check that gives `False`."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Watch out: if nothing in the body moves the condition toward `False`, the loop **never stops**. This is called an **infinite loop**.\n\n```python\ncount = 1\nwhile count <= 3:\n    print(count)\n```\n\nHere `count` stays 1 forever, so this prints 1 again and again. A good `while` loop always changes something that the condition depends on."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which of these loops would **never stop**?",
+              "choices": [
+                "`x = 5` then `while x > 0:` with body `x = x - 1`",
+                "`x = 5` then `while x > 0:` with body `x = x + 1`",
+                "`x = 5` then `while x < 10:` with body `x = x + 1`",
+                "`x = 0` then `while x > 0:` with body `x = x + 1`"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "`x` goes 5, 4, 3, 2, 1, 0. At 0, `x > 0` is False, so it stops.",
+                "Right! `x` keeps growing (6, 7, 8...), so `x > 0` is always True and the loop runs forever.",
+                "`x` goes up to 10. Then `x < 10` is False, so it stops.",
+                "This one is tricky but it is safe. `0 > 0` is False at the very first check, so the body runs zero times."
+              ],
+              "explanation": "A loop never stops when the update moves the variable *away* from making the condition False. Here, adding 1 to a positive `x` keeps `x > 0` True forever."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "You save 6 coins each day. What is the value of `money` after this loop ends?\n\n```python\nmoney = 0\nwhile money < 20:\n    money = money + 6\n```",
+              "answer": 24,
+              "tolerance": 0,
+              "explanation": "`money` goes 0 → 6 → 12 → 18 → 24. At 18 the condition `18 < 20` is still True, so it adds 6 one more time. At 24, `24 < 20` is False, so the loop stops at 24. That is past 20, not exactly 20."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Fill in the blank so this loop prints \"Try again\" exactly 3 times and then stops:\n\n```python\ntries = 0\nwhile tries < 3:\n    print(\"Try again\")\n    tries = ____\n```",
+              "acceptedAnswers": [
+                "tries + 1",
+                "tries+1",
+                "1 + tries",
+                "1+tries",
+                "tries +1",
+                "tries+ 1"
+              ],
+              "explanation": "`tries = tries + 1` makes `tries` go 0 → 1 → 2 → 3. When it reaches 3, `3 < 3` is False and the loop stops after 3 prints."
+            },
+            {
+              "kind": "explain",
+              "markdown": "`while` loops work well with `input()`. You keep asking until you get the answer you need:\n\n```python\nanswer = \"\"\nwhile answer != \"yes\":\n    answer = input(\"Ready? \")\nprint(\"Let's go!\")\n```\n\n`!=` means \"is not equal to\". The user's new answer is the thing that changes the condition. So the loop stops as soon as they type `yes`."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "In this guessing game, the user types `3`, then `9`, then `7`. How many times does `input()` ask for a guess?\n\n```python\nsecret = 7\nguess = 0\nwhile guess != secret:\n    guess = int(input(\"Guess: \"))\nprint(\"Correct!\")\n```",
+              "answer": 3,
+              "tolerance": 0,
+              "explanation": "First check: `0 != 7` is True, so it asks and gets 3. `3 != 7` is True, so it asks and gets 9. `9 != 7` is True, so it asks and gets 7. Now `7 != 7` is False, so the loop stops. That is 3 questions."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "You want a countdown that prints `3`, `2`, `1` and then `Go!`. Which version does this correctly?\n\n**Version A**\n```python\nn = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint(\"Go!\")\n```\n**Version B**\n```python\nn = 3\nwhile n > 0:\n    print(n)\nprint(\"Go!\")\n```\n**Version C**\n```python\nn = 3\nwhile n >= 0:\n    print(n)\n    n = n - 1\nprint(\"Go!\")\n```\n**Version D**\n```python\nn = 3\nwhile n < 0:\n    print(n)\n    n = n - 1\nprint(\"Go!\")\n```",
+              "choices": [
+                "Version A",
+                "Version B",
+                "Version C",
+                "Version D"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! It prints 3, 2, 1. When `n` becomes 0, `0 > 0` is False, so it stops and prints Go!",
+                "`n` never changes, so `n > 0` stays True. This is an infinite loop that prints 3 forever.",
+                "Close, but `>=` lets 0 through too. It prints 3, 2, 1, 0 before Go!",
+                "`3 < 0` is False at the first check, so the body never runs. It only prints Go!"
+              ],
+              "explanation": "A good `while` loop needs two things. The condition must be True exactly for the values you want (3, 2, 1). The body must also change `n` so the condition finally becomes False."
+            }
+          ]
+        },
+        {
+          "id": "working-with-text",
+          "title": "Working with Text Strings",
+          "objective": "Use string methods like lower(), split(), and the in keyword to clean and search a piece of text.",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "explain",
+              "markdown": "Imagine a quiz app that asks: *\"Do you want to play again?\"* One person types `yes`, another types `Yes`, and a third types `YES`. All three mean the same thing. But Python compares text **letter by letter**, and to Python a capital `Y` and a small `y` are different characters. In this lesson you will learn to **clean** text and **search** inside it."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "What does this program print?\n\n```python\nanswer = \"Yes\"\nprint(answer == \"yes\")\n```",
+              "choices": [
+                "True",
+                "False",
+                "Yes",
+                "An error"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "They mean the same word to a person, but Python sees `Y` and `y` as different characters.",
+                "Correct! `\"Yes\"` and `\"yes\"` are not equal because one starts with a capital letter.",
+                "`==` does not print the text. It compares two values and gives `True` or `False`.",
+                "Comparing two strings with `==` is allowed. It just gives `True` or `False`."
+              ],
+              "explanation": "String comparison is case-sensitive. `\"Yes\"` and `\"yes\"` differ in the first letter, so the result is `False`."
+            },
+            {
+              "kind": "explain",
+              "markdown": "To fix this, we can make all letters small with the **method** `lower()`. A method is a tool that belongs to a value. You use it with a dot: `text.lower()`.\n\n```python\nanswer = \"YeS\"\nclean = answer.lower()\nprint(clean)   # yes\n```\n`lower()` gives back a **new** string. The original `answer` is still `\"YeS\"`, so we save the result in a variable."
+            },
+            {
+              "kind": "fill",
+              "prompt": "What does `print(\"PyThOn 3\".lower())` show on screen?",
+              "acceptedAnswers": [
+                "python 3",
+                "\"python 3\"",
+                "'python 3'"
+              ],
+              "explanation": "`lower()` turns every capital letter into a small letter. The space and the digit `3` have no capital form, so they stay the same: `python 3`."
+            },
+            {
+              "kind": "explain",
+              "markdown": "To **search** inside text, use the keyword `in`. It gives `True` if the small text appears anywhere inside the bigger text.\n\n```python\nprint(\"cat\" in \"concatenate\")   # True\nprint(\"dog\" in \"concatenate\")   # False\n```\nThe letters must appear together, in the same order, and with the same capitals and small letters."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "What does this program print?\n\n```python\ntext = \"I love Mangoes\"\nprint(\"mango\" in text)\n```",
+              "choices": [
+                "True, because \"mango\" is inside \"Mangoes\"",
+                "False",
+                "True, because `in` ignores capital letters",
+                "An error, because \"mango\" is not a full word in the text"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "Close! But the text has `Mango` with a capital M, and `in` checks letters exactly.",
+                "Correct! The text contains `Mango`, not `mango`. To find it, first use `text.lower()`.",
+                "`in` does not ignore case. Capital `M` and small `m` are different.",
+                "`in` can find part of a word, and it never gives an error just because the text is missing. It gives `False`."
+              ],
+              "explanation": "`in` is case-sensitive. `\"mango\" in text.lower()` would give `True`, because `text.lower()` is `\"i love mangoes\"`."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Sometimes we want the separate **words** of a sentence. The method `split()` cuts the text at the spaces and gives back a **list** of words.\n\n```python\nwords = \"red green blue\".split()\nprint(words)      # ['red', 'green', 'blue']\nprint(words[0])   # red\n```\nBecause the result is a list, you can use `len()`, indexes, and `for` loops on it, just like any list."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "What number does this program print?\n\n```python\nsentence = \"we cook rice and beans every day\"\nwords = sentence.split()\nprint(len(words))\n```",
+              "answer": 7,
+              "tolerance": 0,
+              "explanation": "`split()` gives `['we', 'cook', 'rice', 'and', 'beans', 'every', 'day']`. That list has 7 items, so `len(words)` is 7. Note that `len(sentence)` would count characters instead."
+            },
+            {
+              "kind": "order",
+              "prompt": "A chat program should say \"Calling for help!\" if the word *help* appears in a message, written in any mix of capital and small letters. Put the lines in the correct order.",
+              "items": [
+                "message = input(\"Type a message: \")",
+                "clean = message.lower()",
+                "words = clean.split()",
+                "if \"help\" in words:",
+                "    print(\"Calling for help!\")"
+              ],
+              "explanation": "First get the text, then make it all small letters, then split the clean text into words, then check whether \"help\" is in the list of words, and only then print. Each line uses the result of the line before it."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Combine everything! What number does this program print?\n\n```python\ntext = \"The cat saw the dog and THE bird\"\nwords = text.lower().split()\ncount = 0\nfor w in words:\n    if w == \"the\":\n        count = count + 1\nprint(count)\n```",
+              "answer": 3,
+              "tolerance": 0,
+              "explanation": "`text.lower()` gives `\"the cat saw the dog and the bird\"`. `split()` turns this into a list of 8 words. The loop finds `\"the\"` three times: `The`, `the`, and `THE` all became `the`. Without `lower()`, the count would be only 1."
+            }
+          ]
+        },
+        {
+          "id": "mini-project-shopping-total",
+          "title": "Mini Project: Shopping Bill Calculator",
+          "objective": "Combine a list, a loop, a function, and an if decision to compute a shopping total with a discount.",
+          "estMinutes": 8,
+          "steps": [
+            {
+              "kind": "explain",
+              "markdown": "You are at a small shop. Your basket has items costing **12**, **30**, **8** and **50**. The shop has a rule: *if your bill is 100 or more, you get 10% off.*\n\nIn this project you will make Python do this job for you. You will use what you already know: a **list**, a **for loop**, an **if** decision and a **function**."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "First, Python needs to remember all four prices. What is the best way to store them?",
+              "choices": [
+                "`prices = [12, 30, 8, 50]`",
+                "`prices = 12, 30, 8, 50` written as four separate `print()` lines",
+                "`prices = \"12 30 8 50\"`",
+                "`price = 12` and then `price = 30`, `price = 8`, `price = 50`"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! A list keeps many values together, and a loop can visit each one.",
+                "`print()` only shows values on screen. It does not store them for later.",
+                "This is one piece of text. `\"12\" + \"30\"` joins text, so you can't add these as numbers.",
+                "Each new value replaces the old one, so at the end only 50 is left."
+              ],
+              "explanation": "A list holds many values in one place, in order. Later, a for loop can visit each price and add it up."
+            },
+            {
+              "kind": "explain",
+              "markdown": "To add up a list, start with a running total of 0. Then add each item to it:\n\n```python\nprices = [12, 30, 8, 50]\ntotal = 0\nfor p in prices:\n    total = total + p\nprint(total)\n```\n\nEach time the loop runs, `p` is the next price, and `total` gets bigger. After the last item, `total` holds the sum."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "What does this program print?\n\n```python\nprices = [5, 20, 15]\ntotal = 0\nfor p in prices:\n    total = total + p\nprint(total)\n```",
+              "answer": 40,
+              "tolerance": 0,
+              "explanation": "total goes 0 → 5 → 25 → 40. The print comes after the loop, so it shows only the final value: 40."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A friend writes this code, but the answer is wrong:\n\n```python\nprices = [5, 20, 15]\nfor p in prices:\n    total = 0\n    total = total + p\nprint(total)\n```\n\nWhat does it print?",
+              "choices": [
+                "40",
+                "15",
+                "0",
+                "5"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "That would be right if `total = 0` ran only once, before the loop. Here it runs on every pass.",
+                "Correct! `total` is set back to 0 on every pass, so only the last price (15) stays.",
+                "`total` is reset to 0 at the start of each pass, but then the price is added, so it is not 0 at the end.",
+                "5 is the first price. The loop goes on and visits 20 and 15 after it."
+              ],
+              "explanation": "Because `total = 0` is inside the loop, it is reset on every pass. After the last pass, total is 0 + 15 = 15. The running total must start at 0 once, **before** the loop."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Now we add the discount rule. We put it in a function so we can use it for any bill:\n\n```python\ndef apply_discount(total):\n    if total >= 100:\n        return total * 0.9\n    else:\n        return total\n```\n\nMultiplying by 0.9 keeps 90% of the price, which is the same as taking 10% off. If the total is less than 100, the function gives back the total unchanged."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Using the `apply_discount` function above, what is the value of `apply_discount(120)`?",
+              "answer": 108,
+              "tolerance": 0.01,
+              "explanation": "120 >= 100 is True, so the function returns 120 * 0.9 = 108. (Python may show it as 108.0.)"
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Suppose someone changes the condition to `if total > 100:`. Your basket total is exactly 100. What does `apply_discount(100)` return now?",
+              "choices": [
+                "90.0",
+                "100",
+                "10.0",
+                "An error"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "That would be true with `>=`. With `>`, 100 is not *greater than* 100.",
+                "Correct! `100 > 100` is False, so the else branch returns 100 unchanged.",
+                "10 is the size of the discount, not the bill. And here no discount is given at all.",
+                "The code is valid. The comparison is just False, so the else branch runs."
+              ],
+              "explanation": "`>` means strictly greater. Since 100 > 100 is False, no discount is applied. The shop rule says \"100 or more\", so `>=` is the right choice. Small details in comparisons change the result!"
+            },
+            {
+              "kind": "fill",
+              "prompt": "Inside a function, which keyword sends a value back to the place where the function was called?",
+              "acceptedAnswers": [
+                "return",
+                "return statement"
+              ],
+              "explanation": "`return` ends the function and gives back a value. `print()` only shows a value on screen; it does not give it back for later use."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put the steps of the bill calculator in order. Each step needs the result of the step before it.",
+              "items": [
+                "Store the prices in a list",
+                "Set total to 0, then loop over the list, adding each price",
+                "Pass the finished total to `apply_discount()`",
+                "Print the value the function returns"
+              ],
+              "explanation": "You need the list before you can loop over it. You need the full total before checking the discount. And you can only print the final bill after the function returns it."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Here is everything together in one function. A different shop takes **15 off** for bills of 100 or more. What does this program print?\n\n```python\ndef bill(prices):\n    total = 0\n    for p in prices:\n        total = total + p\n    if total >= 100:\n        total = total - 15\n    return total\n\nprint(bill([45, 30, 15, 20]))\n```",
+              "answer": 95,
+              "tolerance": 0,
+              "explanation": "The loop adds 45 + 30 + 15 + 20 = 110. Since 110 >= 100 is True, total becomes 110 - 15 = 95. The function returns 95 and print shows it. You combined a list, a loop, an if and a function!"
             }
           ]
         }

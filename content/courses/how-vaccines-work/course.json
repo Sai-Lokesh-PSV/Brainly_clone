@@ -5,6 +5,8 @@
   "level": "beginner",
   "language": "en",
   "prerequisites": [],
+  "category": "Health",
+  "next": [],
   "units": [
     {
       "id": "unit-body-defenses",

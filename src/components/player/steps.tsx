@@ -163,6 +163,7 @@ export function OrderStepView({ step, stepKey, status, onCheck }: QuestionProps<
         {shown.map((itemIdx, pos) => (
           <li
             key={itemIdx}
+            data-item={itemIdx}
             className={`flex items-center gap-3.5 rounded-[10px] border-[1.5px] px-4 py-3 ${
               locked ? "border-good bg-good-soft" : "border-line bg-surface"
             }`}
@@ -170,7 +171,10 @@ export function OrderStepView({ step, stepKey, status, onCheck }: QuestionProps<
             <span className="flex h-7 w-7 flex-none items-center justify-center rounded-md border border-line font-mono text-xs text-muted">
               {pos + 1}
             </span>
-            <span className="flex-1 text-lg">{step.items[itemIdx]}</span>
+            {/* Code keeps its indentation on one line and scrolls inside the row on narrow screens. */}
+            <span className="order-item min-w-0 flex-1 overflow-x-auto text-lg">
+              <Markdown>{step.items[itemIdx]}</Markdown>
+            </span>
             {!answered && (
               <span className="flex gap-1">
                 <button

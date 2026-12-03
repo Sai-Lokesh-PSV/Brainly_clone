@@ -68,7 +68,7 @@ export function RequestTopic() {
   const [showLog, setShowLog] = useState(false);
   const refreshed = useRef(false);
 
-  // Only show the box when the server can generate (hidden on the static build).
+  // Only show the box when Claude is available (CLI or API key).
   useEffect(() => {
     fetchServerFeatures().then((f) => {
       if (f.generation) {

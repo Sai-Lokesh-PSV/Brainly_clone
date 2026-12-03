@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-/** What the server can do. On the static build /api doesn't exist, so everything is off. */
+/** What the server can do right now: both features need Claude (the CLI or an API key). */
 export type ServerFeatures = { generation: boolean; hints: boolean };
 
 const OFF: ServerFeatures = { generation: false, hints: false };

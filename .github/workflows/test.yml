@@ -34,7 +34,7 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: End-to-end tests (static site + server mode with a fake Claude CLI)
+      - name: End-to-end tests (the app, with a fake Claude CLI)
         run: npm run test:e2e
 
       - uses: actions/upload-artifact@v4

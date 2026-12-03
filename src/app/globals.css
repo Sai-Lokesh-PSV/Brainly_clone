@@ -81,7 +81,7 @@ body {
 .prose-lite li { margin: 0.25rem 0; }
 .prose-lite strong { font-weight: 650; }
 .prose-lite em { font-style: italic; }
-.prose-lite code { background: var(--line); padding: 0 0.3rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.88em; }
+.prose-lite code { background: var(--line); padding: 0 0.3rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.88em; white-space: pre-wrap; }
 /* Code blocks (e.g. Python lessons): mono on a card, scroll sideways inside the card, never the page. */
 .prose-lite pre {
   margin: 0.75rem 0;
@@ -99,5 +99,8 @@ body {
   color: var(--ink);
   tab-size: 4;
 }
-.prose-lite pre code { background: none; padding: 0; border-radius: 0; font-size: inherit; }
+.prose-lite pre code { background: none; padding: 0; border-radius: 0; font-size: inherit; white-space: pre; }
 .prose-lite .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+
+/* Ordering questions with code: keep each line's indentation on one line; the row scrolls. */
+.order-item .prose-lite code { white-space: pre; }

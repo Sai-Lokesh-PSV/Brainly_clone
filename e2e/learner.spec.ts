@@ -80,9 +80,6 @@ test("a wrong answer freezes the question until Try again; Show answer reveals a
   await expect(main.getByRole("button", { name: "Check" })).toHaveCount(0);
   await expect(main.getByRole("radio").first()).toBeDisabled();
   await expect(main.getByRole("button", { name: "Continue" })).toHaveCount(0);
-  // No server on the static site, so no AI hint button.
-  await page.waitForLoadState("networkidle");
-  await expect(main.getByRole("button", { name: "Explain it differently" })).toHaveCount(0);
 
   await main.getByRole("button", { name: "Try again" }).click();
   await expect(main.getByRole("radio").first()).toBeEnabled();
@@ -248,8 +245,43 @@ test("unknown pages show a 404", async ({ page }) => {
   expect(res2?.status()).toBe(404);
 });
 
-test("the request box is hidden on the static site", async ({ page }) => {
+// ---------------------------------------------------------------- connected courses
+test("the home page groups courses by category", async ({ page }) => {
   await page.goto("/");
-  await page.waitForLoadState("networkidle");
-  await expect(page.getByRole("heading", { name: "What do you want to learn?" })).toHaveCount(0);
+  for (const category of new Set(courses.map((c) => c.category))) {
+    const section = page.getByRole("region", { name: category });
+    await expect(section).toBeVisible();
+    for (const c of courses.filter((x) => x.category === category)) {
+      await expect(section.getByRole("link", { name: new RegExp(c.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) })).toBeVisible();
+    }
+  }
+});
+
+test("course pages link forward (Up next) and back (Builds on)", async ({ page }) => {
+  const from = courses.find((c) => c.next.length > 0)!;
+  const to = courses.find((c) => c.slug === from.next[0])!;
+  await page.goto(`/courses/${from.slug}/`);
+  await page.getByRole("navigation", { name: "Up next" }).getByRole("link", { name: new RegExp(to.title.split(":")[0]) }).click();
+  await expect(page).toHaveURL(new RegExp(`/courses/${to.slug}/$`));
+  await expect(page.getByRole("navigation", { name: "Builds on" }).getByRole("link", { name: new RegExp(from.title.split(":")[0]) })).toBeVisible();
+});
+
+test("finishing every lesson completes the course and suggests what's next", async ({ page }) => {
+  const course = [...courses].filter((c) => c.next.length > 0).sort((a, b) => lessonsOf(a).length - lessonsOf(b).length)[0];
+  const lessons = lessonsOf(course);
+  for (const [i, lesson] of lessons.entries()) {
+    await page.goto(`/courses/${course.slug}/${lesson.id}/`);
+    await playLesson(page, lesson, i === lessons.length - 1 ? "Course" : "Lesson");
+  }
+  const next = courses.find((c) => c.slug === course.next[0])!;
+  await page.getByRole("link", { name: new RegExp(`Up next: ${next.title.split(":")[0]}`) }).click();
+  await expect(page).toHaveURL(new RegExp(`/courses/${next.slug}/$`));
+});
+
+test("the last lesson alone doesn't claim the course is complete", async ({ page }) => {
+  const course = courses.find((c) => lessonsOf(c).length >= 2)!;
+  const last = lessonsOf(course).at(-1)!;
+  await page.goto(`/courses/${course.slug}/${last.id}/`);
+  await playLesson(page, last);
+  await expect(page.getByText(/still open in this course/)).toBeVisible();
 });

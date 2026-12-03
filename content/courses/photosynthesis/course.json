@@ -5,6 +5,10 @@
   "level": "beginner",
   "language": "en",
   "prerequisites": [],
+  "category": "Science",
+  "next": [
+    "how-vaccines-work"
+  ],
   "units": [
     {
       "id": "unit-what-plants-need",

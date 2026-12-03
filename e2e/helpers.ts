@@ -11,7 +11,7 @@ export const courses: Course[] = fs
 
 export const lessonsOf = (c: Course) => c.units.flatMap((u) => u.lessons);
 
-/** Fails the test on any uncaught page error or console error (except the static build's /api probe). */
+/** Fails the test on any uncaught page error or console error (404s are checked separately). */
 export function watchErrors(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
@@ -41,12 +41,13 @@ export async function answerCorrectly(page: Page, step: Step) {
       await main.getByLabel("Your answer").fill(step.acceptedAnswers[0]);
       break;
     case "order": {
-      // Move each item up into its correct slot.
+      // Move each item up into its correct slot. Items carry data-item = their index in the
+      // correct order, so this works whatever they render as (code, math…).
+      const order = () => main.locator("ol > li").evaluateAll((els) => els.map((e) => Number((e as HTMLElement).dataset.item)));
       for (let target = 0; target < step.items.length; target++) {
         for (let guard = 0; guard < step.items.length; guard++) {
-          const texts = await main.locator("ol > li span.flex-1").allInnerTexts();
-          const at = texts.findIndex((t) => t.trim() === step.items[target].trim());
-          expect(at, `item "${step.items[target]}" on screen`).toBeGreaterThanOrEqual(0);
+          const at = (await order()).indexOf(target);
+          expect(at, `item ${target} on screen`).toBeGreaterThanOrEqual(0);
           if (at === target) break;
           await main.locator("ol > li").nth(at).getByRole("button", { name: "Move up" }).click();
         }
@@ -61,7 +62,7 @@ export async function answerCorrectly(page: Page, step: Step) {
 }
 
 /** Plays a whole lesson, answering every question right first time. */
-export async function playLesson(page: Page, lesson: Lesson) {
+export async function playLesson(page: Page, lesson: Lesson, expectHeading: "Lesson" | "Course" = "Lesson") {
   for (let i = 0; i < lesson.steps.length; i++) {
     const step = lesson.steps[i];
     await expect(page.getByText(`Step ${i + 1} of ${lesson.steps.length}`)).toBeVisible();
@@ -69,7 +70,7 @@ export async function playLesson(page: Page, lesson: Lesson) {
     await page.getByRole("button", { name: i + 1 === lesson.steps.length ? "Finish" : "Continue" }).click();
   }
   const q = lesson.steps.filter((s) => s.kind !== "explain").length;
-  await expect(page.getByRole("heading", { name: /Lesson complete/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: new RegExp(`${expectHeading} complete`) })).toBeVisible();
   await expect(page.getByText(`${q}/${q}`)).toBeVisible();
 }
 

@@ -12,7 +12,7 @@ type State = { kind: "idle" } | { kind: "loading" } | { kind: "done"; hint: stri
 
 /**
  * "Explain it differently": asks the server for a hint aimed at the learner's wrong answer.
- * Renders nothing on the static site, where there is no server.
+ * Renders nothing when Claude is not available.
  */
 export function HintButton({ state, onClick }: { state: State; onClick: () => void }) {
   if (state.kind === "done") return null;

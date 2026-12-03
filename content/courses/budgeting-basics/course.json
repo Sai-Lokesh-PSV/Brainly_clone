@@ -7,6 +7,10 @@
   "prerequisites": [
     "Basic arithmetic: adding, subtracting, and simple percentages"
   ],
+  "category": "Money",
+  "next": [
+    "supply-and-demand"
+  ],
   "units": [
     {
       "id": "unit-know-your-money",

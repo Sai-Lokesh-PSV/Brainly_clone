@@ -5,6 +5,10 @@
   "level": "beginner",
   "language": "en",
   "prerequisites": [],
+  "category": "Science",
+  "next": [
+    "photosynthesis"
+  ],
   "units": [
     {
       "id": "light-and-color",

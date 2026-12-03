@@ -27,8 +27,7 @@ function texts(step: Step): [string, string][] {
     case "mcq": return [["prompt", step.prompt], ...step.choices.map((c, i): [string, string] => [`choice ${i}`, c]), ...step.feedback.map((f, i): [string, string] => [`feedback ${i}`, f]), ["explanation", step.explanation]];
     case "numeric": return [["prompt", step.prompt], ["explanation", step.explanation]];
     case "fill": return [["prompt", step.prompt], ["explanation", step.explanation]];
-    // Order items are shown as plain text, not markdown.
-    case "order": return [["prompt", step.prompt], ["explanation", step.explanation]];
+    case "order": return [["prompt", step.prompt], ...step.items.map((t, i): [string, string] => [`item ${i}`, t]), ["explanation", step.explanation]];
   }
 }
 
@@ -148,6 +147,15 @@ describe.each(courses)("course $slug", ({ slug, course }) => {
       }
     }
     expect(problems).toEqual([]);
+  });
+
+  it("links only to other courses that exist", () => {
+    const known = new Set(courses.map((c) => c.slug));
+    for (const n of course.next) {
+      expect(known.has(n), `next "${n}" is not a course`).toBe(true);
+      expect(n, "links to itself").not.toBe(slug);
+    }
+    expect(new Set(course.next).size).toBe(course.next.length);
   });
 
   it("never has its answers given away by the fallback hint", () => {

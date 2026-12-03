@@ -7,13 +7,11 @@
     "dev": "next dev -H 127.0.0.1",
     "prebuild": "npm run validate",
     "build": "next build",
-    "build:static": "npm run validate && STATIC_EXPORT=1 next build",
     "start": "next start -H 127.0.0.1",
     "test": "vitest run",
     "validate": "tsx scripts/validate.ts",
     "gen": "tsx scripts/generate.ts",
-    "test:e2e:build": "rm -rf out-e2e && STATIC_EXPORT=1 next build && mv out out-e2e && next build",
-    "test:e2e": "npm run test:e2e:build && playwright test"
+    "test:e2e": "next build && playwright test"
   },
   "dependencies": {
     "katex": "^0.19.1",

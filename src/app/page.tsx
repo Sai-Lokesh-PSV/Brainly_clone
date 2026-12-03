@@ -1,14 +1,13 @@
 import { connection } from "next/server";
-import { allLessons, loadCourses } from "@/lib/content";
+import { allLessons, byCategory, loadCourses } from "@/lib/content";
 import { CourseCard } from "@/components/CourseCard";
 import { RequestTopic } from "@/components/RequestTopic";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export default async function Home() {
-  // Server mode: read the catalog on every request, so newly generated courses show up.
-  // Static export: prerender once.
-  if (process.env.STATIC_EXPORT !== "1") await connection();
+  // Read the catalog on every request, so newly generated courses show up.
+  await connection();
   const courses = loadCourses();
   const lessonTotal = courses.reduce((n, c) => n + allLessons(c).length, 0);
   return (
@@ -46,24 +45,36 @@ export default async function Home() {
               No courses yet. Request one above, or run <code className="font-mono">npm run gen -- &quot;Your topic&quot;</code>.
             </p>
           ) : (
-            <ul className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {courses.map((c) => {
-                const lessons = allLessons(c);
-                return (
-                  <li key={c.slug}>
-                    <CourseCard
-                      slug={c.slug}
-                      title={c.title}
-                      description={c.description}
-                      level={c.level}
-                      units={c.units.length}
-                      lessons={lessons.length}
-                      minutes={lessons.reduce((m, l) => m + l.estMinutes, 0)}
-                    />
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="mt-4 flex flex-col gap-12">
+              {byCategory(courses).map((group) => (
+                <section key={group.category} aria-labelledby={`cat-${group.category}`}>
+                  <div className="flex items-baseline gap-3">
+                    <h3 id={`cat-${group.category}`} className="font-display text-2xl tracking-[-0.015em]">
+                      {group.category}
+                    </h3>
+                    <Eyebrow>{group.courses.length} {group.courses.length === 1 ? "course" : "courses"}</Eyebrow>
+                  </div>
+                  <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {group.courses.map((c) => {
+                      const lessons = allLessons(c);
+                      return (
+                        <li key={c.slug}>
+                          <CourseCard
+                            slug={c.slug}
+                            title={c.title}
+                            description={c.description}
+                            level={c.level}
+                            units={c.units.length}
+                            lessons={lessons.length}
+                            minutes={lessons.reduce((m, l) => m + l.estMinutes, 0)}
+                          />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              ))}
+            </div>
           )}
         </section>
       </main>

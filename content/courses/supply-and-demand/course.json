@@ -5,6 +5,10 @@
   "level": "beginner",
   "language": "en",
   "prerequisites": [],
+  "category": "Money",
+  "next": [
+    "budgeting-basics"
+  ],
   "units": [
     {
       "id": "buyers-and-sellers",

@@ -4,7 +4,13 @@
   "description": "Build a gut feeling for chance: outcomes, events, and how to calculate the odds of everyday things.",
   "level": "beginner",
   "language": "en",
-  "prerequisites": ["Fractions"],
+  "prerequisites": [
+    "Fractions"
+  ],
+  "category": "Math",
+  "next": [
+    "intro-to-python"
+  ],
   "units": [
     {
       "id": "foundations",
@@ -17,13 +23,60 @@
           "objective": "List the possible outcomes of a simple experiment and pick out an event.",
           "estMinutes": 4,
           "steps": [
-            { "kind": "explain", "markdown": "You roll an ordinary six-sided die. Before it lands, you can't know the result, but you **can** list everything that might happen: 1, 2, 3, 4, 5 or 6." },
-            { "kind": "explain", "markdown": "Each possible result is called an **outcome**. The list of *all* outcomes is called the **sample space**." },
-            { "kind": "numeric", "prompt": "How many outcomes are in the sample space of one die roll?", "answer": 6, "tolerance": 0, "explanation": "The die can land on 1, 2, 3, 4, 5 or 6, which is 6 outcomes." },
-            { "kind": "explain", "markdown": "An **event** is a group of outcomes we care about. For example, \"roll an even number\" is the event $\\{2, 4, 6\\}$." },
-            { "kind": "mcq", "prompt": "Which outcomes make up the event \"roll a number greater than 4\"?", "choices": ["$\\{4, 5, 6\\}$", "$\\{5, 6\\}$", "$\\{1, 2, 3, 4\\}$", "$\\{6\\}$"], "correctIndex": 1, "feedback": ["4 is not *greater* than 4. It is equal to it.", "Yes: 5 and 6 are the only results above 4.", "Those are the numbers that are *not* greater than 4.", "5 is greater than 4 too."], "explanation": "\"Greater than 4\" means strictly above 4, so only 5 and 6 count." },
-            { "kind": "fill", "prompt": "The list of every possible outcome of an experiment is called the ______.", "acceptedAnswers": ["sample space", "samplespace", "outcome space"], "explanation": "The **sample space** contains every outcome that could happen." },
-            { "kind": "numeric", "prompt": "You flip a coin **twice**. The outcomes look like HH, HT, … How many outcomes are in the sample space?", "answer": 4, "tolerance": 0, "explanation": "HH, HT, TH and TT. Two choices for the first flip times two for the second gives $2 \\times 2 = 4$." }
+            {
+              "kind": "explain",
+              "markdown": "You roll an ordinary six-sided die. Before it lands, you can't know the result, but you **can** list everything that might happen: 1, 2, 3, 4, 5 or 6."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Each possible result is called an **outcome**. The list of *all* outcomes is called the **sample space**."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "How many outcomes are in the sample space of one die roll?",
+              "answer": 6,
+              "tolerance": 0,
+              "explanation": "The die can land on 1, 2, 3, 4, 5 or 6, which is 6 outcomes."
+            },
+            {
+              "kind": "explain",
+              "markdown": "An **event** is a group of outcomes we care about. For example, \"roll an even number\" is the event $\\{2, 4, 6\\}$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which outcomes make up the event \"roll a number greater than 4\"?",
+              "choices": [
+                "$\\{4, 5, 6\\}$",
+                "$\\{5, 6\\}$",
+                "$\\{1, 2, 3, 4\\}$",
+                "$\\{6\\}$"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "4 is not *greater* than 4. It is equal to it.",
+                "Yes: 5 and 6 are the only results above 4.",
+                "Those are the numbers that are *not* greater than 4.",
+                "5 is greater than 4 too."
+              ],
+              "explanation": "\"Greater than 4\" means strictly above 4, so only 5 and 6 count."
+            },
+            {
+              "kind": "fill",
+              "prompt": "The list of every possible outcome of an experiment is called the ______.",
+              "acceptedAnswers": [
+                "sample space",
+                "samplespace",
+                "outcome space"
+              ],
+              "explanation": "The **sample space** contains every outcome that could happen."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "You flip a coin **twice**. The outcomes look like HH, HT, … How many outcomes are in the sample space?",
+              "answer": 4,
+              "tolerance": 0,
+              "explanation": "HH, HT, TH and TT. Two choices for the first flip times two for the second gives $2 \\times 2 = 4$."
+            }
           ]
         },
         {
@@ -32,13 +85,71 @@
           "objective": "Calculate the probability of an event when all outcomes are equally likely.",
           "estMinutes": 5,
           "steps": [
-            { "kind": "mcq", "prompt": "A bag has 3 red marbles and 1 blue marble. You grab one without looking. Which is more likely?", "choices": ["Red", "Blue", "They are equally likely"], "correctIndex": 0, "feedback": ["Right: there are more red marbles to grab.", "There is only one blue marble against three red ones.", "Each *marble* is equally likely, but there are more red ones."], "explanation": "Three of the four marbles are red, so red is more likely." },
-            { "kind": "explain", "markdown": "When every outcome is equally likely, the probability of an event is:\n\n$$P(\\text{event}) = \\frac{\\text{outcomes in the event}}{\\text{total outcomes}}$$" },
-            { "kind": "numeric", "prompt": "Using the bag above (3 red, 1 blue), what is $P(\\text{red})$? You can answer as a fraction or a decimal.", "answer": 0.75, "tolerance": 0.001, "explanation": "3 red outcomes out of 4 total: $\\frac{3}{4} = 0.75$." },
-            { "kind": "explain", "markdown": "A probability is always between **0** (impossible) and **1** (certain). Something with probability $0.5$ happens about half the time." },
-            { "kind": "order", "prompt": "Order these events from **least** likely to **most** likely when rolling one fair die.", "items": ["Roll a 7", "Roll a 6", "Roll an even number", "Roll a number from 1 to 6"], "explanation": "$P(7)=0$, $P(6)=\\frac16$, $P(\\text{even})=\\frac36$, $P(1\\text{–}6)=1$." },
-            { "kind": "numeric", "prompt": "What is the probability of rolling a number less than 3 on a fair die?", "answer": 0.3333333, "tolerance": 0.01, "explanation": "Less than 3 means $\\{1, 2\\}$: 2 outcomes out of 6, so $\\frac{2}{6} = \\frac{1}{3} \\approx 0.33$." },
-            { "kind": "mcq", "prompt": "A weather app says there is a 0% chance of snow tomorrow. What does that mean?", "choices": ["Snow is impossible, according to the app", "Snow is unlikely but possible", "Snow is certain"], "correctIndex": 0, "feedback": ["Yes: a probability of 0 means the event is impossible.", "That would be a small probability like 5%, not 0%.", "Certain would be 100%, which is a probability of 1."], "explanation": "A probability of 0 means impossible; 1 means certain." }
+            {
+              "kind": "mcq",
+              "prompt": "A bag has 3 red marbles and 1 blue marble. You grab one without looking. Which is more likely?",
+              "choices": [
+                "Red",
+                "Blue",
+                "They are equally likely"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Right: there are more red marbles to grab.",
+                "There is only one blue marble against three red ones.",
+                "Each *marble* is equally likely, but there are more red ones."
+              ],
+              "explanation": "Three of the four marbles are red, so red is more likely."
+            },
+            {
+              "kind": "explain",
+              "markdown": "When every outcome is equally likely, the probability of an event is:\n\n$$P(\\text{event}) = \\frac{\\text{outcomes in the event}}{\\text{total outcomes}}$$"
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Using the bag above (3 red, 1 blue), what is $P(\\text{red})$? You can answer as a fraction or a decimal.",
+              "answer": 0.75,
+              "tolerance": 0.001,
+              "explanation": "3 red outcomes out of 4 total: $\\frac{3}{4} = 0.75$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "A probability is always between **0** (impossible) and **1** (certain). Something with probability $0.5$ happens about half the time."
+            },
+            {
+              "kind": "order",
+              "prompt": "Order these events from **least** likely to **most** likely when rolling one fair die.",
+              "items": [
+                "Roll a 7",
+                "Roll a 6",
+                "Roll an even number",
+                "Roll a number from 1 to 6"
+              ],
+              "explanation": "$P(7)=0$, $P(6)=\\frac16$, $P(\\text{even})=\\frac36$, $P(1\\text{–}6)=1$."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "What is the probability of rolling a number less than 3 on a fair die?",
+              "answer": 0.3333333,
+              "tolerance": 0.01,
+              "explanation": "Less than 3 means $\\{1, 2\\}$: 2 outcomes out of 6, so $\\frac{2}{6} = \\frac{1}{3} \\approx 0.33$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A weather app says there is a 0% chance of snow tomorrow. What does that mean?",
+              "choices": [
+                "Snow is impossible, according to the app",
+                "Snow is unlikely but possible",
+                "Snow is certain"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes: a probability of 0 means the event is impossible.",
+                "That would be a small probability like 5%, not 0%.",
+                "Certain would be 100%, which is a probability of 1."
+              ],
+              "explanation": "A probability of 0 means impossible; 1 means certain."
+            }
           ]
         }
       ]
@@ -54,11 +165,37 @@
           "objective": "Find the probability that an event does not happen.",
           "estMinutes": 4,
           "steps": [
-            { "kind": "explain", "markdown": "Every outcome either is in an event or is not. So the chances of \"it happens\" and \"it doesn't happen\" always add up to 1." },
-            { "kind": "explain", "markdown": "This gives the **complement rule**:\n\n$$P(\\text{not } A) = 1 - P(A)$$" },
-            { "kind": "numeric", "prompt": "The chance of rain today is $0.3$. What is the chance it does **not** rain?", "answer": 0.7, "tolerance": 0.001, "explanation": "$1 - 0.3 = 0.7$." },
-            { "kind": "numeric", "prompt": "What is the probability of **not** rolling a 6 on a fair die? (Fraction or decimal.)", "answer": 0.8333333, "tolerance": 0.01, "explanation": "$1 - \\frac{1}{6} = \\frac{5}{6} \\approx 0.83$." },
-            { "kind": "fill", "prompt": "The event \"A does not happen\" is called the ______ of A.", "acceptedAnswers": ["complement", "complement event"], "explanation": "\"Not A\" is the **complement** of A." }
+            {
+              "kind": "explain",
+              "markdown": "Every outcome either is in an event or is not. So the chances of \"it happens\" and \"it doesn't happen\" always add up to 1."
+            },
+            {
+              "kind": "explain",
+              "markdown": "This gives the **complement rule**:\n\n$$P(\\text{not } A) = 1 - P(A)$$"
+            },
+            {
+              "kind": "numeric",
+              "prompt": "The chance of rain today is $0.3$. What is the chance it does **not** rain?",
+              "answer": 0.7,
+              "tolerance": 0.001,
+              "explanation": "$1 - 0.3 = 0.7$."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "What is the probability of **not** rolling a 6 on a fair die? (Fraction or decimal.)",
+              "answer": 0.8333333,
+              "tolerance": 0.01,
+              "explanation": "$1 - \\frac{1}{6} = \\frac{5}{6} \\approx 0.83$."
+            },
+            {
+              "kind": "fill",
+              "prompt": "The event \"A does not happen\" is called the ______ of A.",
+              "acceptedAnswers": [
+                "complement",
+                "complement event"
+              ],
+              "explanation": "\"Not A\" is the **complement** of A."
+            }
           ]
         },
         {
@@ -67,12 +204,962 @@
           "objective": "Multiply probabilities of independent events.",
           "estMinutes": 6,
           "steps": [
-            { "kind": "explain", "markdown": "Two events are **independent** if one happening doesn't change the chance of the other. A coin flip doesn't care what a die just did." },
-            { "kind": "mcq", "prompt": "Which pair of events is independent?", "choices": ["Flipping heads, then rolling a 6", "Drawing two cards from a deck without putting the first back", "It's cloudy, and it rains"], "correctIndex": 0, "feedback": ["Yes: the coin can't affect the die.", "Removing the first card changes what's left, so the second draw depends on the first.", "Clouds make rain more likely, so these depend on each other."], "explanation": "The coin and the die don't affect each other, so they are independent." },
-            { "kind": "explain", "markdown": "For independent events, the chance that **both** happen is the product:\n\n$$P(A \\text{ and } B) = P(A) \\times P(B)$$" },
-            { "kind": "numeric", "prompt": "What is the probability of flipping heads **and** rolling a 6?", "answer": 0.0833333, "tolerance": 0.005, "explanation": "$\\frac12 \\times \\frac16 = \\frac{1}{12} \\approx 0.083$." },
-            { "kind": "numeric", "prompt": "You flip a fair coin 3 times. What is the probability of getting heads every time?", "answer": 0.125, "tolerance": 0.001, "explanation": "$\\frac12 \\times \\frac12 \\times \\frac12 = \\frac18 = 0.125$." },
-            { "kind": "mcq", "prompt": "A coin has landed heads 5 times in a row. What is the chance the next flip is heads?", "choices": ["Less than $\\frac12$: tails is \"due\"", "Exactly $\\frac12$", "More than $\\frac12$: heads is on a streak"], "correctIndex": 1, "feedback": ["This is the *gambler's fallacy*. The coin has no memory.", "Right: each flip is independent of the ones before.", "Streaks don't change a fair coin's chances."], "explanation": "Flips are independent, so past results don't change the next one: it's still $\\frac12$." }
+            {
+              "kind": "explain",
+              "markdown": "Two events are **independent** if one happening doesn't change the chance of the other. A coin flip doesn't care what a die just did."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which pair of events is independent?",
+              "choices": [
+                "Flipping heads, then rolling a 6",
+                "Drawing two cards from a deck without putting the first back",
+                "It's cloudy, and it rains"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Yes: the coin can't affect the die.",
+                "Removing the first card changes what's left, so the second draw depends on the first.",
+                "Clouds make rain more likely, so these depend on each other."
+              ],
+              "explanation": "The coin and the die don't affect each other, so they are independent."
+            },
+            {
+              "kind": "explain",
+              "markdown": "For independent events, the chance that **both** happen is the product:\n\n$$P(A \\text{ and } B) = P(A) \\times P(B)$$"
+            },
+            {
+              "kind": "numeric",
+              "prompt": "What is the probability of flipping heads **and** rolling a 6?",
+              "answer": 0.0833333,
+              "tolerance": 0.005,
+              "explanation": "$\\frac12 \\times \\frac16 = \\frac{1}{12} \\approx 0.083$."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "You flip a fair coin 3 times. What is the probability of getting heads every time?",
+              "answer": 0.125,
+              "tolerance": 0.001,
+              "explanation": "$\\frac12 \\times \\frac12 \\times \\frac12 = \\frac18 = 0.125$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A coin has landed heads 5 times in a row. What is the chance the next flip is heads?",
+              "choices": [
+                "Less than $\\frac12$: tails is \"due\"",
+                "Exactly $\\frac12$",
+                "More than $\\frac12$: heads is on a streak"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "This is the *gambler's fallacy*. The coin has no memory.",
+                "Right: each flip is independent of the ones before.",
+                "Streaks don't change a fair coin's chances."
+              ],
+              "explanation": "Flips are independent, so past results don't change the next one: it's still $\\frac12$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "more-ways-to-combine",
+      "title": "More ways to combine events",
+      "summary": "Go beyond 'not' and 'and': handle 'or', events that affect each other, and counting many outcomes in an organized way.",
+      "lessons": [
+        {
+          "id": "this-or-that",
+          "title": "This OR that",
+          "objective": "Add probabilities of events that cannot happen together, and fix the double-counting when they can overlap.",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "You roll a normal six-sided die once. What is the probability that you roll a **1 or a 2**?",
+              "choices": [
+                "$\\frac{1}{6}$",
+                "$\\frac{2}{6}$",
+                "$\\frac{1}{36}$",
+                "$\\frac{1}{12}$"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "That is the chance of rolling just one of the numbers. Rolling a 1 OR a 2 gives you two winning outcomes.",
+                "Correct! Two of the six equally likely outcomes ({1, 2}) are wins, so the chance is $\\frac{2}{6}$.",
+                "Multiplying is for AND with two separate rolls. Here there is only one roll, and either number counts as a win.",
+                "An OR event cannot be less likely than each event alone. Having more ways to win should make the chance bigger, not smaller."
+              ],
+              "explanation": "The event \"1 or 2\" has the outcomes {1, 2}. That is 2 out of 6 equally likely outcomes, so $P = \\frac{2}{6}$. This is the same as $\\frac{1}{6} + \\frac{1}{6}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "In the die example, \"roll a 1\" and \"roll a 2\" **cannot happen together**: one roll can't show both numbers. Events like this are called **mutually exclusive**. When two events cannot happen together, the chance that one OR the other happens is just the sum:\n\n$$P(A \\text{ or } B) = P(A) + P(B)$$"
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A bag has 3 red, 5 blue and 2 green marbles. You pick one marble without looking. What is the probability that it is **red or green**? Give your answer as a decimal.",
+              "answer": 0.5,
+              "tolerance": 0.01,
+              "explanation": "There are 10 marbles. $P(\\text{red}) = \\frac{3}{10}$ and $P(\\text{green}) = \\frac{2}{10}$. One marble can't be both colors, so add: $\\frac{3}{10} + \\frac{2}{10} = \\frac{5}{10} = 0.5$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Now some events **can** happen together. Roll a die: A = \"even number\" = {2, 4, 6}, B = \"greater than 4\" = {5, 6}. If we just add, we get $\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$. But the outcomes in \"A or B\" are only {2, 4, 5, 6}, which is $\\frac{4}{6}$. The number 6 is in **both** events, so simple adding counted it **twice**."
+            },
+            {
+              "kind": "fill",
+              "prompt": "You roll a die. A = \"a number less than 3\" and B = \"an odd number\". Which number belongs to **both** events, and so would be counted twice if you just add? (Write the number.)",
+              "acceptedAnswers": [
+                "1",
+                "one"
+              ],
+              "explanation": "A = {1, 2} and B = {1, 3, 5}. The only number in both lists is 1. That is the overlap that simple adding would count twice."
+            },
+            {
+              "kind": "explain",
+              "markdown": "To fix the double-counting, add both probabilities, then **subtract the overlap once**:\n\n$$P(A \\text{ or } B) = P(A) + P(B) - P(A \\text{ and } B)$$\n\nFor the die: $\\frac{3}{6} + \\frac{2}{6} - \\frac{1}{6} = \\frac{4}{6}$ ✓. If the events cannot happen together, $P(A \\text{ and } B) = 0$, and you get the simple adding rule again."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A standard deck has 52 cards: 13 hearts, and 4 kings (one of them is the king of hearts). How many cards are a **heart or a king**?",
+              "answer": 16,
+              "tolerance": 0,
+              "unit": "cards",
+              "explanation": "Add hearts and kings: $13 + 4 = 17$. The king of hearts was counted in both groups, so subtract it once: $17 - 1 = 16$ cards. So $P(\\text{heart or king}) = \\frac{16}{52}$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "The weather report says: chance of rain today is 0.7, chance of wind today is 0.6. A friend says, \"So the chance of rain or wind is $0.7 + 0.6 = 1.3$.\" What is wrong?",
+              "choices": [
+                "Nothing is wrong; the chance is 1.3.",
+                "Rain and wind can happen on the same day, so the overlap was counted twice and must be subtracted.",
+                "You should multiply instead: $0.7 \\times 0.6 = 0.42$ is the chance of rain or wind.",
+                "You should take the bigger number: the chance is exactly 0.7."
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "A probability can never be more than 1. A result of 1.3 is a sign that something was counted twice.",
+                "Correct! Rain and wind can overlap, so we need $0.7 + 0.6 - P(\\text{rain and wind})$.",
+                "Multiplying (for independent events) gives the chance of rain AND wind, not rain OR wind. The OR chance must be at least 0.7.",
+                "The OR chance is at least 0.7, but it can be more, because a windy day without rain also counts."
+              ],
+              "explanation": "Adding only works when the events cannot happen together. Rain and wind can both happen, so we must subtract $P(\\text{rain and wind})$. A total above 1 is a clear warning sign of double-counting."
+            },
+            {
+              "kind": "order",
+              "prompt": "In a class of 30 students, 12 play football, 10 play chess, and 4 play both. Put the steps in order to find the probability that a random student plays football **or** chess.",
+              "items": [
+                "Add the two groups: $12 + 10 = 22$",
+                "Subtract the students counted twice: $22 - 4 = 18$",
+                "Divide by the class size: $\\frac{18}{30}$",
+                "Simplify the result: $0.6$"
+              ],
+              "explanation": "First add both groups (22). The 4 students who play both were counted twice, so subtract them once (18 students). Then divide by 30 to get a probability, $\\frac{18}{30} = 0.6$."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "In a survey of 40 people, 25 drink tea, 20 drink coffee, and 10 drink both. One person is chosen at random. What is the probability that they drink **tea or coffee**? Give your answer as a decimal.",
+              "answer": 0.875,
+              "tolerance": 0.01,
+              "explanation": "$P(\\text{tea}) = \\frac{25}{40}$, $P(\\text{coffee}) = \\frac{20}{40}$, $P(\\text{both}) = \\frac{10}{40}$. So $P(\\text{tea or coffee}) = \\frac{25 + 20 - 10}{40} = \\frac{35}{40} = 0.875$."
+            }
+          ]
+        },
+        {
+          "id": "dependent-events",
+          "title": "When one event changes the next",
+          "objective": "Find the probability of two events in a row when the first one changes the chances of the second, such as drawing without putting back.",
+          "estMinutes": 7,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "A bag has **5 marbles**: 3 red and 2 blue. You pull out one marble. It is red, and you **keep it out** of the bag. Now you pull out a second marble. What is the chance that this second marble is red?",
+              "choices": [
+                "$\\frac{3}{5}$",
+                "$\\frac{2}{4}$",
+                "$\\frac{3}{4}$",
+                "$\\frac{2}{5}$"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "That was the chance for the first draw. But one red marble is gone now, so the bag is different.",
+                "Yes! Now there are only 4 marbles, and only 2 of them are red.",
+                "The total went down to 4, which is right. But the red count also went down, from 3 to 2.",
+                "The red count went down to 2, which is right. But the total also went down, from 5 to 4."
+              ],
+              "explanation": "After one red marble is taken out, the bag has 4 marbles and 2 of them are red. So the chance is $\\frac{2}{4}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "When you **do not put a marble back**, the bag changes. There are fewer marbles in total, and fewer of the color you took. So the chance for the second draw **depends on** what happened in the first draw. We call these **dependent events**. Coin flips are different: a coin does not change after you flip it."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Same bag: 3 red and 2 blue marbles. What is the probability that the **first** marble you draw is red? Give a decimal.",
+              "answer": 0.6,
+              "tolerance": 0.01,
+              "explanation": "3 of the 5 marbles are red, so the chance is $\\frac{3}{5} = 0.6$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "To find the chance of two events in a row, you still **multiply**, as you did for independent events. The difference is that the second chance must come from the **changed** bag:\n\n$$P(A \\text{ then } B) = P(A) \\times P(B \\text{ after } A)$$\n\nBoth red: $\\frac{3}{5} \\times \\frac{2}{4} = \\frac{6}{20} = 0.3$."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Same bag (3 red, 2 blue). You draw two marbles **without putting back**. What is the probability that **both** are blue? Give a decimal.",
+              "answer": 0.1,
+              "tolerance": 0.005,
+              "explanation": "First blue: $\\frac{2}{5}$. After that, 4 marbles are left and only 1 is blue, so second blue: $\\frac{1}{4}$. Multiply: $\\frac{2}{5} \\times \\frac{1}{4} = \\frac{2}{20} = 0.1$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "In which situation does the first event change the chances of the second event?",
+              "choices": [
+                "Flip a coin, then flip it again.",
+                "Roll a die, then roll it again.",
+                "Draw a card from a deck, keep it out, then draw another card.",
+                "Draw a card, put it back and shuffle, then draw another card."
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "A coin is the same before and after each flip, so these events are independent.",
+                "A die does not change after you roll it, so the chances stay the same.",
+                "Correct! The deck now has one card fewer, so the chances for the second card change.",
+                "Putting the card back makes the deck the same as before, so the chances do not change."
+              ],
+              "explanation": "Only when you keep the card out does the deck change. That makes the second draw depend on the first."
+            },
+            {
+              "kind": "explain",
+              "markdown": "This idea works for more than two draws too. After each draw, update the bag, then find the next chance from the new bag. At the end, multiply all the chances together."
+            },
+            {
+              "kind": "order",
+              "prompt": "Same bag: 3 red and 2 blue. You draw **three** marbles without putting back. Put the steps for finding $P(\\text{all three red})$ in order.",
+              "items": [
+                "Draw 1: the bag has 5 marbles, 3 red, so the chance is $\\frac{3}{5}$",
+                "Draw 2: one red is gone, so the bag has 4 marbles, 2 red. The chance is $\\frac{2}{4}$",
+                "Draw 3: another red is gone, so the bag has 3 marbles, 1 red. The chance is $\\frac{1}{3}$",
+                "Multiply: $\\frac{3}{5} \\times \\frac{2}{4} \\times \\frac{1}{3} = \\frac{6}{60} = 0.1$"
+              ],
+              "explanation": "Each bag comes from the one before it, with one red marble fewer. You can only multiply once you have all three chances."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Events where the first result changes the chances of the next one are called ______ events.",
+              "acceptedAnswers": [
+                "dependent",
+                "dependant",
+                "dependent events",
+                "dependant events"
+              ],
+              "explanation": "They are **dependent** events, because the second chance depends on what happened first."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A box holds 10 pens, and 4 of them are broken. You take out 2 pens, one after the other, without putting any back. What is the probability that **both pens work**? Give a decimal rounded to 2 places.",
+              "answer": 0.33,
+              "tolerance": 0.01,
+              "explanation": "6 of the 10 pens work, so first pen works: $\\frac{6}{10}$. Then 9 pens are left and 5 of them work, so second pen works: $\\frac{5}{9}$. Multiply: $\\frac{6}{10} \\times \\frac{5}{9} = \\frac{30}{90} = \\frac{1}{3} \\approx 0.33$."
+            }
+          ]
+        },
+        {
+          "id": "conditional-probability",
+          "title": "Given that…",
+          "objective": "Calculate the probability of an event when you already know another event has happened, by shrinking the set of possible outcomes.",
+          "estMinutes": 7,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Your friend rolls a normal six-sided die and hides it under a cup. She peeks and says: \"It's an **even** number.\" Now, what is the probability that the die shows a $6$?",
+              "choices": [
+                "$\\frac{1}{6}$",
+                "$\\frac{1}{3}$",
+                "$\\frac{1}{2}$",
+                "$\\frac{3}{6}$"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "That was the chance before she told you anything. Her hint removes some outcomes, so the chance changes.",
+                "Yes! Only $2, 4, 6$ are still possible. One of those three is a $6$.",
+                "Half of the outcomes are even, but we want the chance of a $6$ among the even numbers, not the chance of even.",
+                "$\\frac{3}{6}$ is the chance of rolling an even number. We already know it is even, so we need the chance of a $6$ inside that group."
+              ],
+              "explanation": "The hint tells us the result is in $\\{2, 4, 6\\}$. These 3 outcomes are still equally likely, and exactly 1 of them is a $6$. So the probability is $\\frac{1}{3}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "When you learn that something **has already happened**, some outcomes become impossible. You throw them away and keep only the outcomes that fit the new information. Then you count as usual, but inside this **smaller set**:\n\n$$\\text{probability} = \\frac{\\text{outcomes in the smaller set where the event happens}}{\\text{all outcomes in the smaller set}}$$"
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A die is rolled. You are told the number is **greater than 3**. What is the probability that the number is even? Give your answer as a decimal rounded to 2 places.",
+              "answer": 0.67,
+              "tolerance": 0.01,
+              "explanation": "Greater than 3 leaves $\\{4, 5, 6\\}$, which is 3 outcomes. The even ones are $4$ and $6$, which is 2 outcomes. So the probability is $\\frac{2}{3} \\approx 0.67$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "This is called a **conditional probability**. We write it as $P(A \\mid B)$ and read it as \"the probability of $A$ **given** $B$\". Here $B$ is the event we already know happened, and $A$ is the event we are asking about. In the first die example: $P(\\text{six} \\mid \\text{even}) = \\frac{1}{3}$."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Fill in the missing word: $P(A \\mid B)$ is read as \"the probability of $A$ ____ $B$\".",
+              "acceptedAnswers": [
+                "given"
+              ],
+              "explanation": "The vertical bar $\\mid$ means \"given\". Everything to the right of the bar is the information we already know."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "You flip two fair coins. A friend looks and says: \"**At least one** of them is heads.\" What is the probability that **both** are heads?",
+              "choices": [
+                "$\\frac{1}{4}$",
+                "$\\frac{1}{2}$",
+                "$\\frac{1}{3}$"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "That is the chance of two heads with no information. The hint removes the outcome TT, so the set gets smaller.",
+                "A common trap! It feels like \"one coin is heads, so the other is 50/50\". But we don't know which coin is heads, so there are three possible outcomes, not two.",
+                "Correct! The possible outcomes are HH, HT, TH. Only one of these three is HH."
+              ],
+              "explanation": "The four outcomes are HH, HT, TH, TT. \"At least one heads\" removes only TT, which leaves HH, HT, TH. One of these 3 is HH, so $P(\\text{both heads} \\mid \\text{at least one heads}) = \\frac{1}{3}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Shrinking the set works with a table of counts too. Here are 40 students:\n\n| | Likes music | Does not like music | Total |\n|---|---|---|---|\n| **Wears glasses** | 6 | 4 | 10 |\n| **No glasses** | 12 | 18 | 30 |\n| **Total** | 18 | 22 | 40 |\n\nIf we know a student **wears glasses**, we only look at that row. It has 10 students. The other 30 students no longer count."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Use the table. A student is chosen at random, and we know they **wear glasses**. What is $P(\\text{likes music} \\mid \\text{wears glasses})$? Give your answer as a decimal.",
+              "answer": 0.6,
+              "tolerance": 0.01,
+              "explanation": "Keep only the \"Wears glasses\" row, which has 10 students. Of these, 6 like music. So the probability is $\\frac{6}{10} = 0.6$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Same table. Now we know the student **likes music**. What is $P(\\text{wears glasses} \\mid \\text{likes music})$?",
+              "choices": [
+                "$\\frac{6}{10}$",
+                "$\\frac{6}{18}$",
+                "$\\frac{6}{40}$",
+                "$\\frac{10}{40}$"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "This is the answer to the reverse question, $P(\\text{music} \\mid \\text{glasses})$. Swapping the two events changes which group you shrink to.",
+                "Right! Shrink to the \"Likes music\" column, which has 18 students. 6 of them wear glasses.",
+                "This uses all 40 students. But we know the student likes music, so we should only look at those 18.",
+                "This is the chance of wearing glasses with no information. It ignores what we know about music."
+              ],
+              "explanation": "The known event is \"likes music\", so we keep only that column of 18 students. Of these, 6 wear glasses: $\\frac{6}{18} = \\frac{1}{3}$. Notice that $P(A \\mid B)$ and $P(B \\mid A)$ are usually **different**."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put the steps for finding $P(A \\mid B)$ in the correct order.",
+              "items": [
+                "Identify the event $B$ that you already know happened",
+                "Keep only the outcomes where $B$ happens and count them",
+                "Among those kept outcomes, count the ones where $A$ also happens",
+                "Divide the count from step 3 by the count from step 2"
+              ],
+              "explanation": "Each step uses the result of the step before it. First you need to know $B$. Then you shrink to the outcomes in $B$. Then you count $A$ inside that smaller set. Finally you divide the two counts."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A bag has 10 cards numbered $1$ to $10$. You pick one at random. A friend tells you: \"Your number is a **prime number**\" (the primes up to 10 are $2, 3, 5, 7$). What is the probability that your number is **odd**? Give your answer as a decimal.",
+              "answer": 0.75,
+              "tolerance": 0.01,
+              "explanation": "Shrink to the primes: $\\{2, 3, 5, 7\\}$, which is 4 outcomes. The odd ones are $3, 5, 7$, which is 3 outcomes. So $P(\\text{odd} \\mid \\text{prime}) = \\frac{3}{4} = 0.75$. Without the hint, the chance of odd would be only $\\frac{5}{10} = 0.5$, so the information really changed the chance."
+            }
+          ]
+        },
+        {
+          "id": "trees-and-tables",
+          "title": "Trees and tables",
+          "objective": "Use a probability tree or a two-way table to organize multi-step situations and read off any probability you need.",
+          "estMinutes": 6,
+          "steps": [
+            {
+              "kind": "explain",
+              "markdown": "Amara takes the bus to work. On any day, there is a $0.3$ chance of rain.\n\n- If it rains, the bus is late with probability $0.5$.\n- If it does not rain, the bus is late with probability $0.1$.\n\nThere are two steps here: first the weather, then the bus. The weather changes the chance of the bus being late. How can we keep all these numbers organized?"
+            },
+            {
+              "kind": "mcq",
+              "prompt": "What is the probability that it rains **and** the bus is late?",
+              "choices": [
+                "$0.3 \\times 0.5 = 0.15$",
+                "$0.3 + 0.5 = 0.8$",
+                "$0.5$",
+                "$0.3 \\times 0.1 = 0.03$"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! First it must rain ($0.3$), then the bus must be late given rain ($0.5$). For two steps in a row, multiply.",
+                "For \"this AND then that\", we multiply, not add. Adding gives a number that is too big.",
+                "$0.5$ is the chance of being late only when we already know it rains. We still need the chance that it rains.",
+                "$0.1$ is the chance of being late when it does **not** rain. Here we want the rain case."
+              ],
+              "explanation": "Two steps in a row: P(rain) × P(late given rain) = $0.3 \\times 0.5 = 0.15$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "A **probability tree** draws each step as branches:\n\n```\n            late    (0.5)  → 0.3 × 0.5 = 0.15\n  rain (0.3)\n            on time (0.5)  → 0.3 × 0.5 = 0.15\n            late    (0.1)  → 0.7 × 0.1 = ?\n  no rain (0.7)\n            on time (0.9)  → 0.7 × 0.9 = ?\n```\n\nTwo rules: the branches leaving one point always add up to $1$ (like $0.3 + 0.7$). To get the chance of a full path, **multiply** the numbers along it."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Use the tree. What is the probability that it does **not** rain **and** the bus is late? Give a decimal.",
+              "answer": 0.07,
+              "tolerance": 0.001,
+              "explanation": "Follow the path \"no rain\" then \"late\": $0.7 \\times 0.1 = 0.07$. The $0.7$ comes from $1 - 0.3$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Now: what is the chance the bus is late at all? The bus can be late in **two** different ways: with rain, or without rain. These paths cannot both happen on the same day. So we find each path's probability and **add** them. Multiply along a path, add across paths."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "What is the total probability that the bus is late? Give a decimal.",
+              "answer": 0.22,
+              "tolerance": 0.001,
+              "explanation": "Late paths: rain-and-late $= 0.15$, no-rain-and-late $= 0.07$. Add them: $0.15 + 0.07 = 0.22$."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put the steps for using a probability tree in order.",
+              "items": [
+                "Draw branches for the first step, with their probabilities",
+                "From the end of each first branch, draw branches for the second step",
+                "Multiply along each path to get the path probabilities",
+                "Add the probabilities of all paths that give the event you want"
+              ],
+              "explanation": "You need the first branches before you can attach second branches; you need complete paths before you multiply; and you need path probabilities before you can add the ones you want."
+            },
+            {
+              "kind": "explain",
+              "markdown": "When you have **counts** of people or things, a **two-way table** works well. Here are 100 students, sorted by how they get to school and whether they ate breakfast:\n\n| | Breakfast | No breakfast | Total |\n|---|---|---|---|\n| Walk | 30 | 10 | 40 |\n| Bus | 36 | 24 | 60 |\n| Total | 66 | 34 | 100 |\n\nEach inside box is an \"AND\" (for example, walk AND breakfast). The totals show each group by itself."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "One student is picked at random from all 100. What is the probability they take the bus **and** had no breakfast? Give a decimal.",
+              "answer": 0.24,
+              "tolerance": 0.001,
+              "explanation": "The box \"Bus\" and \"No breakfast\" has 24 students out of 100 in total: $24/100 = 0.24$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A student is picked at random. You are told they **walk**. What is the probability they had breakfast?",
+              "choices": [
+                "$\\frac{30}{100}$",
+                "$\\frac{30}{66}$",
+                "$\\frac{30}{40}$",
+                "$\\frac{40}{100}$"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "This is the chance of walk AND breakfast among everyone. But we already know the student walks, so the group gets smaller.",
+                "This uses the breakfast total. That answers a different question: given breakfast, what is the chance they walk?",
+                "Correct! Knowing they walk shrinks the group to the 40 walkers. Of those, 30 had breakfast.",
+                "This is just the chance of walking. It does not look at breakfast at all."
+              ],
+              "explanation": "\"Given walk\" means we only look at the Walk row: 40 students. Of them, 30 had breakfast, so the answer is $30/40 = 0.75$."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Back to Amara's bus. One day the bus **is late**. Given that, what is the probability that it rained? Use the tree paths, and round to 2 decimal places.",
+              "answer": 0.68,
+              "tolerance": 0.01,
+              "explanation": "The \"late\" paths together have probability $0.22$. Of that, the rain path is $0.15$. Shrink to only the late days: $0.15 / 0.22 \\approx 0.68$. So a late bus is a strong hint that it rained."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chance-in-the-real-world",
+      "title": "Chance in the real world",
+      "summary": "Connect probability to experiments, long-run averages, fair games, and everyday decisions like medical tests and common thinking traps.",
+      "lessons": [
+        {
+          "id": "experiments-vs-theory",
+          "title": "Experiments vs. theory",
+          "objective": "Estimate a probability from repeated trials and explain why the estimate gets closer to the true value as the number of trials grows.",
+          "estMinutes": 5,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Your friend flips an ordinary coin 10 times and gets **7 heads** and 3 tails. What can you say about the coin?",
+              "choices": [
+                "The coin is unfair, because a fair coin gives exactly 5 heads in 10 flips.",
+                "The coin may well be fair. With only 10 flips, results like 7 heads happen often by chance.",
+                "The coin is fair, so the next flips will be tails to balance it out."
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "A fair coin gives heads about half the time, not exactly half. In a small number of flips, the count often moves away from 5.",
+                "Right! Ten flips is a small experiment, so luck has a big effect. 7 heads out of 10 is not unusual for a fair coin.",
+                "A coin has no memory. Past flips do not push future flips toward tails. Chance does not have to 'balance out' over the next few flips."
+              ],
+              "explanation": "A fair coin has a probability of $0.5$ for heads, but a short experiment can easily give a different share. To learn about a coin from flips, we need to think about how many flips we did."
+            },
+            {
+              "kind": "explain",
+              "markdown": "There are two ways to find a probability. **Theoretical probability** comes from thinking: a fair coin has 2 equally likely sides, so $P(\\text{heads}) = \\frac{1}{2}$. **Experimental probability** comes from doing: you repeat the experiment many times and count.\n\n$$\\text{experimental probability} = \\frac{\\text{number of times the event happened}}{\\text{total number of trials}}$$\n\nEach repeat of the experiment is called a **trial**."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A thumbtack (a small pin with a flat round head) can land **point up** or **point down**. You drop it 50 times, and it lands point up 20 times. What is the experimental probability of landing point up? Give a decimal.",
+              "answer": 0.4,
+              "tolerance": 0.01,
+              "explanation": "Divide the number of times the event happened by the number of trials: $\\frac{20}{50} = 0.4$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Why do experiments matter? For a thumbtack, the two outcomes are **not** equally likely, so we cannot just count outcomes like we do with a coin. The same is true for many real questions, such as 'Will the bus be late?' In these cases, repeated trials are often the best way to estimate the chance. We can then use our estimate to make predictions."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Use your estimate from before: the thumbtack lands point up with probability about $0.4$. If you drop it **200** times, about how many times do you expect it to land point up?",
+              "answer": 80,
+              "tolerance": 0,
+              "explanation": "Multiply the probability by the number of trials: $0.4 \\times 200 = 80$. This is a prediction, so the real count may be a little higher or lower."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Experimental results jump around a lot when there are few trials, but they settle down when there are many. If you roll a fair die 6 times, you might get three 6s, which suggests $\\frac{3}{6} = 0.5$. That is far from the true $\\frac{1}{6} \\approx 0.167$. If you roll it 6000 times, the share of 6s will almost always be very close to $0.167$. This pattern is called the **law of large numbers**: as the number of trials grows, the experimental probability tends to get closer to the true probability."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Mia flips a fair coin 10 times and gets **8 heads**. Her estimate is $\\frac{8}{10} = 0.8$. Then she flips **990 more** times and gets **495 heads** in those flips. What is her new experimental probability of heads, using all 1000 flips? Give a decimal.",
+              "answer": 0.503,
+              "tolerance": 0.001,
+              "explanation": "Total heads: $8 + 495 = 503$. Total flips: $10 + 990 = 1000$. So the estimate is $\\frac{503}{1000} = 0.503$, which is very close to the true value of $0.5$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Look at what happened to Mia's lucky start. The early streak gave her 3 'extra' heads. Out of 10 flips, 3 extra heads moved the estimate a lot ($0.8$). Out of 1000 flips, those same 3 extra heads barely matter ($0.503$). The later flips did not 'fix' the streak. The streak just became a tiny part of a very big total. This is why more trials give a better estimate."
+            },
+            {
+              "kind": "fill",
+              "prompt": "Ana rolls a fair die **30** times. Ben rolls a fair die **3000** times. They each find the experimental probability of rolling a 6. Whose result is **likely** closer to $\\frac{1}{6}$? Type the name.",
+              "acceptedAnswers": [
+                "Ben",
+                "ben",
+                "Ben's",
+                "bens"
+              ],
+              "explanation": "Ben did many more trials. With more trials, lucky or unlucky streaks make up a smaller part of the total, so his estimate is likely closer to the true value $\\frac{1}{6}$."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put these steps in order to estimate the probability that a paper cup lands on its side when you toss it.",
+              "items": [
+                "Decide which event you will count: the cup lands on its side.",
+                "Toss the cup many times, the same way each time.",
+                "Count how many tosses landed on the side.",
+                "Divide that count by the total number of tosses."
+              ],
+              "explanation": "First you must know what event to look for. Then you need the trials. Then you count the event in those trials. Finally you divide the count by the number of trials to get the experimental probability."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A spinner has red and blue parts of unknown sizes. Leo spins it **20** times and gets red 7 times (estimate $0.35$). Sara spins the same spinner **500** times and gets red 130 times (estimate $0.26$). Which conclusion is best?",
+              "choices": [
+                "Sara's estimate is more trustworthy, because she did many more trials.",
+                "Leo's estimate is more trustworthy, because his number is larger.",
+                "Both estimates are equally good, because they used the same spinner.",
+                "Neither estimate tells us anything, because only theory can give a probability."
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! With 500 trials, chance streaks have much less effect, so Sara's estimate is likely closer to the true probability.",
+                "A bigger number is not a better estimate. With only 20 spins, luck can push the result far from the true value.",
+                "The spinner is the same, but the number of trials is very different. More trials usually give an estimate closer to the truth.",
+                "When parts may not be equal, experiments are a good way to estimate chance. They just need enough trials."
+              ],
+              "explanation": "By the law of large numbers, the experimental probability tends to get closer to the true probability as the number of trials grows. Sara's 500 spins give a much more reliable estimate than Leo's 20 spins."
+            }
+          ]
+        },
+        {
+          "id": "expected-value",
+          "title": "What to expect on average",
+          "objective": "Calculate the expected value of a game or choice and use it to decide whether the game is fair.",
+          "estMinutes": 7,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "A spinner has 4 equal parts. One part says **8 coins**. The other three parts say **0 coins**. You spin it many, many times. On average, about how many coins do you win **per spin**?",
+              "choices": [
+                "8 coins",
+                "2 coins",
+                "4 coins",
+                "0 coins"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "8 is the most you can win, but you only get it on about 1 spin in 4.",
+                "Yes! In 4 spins you win 8 coins about once. That is 8 coins over 4 spins, or 2 coins per spin.",
+                "4 is halfway between 0 and 8. But winning and losing are not equally likely here, so the halfway point is not the average.",
+                "You win nothing on most spins, but on some spins you win 8. So the average is more than 0."
+              ],
+              "explanation": "Over 4 spins you expect about one win of 8 coins. 8 coins ÷ 4 spins = 2 coins per spin."
+            },
+            {
+              "kind": "explain",
+              "markdown": "What you just found is called the **expected value**. It is the average result per game if you play many, many times.\n\nTo find it, multiply each possible value by its probability, then add everything up:\n$$E = (\\text{value}_1 \\times P_1) + (\\text{value}_2 \\times P_2) + \\dots$$\nFor the spinner: $E = 8 \\times \\tfrac{1}{4} + 0 \\times \\tfrac{3}{4} = 2$ coins."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Roll a fair six-sided die. If you roll a 1 or a 2, you win 3 coins. If you roll a 6, you win 6 coins. If you roll anything else, you win 0 coins. What is the expected value of one roll, in coins?",
+              "answer": 2,
+              "tolerance": 0,
+              "unit": "coins",
+              "explanation": "$P(1 \\text{ or } 2) = \\tfrac{2}{6}$ and $P(6) = \\tfrac{1}{6}$. So $E = 3 \\times \\tfrac{2}{6} + 6 \\times \\tfrac{1}{6} + 0 \\times \\tfrac{3}{6} = 1 + 1 + 0 = 2$ coins."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Most games cost something to play. To include the cost, look at what you **gain or lose overall** in each outcome. A loss counts as a negative number.\n\nA game is **fair** when its expected value, after the cost, is exactly $0$. Then, over many games, you neither win nor lose on average. If the expected value is negative, you lose over time. If it is positive, you gain over time."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Back to the spinner: 1 part in 4 wins 8 coins, the rest win nothing. Now it **costs 2 coins** to spin. If you win, your overall gain is $8 - 2 = 6$ coins. If you lose, your overall gain is $-2$ coins. Is this game fair?",
+              "choices": [
+                "Yes. The expected gain is $0$ coins.",
+                "No. You lose most of the time, so it is unfair to the player.",
+                "No. The expected gain is $+6$ coins, so it favors the player.",
+                "No. The expected gain is $+2$ coins, so it favors the player."
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! $6 \\times \\tfrac{1}{4} + (-2) \\times \\tfrac{3}{4} = 1.5 - 1.5 = 0$.",
+                "Losing often is fine if the wins are big enough. Fairness depends on the average, not on how often you win.",
+                "+6 is the gain from one win only. You must also include the losses and how likely each one is.",
+                "2 coins is the average prize before the cost. After you subtract the 2-coin cost, the average gain is 0."
+              ],
+              "explanation": "Expected gain $= 6 \\times \\tfrac{1}{4} + (-2) \\times \\tfrac{3}{4} = 1.5 - 1.5 = 0$. An expected gain of 0 means the game is fair."
+            },
+            {
+              "kind": "order",
+              "prompt": "Put the steps for deciding if a game is fair in order.",
+              "items": [
+                "List every possible outcome and the overall gain or loss for each one",
+                "Find the probability of each outcome",
+                "Multiply each gain or loss by its probability",
+                "Add all the products to get the expected value",
+                "Compare the expected value with 0 to decide if the game is fair"
+              ],
+              "explanation": "Each step uses the one before it. You need the outcomes before you can find their probabilities. You need the probabilities before you can multiply. You add the products to get the expected value. Then you compare that value with 0."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "You pay 3 coins to play. A fair coin is flipped twice. If both flips are heads, you receive 10 coins. Otherwise you receive nothing. What is the expected gain per game, in coins? (Use a negative number for a loss.)",
+              "answer": -0.5,
+              "tolerance": 0.01,
+              "unit": "coins",
+              "explanation": "$P(\\text{both heads}) = \\tfrac{1}{2} \\times \\tfrac{1}{2} = \\tfrac{1}{4}$. If you win, your gain is $10 - 3 = 7$. If you lose, it is $-3$. So $E = 7 \\times \\tfrac{1}{4} + (-3) \\times \\tfrac{3}{4} = 1.75 - 2.25 = -0.5$ coins."
+            },
+            {
+              "kind": "fill",
+              "prompt": "A game whose expected gain is exactly 0 coins is called a ______ game.",
+              "acceptedAnswers": [
+                "fair",
+                "a fair",
+                "fair game"
+              ],
+              "explanation": "When the expected gain is 0, the player and the game come out even on average over many plays. We call this a fair game."
+            },
+            {
+              "kind": "explain",
+              "markdown": "The expected value does **not** have to be a result you can actually get. In the last game you can only gain $+7$ or $-3$. You can never lose exactly $0.5$ coins in one game.\n\nThe value $-0.5$ describes the **long run**. Over 100 games you would expect to lose about $100 \\times 0.5 = 50$ coins in total."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A game has an expected gain of $-0.5$ coins. What does this mean?",
+              "choices": [
+                "You lose exactly 0.5 coins every time you play.",
+                "Over many games, you lose about 0.5 coins per game on average.",
+                "You will lose the next game.",
+                "The game is fair, because 0.5 is a small number."
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "In one game you gain or lose a set amount, such as +7 or −3. The 0.5 is only the long-run average.",
+                "Correct! Expected value describes the average result over many plays.",
+                "You might win the next game. Expected value does not predict a single game.",
+                "A game is fair only if the expected gain is exactly 0. Even a small negative amount adds up over many games."
+              ],
+              "explanation": "Expected value is an average over many repeats. It does not tell you what will happen in one game."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "You must choose one option.\n\n**Option A:** Get 5 coins for sure.\n\n**Option B:** Flip a fair coin. Heads gives you 12 coins. Tails gives you 0 coins.\n\nWhich option has the higher expected value?",
+              "choices": [
+                "Option A, because it is guaranteed",
+                "Option B, with an expected value of 6 coins",
+                "Option B, with an expected value of 12 coins",
+                "They are equal"
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "A sure thing feels safer, but its expected value is only 5. Being safer is not the same as having a higher average.",
+                "Correct! $12 \\times \\tfrac{1}{2} + 0 \\times \\tfrac{1}{2} = 6$, which is more than 5.",
+                "12 is the best case only. You get it just half the time.",
+                "Check option B again: $12 \\times \\tfrac{1}{2} = 6$, not 5."
+              ],
+              "explanation": "Option A: $E = 5$. Option B: $E = 12 \\times \\tfrac{1}{2} + 0 \\times \\tfrac{1}{2} = 6$. Option B gives more on average, even though it is riskier."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A bag holds 10 balls, and 2 of them are gold. You draw one ball. If it is gold, you receive 15 coins. If not, you receive nothing. What price to play would make this game **fair**?",
+              "answer": 3,
+              "tolerance": 0,
+              "unit": "coins",
+              "explanation": "The expected prize is $15 \\times \\tfrac{2}{10} = 3$ coins. If the price is 3 coins, the expected gain is $3 - 3 = 0$, so the game is fair."
+            }
+          ]
+        },
+        {
+          "id": "gamblers-fallacy",
+          "title": "The gambler's mistake",
+          "objective": "Explain why past results of independent events do not change future chances, and spot this mistake in everyday claims.",
+          "estMinutes": 5,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "Amara flips a fair coin. It lands **heads 5 times in a row**. She is about to flip it again. What is true about the next flip?",
+              "choices": [
+                "Tails is more likely, because tails is \"due\" after so many heads",
+                "Heads is more likely, because the coin is on a \"streak\"",
+                "Heads and tails are still equally likely, each $\\frac{1}{2}$",
+                "Nobody can say anything about the chance"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "This feels natural, but the coin cannot remember the earlier flips. Nothing pushes it toward tails.",
+                "A fair coin has no \"hot streak\". The earlier heads do not make heads easier to get.",
+                "Correct! The coin is the same fair coin, so each side still has chance $\\frac{1}{2}$.",
+                "We can say something: a fair coin has $\\frac{1}{2}$ chance of heads on every flip, no matter what came before."
+              ],
+              "explanation": "Each flip of a fair coin is independent of the others. The 5 earlier heads do not change the coin, so the next flip is still heads with probability $\\frac{1}{2}$ and tails with probability $\\frac{1}{2}$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "A coin, a die, or a spinner has **no memory**. It does not know what it did before, and it does not try to \"balance things out\". This is what *independent events* means: the result of one try does not change the chances of the next. Believing that past results change future chances of independent events is called the **gambler's fallacy** (the gambler's mistake)."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "A fair six-sided die has been rolled 10 times, and it has **not** shown a 6 even once. What is the probability that the next roll is a 6? Give your answer as a decimal rounded to 2 places.",
+              "answer": 0.17,
+              "tolerance": 0.01,
+              "unit": "",
+              "explanation": "The die has no memory. The next roll still has 6 equally likely outcomes and one of them is a 6, so the chance is $\\frac{1}{6} \\approx 0.17$. The 10 rolls without a 6 do not make a 6 \"due\"."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Why does the mistake feel so right? Because **before any flips**, getting 6 heads in a row really is rare: $\\left(\\frac{1}{2}\\right)^6 = \\frac{1}{64}$. But once 5 heads have **already happened**, they are no longer uncertain. Only one flip is left, and its chance of heads is just $\\frac{1}{2}$. Two different questions, two different answers."
+            },
+            {
+              "kind": "order",
+              "prompt": "Before flipping at all, we want the chance of getting heads on 5 flips in a row. Put the steps of the calculation in order, each one using the result before it.",
+              "items": [
+                "Chance of heads on 1 flip: $\\frac{1}{2}$",
+                "Chance of 2 heads in a row: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$",
+                "Chance of 3 heads in a row: $\\frac{1}{4} \\times \\frac{1}{2} = \\frac{1}{8}$",
+                "Chance of 4 heads in a row: $\\frac{1}{8} \\times \\frac{1}{2} = \\frac{1}{16}$",
+                "Chance of 5 heads in a row: $\\frac{1}{16} \\times \\frac{1}{2} = \\frac{1}{32}$"
+              ],
+              "explanation": "Because the flips are independent, each extra flip multiplies the previous result by $\\frac{1}{2}$. A long streak is unlikely **before** it starts. But this does not change the chance of any single future flip."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "A fair coin **has already** landed heads 5 times. What is the probability that the **6th** flip is also heads?",
+              "choices": [
+                "$\\frac{1}{64}$",
+                "$\\frac{1}{32}$",
+                "$\\frac{1}{2}$",
+                "$\\frac{1}{6}$"
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "$\\frac{1}{64}$ is the chance of 6 heads in a row **before** any flips. Here, 5 heads already happened, so only one flip is uncertain.",
+                "$\\frac{1}{32}$ is the chance of the first 5 heads, which already happened. It is not uncertain anymore.",
+                "Correct! Only the 6th flip is still unknown, and it has chance $\\frac{1}{2}$ of heads.",
+                "There are only 2 sides on a coin, not 6. The number of earlier flips does not change the chance."
+              ],
+              "explanation": "The first 5 results are known facts now. The only uncertain thing is one flip of a fair coin, so the answer is $\\frac{1}{2}$."
+            },
+            {
+              "kind": "fill",
+              "prompt": "The mistake of believing that a result is \"due\" because it has not happened for a while (for independent events) is called the gambler's ______.",
+              "acceptedAnswers": [
+                "fallacy",
+                "mistake",
+                "error",
+                "fallacy."
+              ],
+              "explanation": "It is called the **gambler's fallacy**. A fallacy is a mistake in reasoning that seems convincing."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Careful: the past **does** matter when events are **dependent**. If you draw cards from a deck **without putting them back**, each draw changes what is left, so the chances really change. The gambler's mistake is only a mistake when the events are independent, like coin flips, dice rolls, or a lottery draw that starts fresh each time."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Which of these claims is **NOT** an example of the gambler's mistake?",
+              "choices": [
+                "\"The number 7 hasn't come up in the lottery for months, so it's due soon.\"",
+                "\"The roulette wheel landed on red 8 times in a row, so black is more likely next.\"",
+                "\"Three of the four aces have already been drawn from this deck (not put back), so an ace is now less likely on the next draw.\"",
+                "\"This family has three boys, so their next baby is more likely to be a girl.\""
+              ],
+              "correctIndex": 2,
+              "feedback": [
+                "This is the mistake. Each lottery draw starts fresh, so 7 has the same chance as always.",
+                "This is the mistake. The wheel has no memory; red and black keep the same chances on every spin.",
+                "Correct! The cards were not put back, so the deck really changed. Fewer aces are left, so the chance truly is lower. These events are dependent.",
+                "This is the mistake. Each baby is a separate event; earlier children do not change the chance for the next one."
+              ],
+              "explanation": "The card example involves drawing **without putting back**, so the events are dependent and the past really changes the chances. All the other claims are about independent events, where the past does not matter."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Someone says: \"In the long run, heads and tails even out, so tails must catch up.\" Let's test this. In the first 10 flips, a coin gave 8 heads. If the next 1000 flips give about half heads (500), what fraction of all 1010 flips are heads? Give a decimal rounded to 3 places.",
+              "answer": 0.503,
+              "tolerance": 0.002,
+              "unit": "",
+              "explanation": "Heads in total: $8 + 500 = 508$. Fraction: $\\frac{508}{1010} \\approx 0.503$. The fraction gets close to $0.5$ **not** because tails catches up, but because the early extra heads become tiny compared with many new flips. The streak is diluted, not corrected."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Your friend plays a game with a fair spinner: half the spinner is WIN, half is LOSE. After losing 7 times in a row, he says: \"I'm due for a win now, so I'll bet double on the next spin!\" What is the best reply?",
+              "choices": [
+                "\"Good idea, after 7 losses a win is very likely.\"",
+                "\"Your chance of winning the next spin is still $\\frac{1}{2}$; the losses don't make a win more likely.\"",
+                "\"Don't bet: after 7 losses you will probably lose again.\"",
+                "\"Your chance of winning is now $\\frac{1}{128}$, because 8 losses in a row is so rare.\""
+              ],
+              "correctIndex": 1,
+              "feedback": [
+                "This is the gambler's mistake. The spinner does not remember the losses.",
+                "Correct! Each spin is independent, so the chance of WIN on the next spin is still $\\frac{1}{2}$.",
+                "This is the \"streak\" version of the same mistake. Losses do not make more losses likely either.",
+                "$\\frac{1}{128}$ would be about the chance of 7 losses in a row before starting. Those losses already happened; only one spin is uncertain now."
+              ],
+              "explanation": "The spinner is fair and each spin is independent. Past losses do not change the chance of the next spin, which is still $\\frac{1}{2}$. Betting double because a win is \"due\" is the gambler's fallacy."
+            }
+          ]
+        },
+        {
+          "id": "tests-and-false-alarms",
+          "title": "Tests and false alarms",
+          "objective": "Use a table of counts to find how likely a positive test result is to be correct when the condition is rare.",
+          "estMinutes": 8,
+          "steps": [
+            {
+              "kind": "mcq",
+              "prompt": "A rare condition affects **1 in 100** people. A test for it finds the condition in **90%** of people who have it. It also gives a wrong positive result to **5%** of healthy people.\n\nYou take the test and the result is **positive**. Make a guess: how likely is it that you really have the condition?",
+              "choices": [
+                "About 90%",
+                "About 95%",
+                "About 50%",
+                "About 15%"
+              ],
+              "correctIndex": 3,
+              "feedback": [
+                "Many people guess this! But 90% is the chance of testing positive *if you have it*. That is a different question. Let's find out why.",
+                "This is a common guess, because the test is wrong only 5% of the time for healthy people. But there are so many healthy people that those 5% add up to a lot.",
+                "Closer than most guesses, but still too high. Healthy people with false results are many more than you might expect.",
+                "Yes! It sounds surprising. In this lesson you will see exactly where this number comes from."
+              ],
+              "explanation": "The chance is only about 15%. Because the condition is rare, most positive results come from healthy people. We will prove this by counting people."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Percentages can be confusing, so let's **count people** instead. Imagine a town of exactly $10{,}000$ people, and everyone takes the test. We will sort them into groups: who has the condition, who does not, and who tests positive. Then we read the answer straight from the counts."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "The condition affects 1 in 100 people (1%). How many of the 10,000 people have the condition?",
+              "answer": 100,
+              "tolerance": 0,
+              "unit": "people",
+              "explanation": "$1\\%$ of $10{,}000$ is $10{,}000 \\div 100 = 100$ people."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "The test finds the condition in 90% of the people who have it. Of the 100 people with the condition, how many test positive?",
+              "answer": 90,
+              "tolerance": 0,
+              "unit": "people",
+              "explanation": "$90\\%$ of $100$ is $90$. These 90 people are **true positives**: they have the condition and the test says so."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Now the healthy people. There are $10{,}000 - 100 = 9{,}900$ people without the condition. The test is not perfect: it says \"positive\" to $5\\%$ of healthy people, even though they are fine. $5\\%$ sounds small, but it is $5\\%$ of a **very big group**."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "How many of the 9,900 healthy people get a positive result? (5% of 9,900)",
+              "answer": 495,
+              "tolerance": 0,
+              "unit": "people",
+              "explanation": "$0.05 \\times 9{,}900 = 495$. These 495 healthy people get a positive result by mistake."
+            },
+            {
+              "kind": "fill",
+              "prompt": "A positive test result for a person who does NOT have the condition is called a false ______ (or a false alarm).",
+              "acceptedAnswers": [
+                "positive",
+                "positives",
+                "alarm"
+              ],
+              "explanation": "It is a **false positive**: the test says \"yes\", but the true answer is \"no\". People also call it a false alarm."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Let's put the counts in a table:\n\n| | Test positive | Test negative | Total |\n|---|---|---|---|\n| Has condition | $90$ | $10$ | $100$ |\n| Healthy | $495$ | $9{,}405$ | $9{,}900$ |\n| Total | ? | ? | $10{,}000$ |\n\nYou tested positive, so you are somewhere in the **\"Test positive\" column**. Only that column matters now, just like when we shrank the set of outcomes for \"given that…\" questions."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "How many people in total test positive?",
+              "answer": 585,
+              "tolerance": 0,
+              "unit": "people",
+              "explanation": "Add the \"Test positive\" column: $90 + 495 = 585$ people."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "You are one of the 585 people who tested positive. What is the probability that you really have the condition?",
+              "choices": [
+                "$\\frac{90}{585} \\approx 15\\%$",
+                "$\\frac{90}{100} = 90\\%$",
+                "$\\frac{495}{585} \\approx 85\\%$",
+                "$\\frac{90}{10{,}000} \\approx 1\\%$"
+              ],
+              "correctIndex": 0,
+              "feedback": [
+                "Correct! Of the 585 positives, only 90 really have the condition.",
+                "This is the chance of a positive result *given that you have the condition*. We know something else: that you tested positive. So divide by all the positives.",
+                "This is the chance that you are **healthy** even though you tested positive. We want the opposite.",
+                "This divides by the whole town. But we know you tested positive, so only the 585 positive people count."
+              ],
+              "explanation": "Given a positive result, the possible people are the 585 positives. Of these, 90 have the condition: $\\frac{90}{585} \\approx 0.15$, so about $15\\%$."
+            },
+            {
+              "kind": "explain",
+              "markdown": "Why so low? The sick group is tiny ($100$), and the healthy group is huge ($9{,}900$). A **big** percentage of a **small** group ($90$) is smaller than a **small** percentage of a **huge** group ($495$). So when a condition is rare, most positive results are false alarms. This is why doctors often do a second test after a positive result."
+            },
+            {
+              "kind": "numeric",
+              "prompt": "Now try a new test. In a group of 1,000 people, 2% have a condition. The test finds **every** person who has it (100%). It gives a false positive to 10% of healthy people.\n\nMake a table of counts. If someone tests positive, what is the probability (in %) that they really have the condition? Round to the nearest whole percent.",
+              "answer": 17,
+              "tolerance": 1,
+              "unit": "%",
+              "explanation": "Has condition: $2\\%$ of $1{,}000 = 20$, and all $20$ test positive. Healthy: $1{,}000 - 20 = 980$, and $10\\%$ of them, $98$, test positive. Total positives: $20 + 98 = 118$. So the probability is $\\frac{20}{118} \\approx 0.17$, about $17\\%$. Even a test that catches every case gives mostly false alarms when the condition is rare."
+            }
           ]
         }
       ]

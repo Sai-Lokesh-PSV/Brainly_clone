@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { allLessons, loadCourse, loadCourses } from "@/lib/content";
+import { allLessons, courseLinks, loadCourse, loadCourses, type CourseLink } from "@/lib/content";
 import { CourseMap, CourseProgressCard } from "@/components/CourseMap";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -18,6 +18,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   const course = loadCourse((await params).slug);
   if (!course) notFound();
   const lessons = allLessons(course);
+  const { upNext, buildsOn } = courseLinks(course);
   const minutes = lessons.reduce((m, l) => m + l.estMinutes, 0);
   const units = course.units.map((u) => ({
     id: u.id,
@@ -46,9 +47,38 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             </p>
           )}
           <CourseProgressCard courseSlug={course.slug} units={units} />
+          <CourseLinks label="Up next" links={upNext} />
+          <CourseLinks label="Builds on" links={buildsOn} />
         </aside>
         <CourseMap courseSlug={course.slug} units={units} />
       </main>
     </>
+  );
+}
+
+function CourseLinks({ label, links }: { label: string; links: CourseLink[] }) {
+  if (!links.length) return null;
+  return (
+    <nav aria-label={label} className="mt-8">
+      <Eyebrow>{label}</Eyebrow>
+      <ul className="mt-2.5 flex flex-col gap-2">
+        {links.map((l) => (
+          <li key={l.slug}>
+            <Link
+              href={`/courses/${l.slug}/`}
+              className="group flex items-center justify-between gap-3 rounded-[10px] border border-line bg-surface px-4 py-3 transition hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span className="min-w-0">
+                <span className="block font-semibold leading-snug">{l.title}</span>
+                <span className="font-mono text-xs text-muted">{l.category}</span>
+              </span>
+              <span aria-hidden className="text-muted transition group-hover:translate-x-0.5 group-hover:text-ink">
+                →
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

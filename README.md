@@ -1,17 +1,20 @@
 # Learn Anything
 
 Interactive, learn-by-doing courses on any topic, in the spirit of Brilliant.org. Claude designs each
-syllabus and writes the lessons; the site is static, free to host, and fast on slow connections.
+syllabus and writes the lessons, and gives learners hints aimed at their mistakes. It runs as an app on
+your own machine, using your Claude Code sign-in.
 
 ## How it works
 
 ```
 npm run gen -- "Topic"  →  Claude (syllabus → lessons → answer check)  →  content/courses/<slug>/course.json
                                                                                   ↓
-                                                    Next.js static site: catalog → course map → lesson player
+                                                    Next.js app: catalog → course map → lesson player
 ```
 
-- **Content is pre-generated**, so learners never wait on an AI and you can review every course before it goes live.
+- **Courses are generated ahead of time** and checked, so lessons load instantly and you can review every course.
+- **Courses connect:** each has a category and "Up next" courses; course pages show what comes next and what a
+  course builds on, and finishing a course suggests the next one.
 - **Lessons alternate between short explanations and questions.** Question types: multiple choice, number answer, fill in the blank, put in order.
 - **Progress is saved in the browser.** There are no accounts.
 
@@ -28,7 +31,7 @@ and the course appears in the catalog when it's ready. Requests run one at a tim
 
 ## "Explain it differently" hints
 
-In server mode, a wrong answer offers **Explain it differently**: Claude (through your Claude CLI, or the API)
+After a wrong answer, the lesson offers **Explain it differently**: Claude (through your Claude CLI, or the API)
 writes a 2–4 sentence hint aimed at the learner's actual answer, in about 5 seconds.
 
 - The question and its answer are read from the course files on the server, never taken from the request.
@@ -38,25 +41,22 @@ writes a 2–4 sentence hint aimed at the learner's actual answer, in about 5 se
 - Identical requests are cached and share one call; `HINT_RATE_LIMIT` (default 30 per 10 minutes) caps usage.
   `HINT_MODEL` picks the model (CLI alias such as `sonnet` for faster hints, or an API model id).
 
-The static site has no server, so the button doesn't appear there.
+## Running it
 
-## Two ways to run it
-
-| Mode | Commands | What you get |
-|---|---|---|
-| **Server** | `npm run dev`, or `npm run build && npm start` | The full site plus in-app topic requests (`/api/*`) |
-| **Static** | `npm run build:static` → `out/` | Plain HTML for free hosting. The request box hides itself. |
-
-API routes live in `route.server.ts` files, which `next.config.mjs` counts as routes only in server mode.
-The servers listen on `127.0.0.1` only, because topic requests have no login and anyone who can reach the server
-could use up your Claude usage. Add authentication before exposing server mode to other people.
-Jobs are kept in memory, so a server restart forgets running jobs, but finished courses stay on disk.
+`npm run dev` for development, or `npm run build && npm start` for the production server.
+The server listens on `127.0.0.1` only, because topic requests and hints have no login and anyone who could
+reach the server could use up your Claude usage. Jobs are kept in memory, so a restart forgets running
+jobs, but finished courses stay on disk. `COURSES_DIR` changes where courses are stored.
 
 ## Make a course
 
 ```bash
 npm run gen -- "Introduction to Python" --level beginner --units 4 --lessons 3 --lang en
+npm run gen -- --extend intro-to-python --add-units 2 --lessons 4   # make an existing course longer
 ```
+
+`--extend` keeps every existing lesson exactly as it is (so learners keep their progress) and has Claude
+plan new units that continue the course; only the new lessons are written and answer-checked.
 
 ### How the generator talks to Claude
 
@@ -91,9 +91,8 @@ fixes flagged questions and spot-checks quality. It can also write a course's JS
 | `npm run gen -- "<topic>"` | Generate a course with Claude |
 | `npm run validate` | Check every course against the schema |
 | `npm test` | Unit, content and generator tests (fast, no browser) |
-| `npm run test:e2e` | Builds both modes, then runs the browser tests |
-| `npm run build` / `npm start` | Server build with in-app generation |
-| `npm run build:static` | Validate, then export a static site to `out/` |
+| `npm run test:e2e` | Builds the app, then runs the browser tests |
+| `npm run build` / `npm start` | Production build and server |
 
 ## Project layout
 
@@ -118,19 +117,13 @@ generation is tested against a fake Claude CLI (`e2e/fixtures/fake-claude.mjs`) 
 - **Generator** (`tests/generator.test.ts`): the real generator end to end against the fake CLI, including that
   the CLI is called with its tools turned off, that a hostile topic can't run shell commands, and clear errors
   when the CLI is missing or signed out.
-- **Browser** (`e2e/`): plays every lesson of every course to the end; wrong answers, retry and reveal; the
+- **Browser** (`e2e/`): plays every lesson of every course to the end; category sections, Up next / Builds on
+  links and finishing a whole course; wrong answers, retry and reveal; the
   keyboard; progress, unlocking and reset; storage blocked; no sideways scrolling at 320px; axe accessibility
-  checks in light and dark; every internal link; 404s; and, in server mode, the topic-request API (bad input,
+  checks in light and dark; every internal link; 404s; the topic-request API (bad input,
   reuse, duplicate jobs, injection), the request-to-course flow in the UI, and hints (bad input, caching,
   shared calls, a leaking reply replaced, Claude failing, instructions in the answer, the in-lesson button).
 - **Hints** (`tests/hint-core.test.ts`): the leak check (whole words, numbers that stand alone, symbols like ":"),
   the fenced prompt, and fallbacks that never contain an answer, checked against every real question too.
 
 Locally, `PW_CHROMIUM=/path/to/chromium npm run test:e2e` uses a Chromium you already have.
-
-## Deploy
-
-Every push to `main` publishes the static site to GitHub Pages
-(https://sai-lokesh-psv.github.io/Brainly_clone/) through `.github/workflows/pages.yml`, after the tests pass.
-
-`npm run build:static` writes a static site to `out/`. Set `PAGES_BASE_PATH` if the site is served under a subpath. Upload it to any static host: Vercel, Netlify, GitHub Pages or Cloudflare Pages.

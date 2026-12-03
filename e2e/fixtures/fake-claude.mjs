@@ -22,7 +22,22 @@ const prompt = fs.readFileSync(0, "utf8");
 const props = Object.keys(schema.properties ?? {});
 
 let output;
-if (props.includes("units")) {
+if (props.includes("units") && !props.includes("slug")) {
+  // Extension: new units, deliberately reusing an existing id to test that ids are made unique.
+  output = {
+    units: [
+      {
+        id: "unit-one",
+        title: "Going further",
+        summary: "Deeper ideas.",
+        lessons: [
+          { id: "lesson-one", title: "Lesson three", objective: "Go deeper.", estMinutes: 5 },
+          { id: "lesson-four", title: "Lesson four", objective: "Apply it.", estMinutes: 5 },
+        ],
+      },
+    ],
+  };
+} else if (props.includes("units")) {
   const slug = prompt.match(/Set slug to "([^"]+)"/)?.[1] ?? "fake-course";
   const topic = prompt.match(/course on: "([^"]+)"/)?.[1] ?? "Fake topic";
   output = {
@@ -32,6 +47,9 @@ if (props.includes("units")) {
     level: "beginner",
     language: "en",
     prerequisites: [],
+    category: "Science",
+    // One real course from the catalog list in the prompt, plus one that doesn't exist (must be dropped).
+    next: [...(prompt.match(/^- ([a-z0-9-]+): /m)?.slice(1, 2) ?? []), "no-such-course"],
     units: [
       {
         id: "unit-one",
